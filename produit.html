@@ -123,14 +123,14 @@
 @media (max-width:900px){.prod,.det{grid-template-columns:1fr}.trust{grid-template-columns:1fr}}
 @media (max-width:600px){.pbox{padding:10px 10px 8px;border-radius:28px}.pcv,.pbox .cover{border-radius:20px}.car{--gap:14px}.specs{grid-template-columns:1fr 1fr}.pricebox strong{font-size:34px}}
 /* prix en pack 2026-12-15 */
-.pricebox .packs{flex:1 1 100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 0;padding-top:14px;border-top:1px dashed rgba(223,211,251,.16)}
-.packs .pkh{display:grid;gap:2px}.packs .pkh b{font:700 13px Montserrat;color:#fff}.packs .pkh small{margin:0;font:600 11px Montserrat;color:var(--mute)}
-.packs .pkr{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
-.packs .pkc{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;row-gap:1px;padding:8px 12px;border-radius:14px;background:linear-gradient(160deg,rgba(146,114,232,.22),rgba(146,114,232,.06));border:1px solid rgba(146,114,232,.3);background-color:transparent;color:#fff}
+.pricebox .packs{flex:1 1 100%;display:grid;gap:12px;margin:2px 0 0;padding-top:14px;border-top:1px dashed rgba(223,211,251,.16)}
+.packs .pkh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.packs .pkh b{font:700 13px Montserrat;color:#fff}.packs .pkh small{margin:0;font:600 11px Montserrat;color:var(--mute)}
+.packs .pkr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.packs .pkc{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;text-align:center;align-items:center;column-gap:8px;row-gap:1px;padding:8px 12px;border-radius:14px;background:linear-gradient(160deg,rgba(146,114,232,.22),rgba(146,114,232,.06));border:1px solid rgba(146,114,232,.3);background-color:transparent;color:#fff}
 .packs .pkc i{grid-column:1/-1;font:700 10px Montserrat;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--lav)}
 .packs .pkc strong{font:800 17px/1.1 Poppins;letter-spacing:-.01em}
 .packs .pkc em{font:800 10px Montserrat;font-style:normal;padding:3px 6px;border-radius:999px;background:rgba(142,240,184,.15);color:#8ef0b8}
-@media (max-width:600px){.packs .pkr{margin-left:0;width:100%}.packs .pkc{flex:1;justify-content:center}}
+@media (max-width:420px){.packs .pkc{grid-template-columns:1fr;row-gap:4px}}
 /* articles similaires v2 2026-12-15 */
 .sc{padding:0;border-radius:26px;overflow:hidden;background:#121633;border:1px solid rgba(223,211,251,.09);box-shadow:0 20px 40px -30px rgba(0,0,0,.8)}
 .sc:hover{transform:translateY(-6px)}
