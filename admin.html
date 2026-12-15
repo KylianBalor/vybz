@@ -290,6 +290,11 @@ body>footer,footer{display:none}
 .esec .en{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(146,114,232,.18);color:var(--lav)}
 .esec h3{margin:0;font-size:18px}.esec header p{margin:2px 0 0;color:var(--mute);font-size:13px}
 .esec .dchips,.esec .padd,.esec .tlist{margin-bottom:16px}
+.cobox{margin-top:26px;padding-bottom:16px}.colist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.coi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(8,12,28,.35);border:1px solid var(--line);flex-wrap:wrap}
+.coi b{flex:1;min-width:80px;font:700 15px Montserrat}.coav{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#b39bf3,#6b4fd1);color:#fff;font:800 16px/1 Poppins}
+.coav img{width:100%;height:100%;object-fit:cover}.coi .btn.sm{min-height:36px;padding:0 14px;font-size:12px;width:auto}
+.coi .rm{background:none;border:0;padding:0 2px;color:var(--mute);font:600 12px Montserrat;text-decoration:underline;cursor:pointer;width:auto;min-height:0}.coi{flex-wrap:nowrap}
 .evsg>.side{position:sticky;top:0;align-self:start}
 .evpv{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .evr{grid-template-columns:96px minmax(0,1fr) auto;padding:16px;border-radius:24px;transition:border-color .2s,transform .2s}
@@ -389,6 +394,7 @@ body>footer,footer{display:none}
   <div class="phd"><div><h2>Événements</h2><p>Conventions et stages : planning, tarifs, billets, participants et intéressés.</p></div><button class="btn fill" id="newEv" type="button">+ Nouvel événement</button></div>
   <div id="evList"><p class="hint">Chargement...</p></div>
   <div id="evPart" hidden></div>
+  <section class="esec cobox" id="coBox"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h3>Photos des coachs</h3><p>Affichées dans les avatars du planning. Les coachs viennent du planning de tes événements.</p></div></header><div id="coList" class="colist"><p class="hint">Aucun coach dans les plannings pour l'instant.</p></div><p class="err" id="coErr" role="alert"></p></section>
 </div></section>
 <section class="band pane" id="p-scan" hidden style="padding-top:36px"><div class="wrap">
   <div class="phd"><div><h2>Scanner les billets</h2><p>Scanne le QR code d'un billet, valide la présence : le code promo boutique du billet s'active.</p></div></div>
@@ -1360,7 +1366,19 @@ $('scRes').addEventListener('click',async e=>{const b=e.target.closest('button')
   if(b.hasAttribute('data-snext')){res('<div class="scwait"><p>Le billet scanné s\'affichera ici.</p></div>');$('camGo').click();return}
   if(b.dataset.sp){const [u,id]=($('scRes').dataset.k||'').split('|');const x=TKS.find(y=>y.uid===u&&y.t.id===id);if(!x)return;b.disabled=true;if(await presence(x,b.dataset.sp==='1'))card(x);else b.disabled=false}});
 /* ---------- Données ---------- */
-if(db){db.collection('events').onSnapshot(s=>{EVS=s.docs.map(d=>EV.norm(d.id,d.data())).sort((a,b)=>(b.dates[0]||'').localeCompare(a.dates[0]||''));list()},()=>list());
+if(db){db.collection('events').onSnapshot(s=>{EVS=s.docs.map(d=>EV.norm(d.id,d.data())).sort((a,b)=>(b.dates[0]||'').localeCompare(a.dates[0]||''));list();coDraw()},()=>list());
+  db.doc('settings/coaches').onSnapshot(s=>{CPH=s.exists&&s.data().photos&&typeof s.data().photos==='object'?{...s.data().photos}:{};coDraw()},()=>{});}
+/* Photos des coachs : settings/coaches {photos:{Nom: '/_blob/id'}} */
+let CPH={};
+function coNames(){return [...new Set(EVS.flatMap(e=>e.plan.filter(p=>p.kind==='cours'&&p.coach).flatMap(p=>p.coach.split(/\s*(?:&|,|\+|\bet\b|\sx\s)\s*/i))).map(x=>x.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'))}
+function coDraw(){const el=$('coList');if(!el)return;const L=coNames();if(!L.length){el.innerHTML='<p class="hint">Aucun coach dans les plannings pour l\'instant.</p>';return}
+  el.innerHTML=L.map(n=>`<div class="coi"><span class="coav">${CPH[n]?`<img src="${VYBZ.esc(CPH[n])}" alt="">`:VYBZ.esc(n[0].toUpperCase())}</span><b>${VYBZ.esc(n)}</b><label class="btn ghost up sm"><input type="file" accept="image/*" hidden data-coup="${VYBZ.esc(n)}">${CPH[n]?'Changer':'Ajouter une photo'}</label>${CPH[n]?`<button type="button" class="rm" data-corm="${VYBZ.esc(n)}">Retirer</button>`:''}</div>`).join('')}
+document.addEventListener('change',async ev=>{const n=ev.target.dataset&&ev.target.dataset.coup;if(n==null)return;const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  if(!assets||!db){$('coErr').textContent="L'import d'images n'est pas disponible ici.";return}$('coErr').textContent='Import de la photo...';
+  try{const bmp=await createImageBitmap(f),z=Math.min(bmp.width,bmp.height),S=320,cv=document.createElement('canvas');cv.width=cv.height=S;cv.getContext('2d').drawImage(bmp,(bmp.width-z)/2,(bmp.height-z)/2,z,z,0,0,S,S);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));const a=await assets.upload(blob);const P={...CPH,[n]:'/_blob/'+a.id};await db.doc('settings/coaches').set({photos:P});CPH=P;coDraw();$('coErr').textContent=''}catch{$('coErr').textContent="La photo n'a pas pu être importée."}});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-corm]');if(!b||!db)return;const P={...CPH};delete P[b.dataset.corm];try{await db.doc('settings/coaches').set({photos:P});CPH=P;coDraw()}catch{$('coErr').textContent="La suppression a échoué."}});
+if(db){
   db.collection('tickets').onSnapshot(s=>{TKS=s.docs.flatMap(d=>{const L=d.data()&&Array.isArray(d.data().tickets)?d.data().tickets:[];return L.filter(t=>t&&t.id).map(t=>({uid:d.id,t:JSON.parse(JSON.stringify(t))}))});list()},()=>{});
   db.collection('checkin').onSnapshot(s=>{CHK={};s.docs.forEach(d=>CHK[d.id]=JSON.parse(JSON.stringify(d.data())));list()},()=>{});
   db.collection('evint').onSnapshot(s=>{INTS=s.docs.map(d=>({uid:d.id,ev:d.data()&&typeof d.data().ev==='object'?JSON.parse(JSON.stringify(d.data().ev)):{}}));list()},()=>{});}

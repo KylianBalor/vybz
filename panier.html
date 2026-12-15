@@ -144,9 +144,9 @@ function draw(){
       ${t.lines.map(l=>`<div class="r disc"><span>${esc(l.label)}</span><strong>−${eur(l.amount)}</strong></div>`).join('')}
       <div class="r t"><span>Total TTC</span><strong>${eur(t.total)}</strong></div>
       ${t.disc>0?`<p class="save">Tu économises ${eur(t.disc)}</p>`:''}
-      <details class="cdet"${code||cmsg?' open':''}><summary>${CL().length?`Codes promo <span class="ccount">${CL().length}/2</span>`:'J\'ai un code promo'}</summary>
+      <details class="cdet"${code||cmsg?' open':''}><summary>${CL().length?'Code promo':'J\'ai un code promo'}</summary>
       ${CL().length?`<div class="cchips">${CL().map(c=>`<span class="cchip${t.codes.includes(c)?'':' bad'}"><b>${esc(c)}</b>${t.codes.includes(c)?'':`<small>${esc(t.msgs[c]||'')}</small>`}<button type="button" data-rmc="${esc(c)}" aria-label="Retirer le code ${esc(c)}">✕</button></span>`).join('')}</div>`:''}
-      ${CL().length<2?`<form class="code" id="cf"><label for="ci" style="position:absolute;left:-9999px">Code promo</label><input id="ci" placeholder="${CL().length?'2e code promo':'Code promo'}" autocomplete="off"><button class="btn ghost" type="submit">Appliquer</button></form>`:'<p class="small" style="margin:10px 0 0">2 codes maximum par commande.</p>'}
+      ${CL().length<2?`<form class="code" id="cf"><label for="ci" style="position:absolute;left:-9999px">Code promo</label><input id="ci" placeholder="Code promo" autocomplete="off"><button class="btn ghost" type="submit">Appliquer</button></form>`:''}
       <div class="cmsg" role="status">${esc(cmsg)}</div></details>
       <button class="btn fill" id="pay" style="width:100%;margin-top:14px">Commander et payer</button>
       <a class="btn ghost" href="boutique.html" style="width:100%;margin-top:10px">Continuer mes achats</a>

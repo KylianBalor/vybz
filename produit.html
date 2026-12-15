@@ -122,6 +122,35 @@
 @media (max-width:1100px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.prod,.det{grid-template-columns:1fr}.trust{grid-template-columns:1fr}}
 @media (max-width:600px){.pbox{padding:10px 10px 8px;border-radius:28px}.pcv,.pbox .cover{border-radius:20px}.car{--gap:14px}.specs{grid-template-columns:1fr 1fr}.pricebox strong{font-size:34px}}
+/* prix en pack 2026-12-15 */
+.pricebox .packs{flex:1 1 100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 0;padding-top:14px;border-top:1px dashed rgba(223,211,251,.16)}
+.packs .pkh{display:grid;gap:2px}.packs .pkh b{font:700 13px Montserrat;color:#fff}.packs .pkh small{margin:0;font:600 11px Montserrat;color:var(--mute)}
+.packs .pkr{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.packs .pkc{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;row-gap:1px;padding:8px 12px;border-radius:14px;background:linear-gradient(160deg,rgba(146,114,232,.22),rgba(146,114,232,.06));border:1px solid rgba(146,114,232,.3);background-color:transparent;color:#fff}
+.packs .pkc i{grid-column:1/-1;font:700 10px Montserrat;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--lav)}
+.packs .pkc strong{font:800 17px/1.1 Poppins;letter-spacing:-.01em}
+.packs .pkc em{font:800 10px Montserrat;font-style:normal;padding:3px 6px;border-radius:999px;background:rgba(142,240,184,.15);color:#8ef0b8}
+@media (max-width:600px){.packs .pkr{margin-left:0;width:100%}.packs .pkc{flex:1;justify-content:center}}
+/* articles similaires v2 2026-12-15 */
+.sc{padding:0;border-radius:26px;overflow:hidden;background:#121633;border:1px solid rgba(223,211,251,.09);box-shadow:0 20px 40px -30px rgba(0,0,0,.8)}
+.sc:hover{transform:translateY(-6px)}
+.scv{border-radius:0}.scv .cover{border-radius:0}
+.scv::after{background:linear-gradient(180deg,rgba(11,15,29,.25) 0%,transparent 30%,transparent 45%,#121633 100%)}
+.sc:has(.scp) .sct{right:72px}
+.sc .scpr{white-space:nowrap}
+.sc .why{top:14px;left:14px;max-width:calc(100% - 92px)}
+.sc .mt{position:absolute;z-index:3;top:14px;right:14px;font:800 11px Montserrat;color:#fff;padding:6px 9px;border-radius:999px;background:rgba(146,114,232,.9)}
+.sc .sct{position:absolute;z-index:2;left:18px;right:18px;top:calc(var(--cw,100%) - 78px);pointer-events:none}
+.sc .sct h3{font:italic 900 22px/1 Poppins;letter-spacing:-.03em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.sc .sct h3 a{pointer-events:auto}.sc .sct h3 a::after{content:"";position:absolute;inset:-400px -100px -100px -20px;z-index:-1}
+.sc .sct small{display:block;margin-top:6px;font:600 12px Montserrat;color:rgba(255,255,255,.75)}
+.sc .scp{top:calc(var(--cw,100%) - 66px);right:16px;opacity:1;transform:none}
+.sc .scf{position:relative;z-index:2;margin:0;padding:14px 16px 16px;border-top:0}
+.sc .scadd{height:40px;padding:0 14px}
+.sc .scadd svg{flex:none}
+.sc .scadd.own{cursor:default}
+.sc .cover .bought{display:none}
+@media (max-width:600px){.sc{border-radius:20px}.sc .sct{left:12px;right:12px;top:calc(var(--cw,100%) - 64px)}.sc .sct h3{font-size:16px}.sc .sct small{font-size:10px}.sc .mt{display:none}.sc .why{top:10px;left:10px;max-width:calc(100% - 20px)}.sc .scp{right:10px;top:calc(var(--cw,100%) - 52px)}.sc .scf{padding:10px 12px 12px}.sc:has(.scp) .sct{right:56px}.sc .scpr{font-size:17px}.sc .scadd{width:38px;height:38px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -168,7 +197,7 @@ function draw(){
       <h1>${esc(p.name)}</h1>
       ${facts.length||st.length?`<div class="pfacts">${facts.map(([d,v])=>`<span>${ic(d)}${esc(v)}</span>`).join('')}${st.length?`<span class="stl">${ic(I.sty)}<span id="stx">${esc(sh.replace(/ …$/,''))}</span>${cut?`<button type="button" class="more" id="stm" aria-expanded="false">+${st.length-sh.replace(/ …$/,'').split(' · ').length} voir plus</button>`:''}</span>`:''}</div>`:''}
       <p class="plead">${esc(lead)}</p>
-      <div class="pricebox"><div>${p.sale?`<div class="psale"><s>${eur(p.base)}</s><em>−${p.sale.pct} %</em></div>`:''}<strong>${eur(p.price)}</strong><small>TTC · fichier à télécharger${p.sale&&p.sale.end?` · offre valable jusqu'au ${VYBZ.fmtWhen(p.sale.end)}`:''}</small></div>${pk&&!own?`<div class="packs"><small>En pack</small>${pi.tiers.map(t=>`<span><i>×${t.packQty}</i>${eur(Math.round(t.packPrice/t.packQty*100)/100)}</span>`).join('')}<em>/ mix</em></div>`:''}</div>
+      <div class="pricebox"><div>${p.sale?`<div class="psale"><s>${eur(p.base)}</s><em>−${p.sale.pct} %</em></div>`:''}<strong>${eur(p.price)}</strong><small>TTC · fichier à télécharger${p.sale&&p.sale.end?` · offre valable jusqu'au ${VYBZ.fmtWhen(p.sale.end)}`:''}</small></div>${pk&&!own?`<div class="packs"><div class="pkh"><b>Moins cher en pack</b><small>prix par mix</small></div><div class="pkr">${pi.tiers.map(t=>{const u=Math.round(t.packPrice/t.packQty*100)/100,o=p.price>0?Math.round((1-u/p.price)*100):0;return `<div class="pkc"><i>${t.packQty} mix</i><strong>${eur(u)}</strong>${o>0?`<em>−${o} %</em>`:''}</div>`}).join('')}</div></div>`:''}</div>
       ${i.soon?`<div class="acts"><button class="btn ghost" disabled>${i.upcoming?'Sortie le '+VYBZ.fmtWhen(String(i.release).slice(0,10)):'Bientôt disponible'}</button><button type="button" class="hbtn${w?' on':''}" data-wish="${esc(p.slug)}" aria-pressed="${w}" aria-label="${w?'Retirer de':'Ajouter à'} ma liste de souhaits">${heart}</button></div>`:own?`<div class="ownbox"><strong><i aria-hidden="true">✓</i>Tu possèdes déjà ce mix</strong><p>Un mix ne s'achète qu'une fois. Retrouve-le et retélécharge-le dans ton compte. Un souci ? Écris-nous.</p><div><a class="btn fill" href="compte.html#mix">Mes mix</a><a class="btn ghost" href="contact.html#rachat-${encodeURIComponent(p.slug)}">Contacter VYBZ</a></div></div>`
         :`<div class="acts"><button class="btn fill" id="addb" data-add="${esc(p.slug)}">${inCart?'Dans ton panier ✓':'Ajouter au panier'}</button><button type="button" class="hbtn${w?' on':''}" data-wish="${esc(p.slug)}" aria-pressed="${w}" aria-label="${w?'Retirer de':'Ajouter à'} ma liste de souhaits">${heart}</button><a class="btn ghost buyn" href="panier.html" data-add="${esc(p.slug)}" data-then="panier.html">Commander et payer</a></div>`}
       <ul class="trust"><li>${ic(I.dl)}Téléchargement immédiat</li><li>${ic(I.hd)}Qualité studio</li><li>${ic(I.lock)}Paiement sécurisé</li></ul>
@@ -183,16 +212,15 @@ function draw(){
   const top=(p.col?3:0)+1+st.length*1.2||1;
   rail.innerHTML=sim.map(({x,cs,s})=>{const why=x.col&&x.col===p.col?'Collection '+x.col:cs.length?'Style '+cs[0]:x.type===p.type?'Même univers '+x.type:'À découvrir',pc=Math.min(99,Math.round(35+64*s/top)),o=VYBZ.owned.has(x.slug),inC=VYBZ.cart.has(x.slug);
     return `<article class="sc"><a class="scv" href="produit.html#${esc(x.slug)}" tabindex="-1" aria-hidden="true">${cover(x,500)}</a>
-      <span class="why"><i aria-hidden="true"></i>${esc(why)}</span>
+      <span class="why"><i aria-hidden="true"></i>${esc(why)}</span><span class="mt" title="Proximité avec ce mix">${pc} %</span>
+      <div class="sct"><h3><a href="produit.html#${esc(x.slug)}">${esc(x.name)}</a></h3><small>${esc([x.type,x.col].filter(Boolean).join(' · '))}</small></div>
       ${x.ext?`<button type="button" class="scp" data-play="${esc(x.slug)}" data-n="${esc(x.name)}" aria-label="Écouter l'extrait de ${esc(x.name)}">${PI}</button>`:''}
-      <div class="scb"><div><h3><a href="produit.html#${esc(x.slug)}">${esc(x.name)}</a></h3><small>${esc([x.type,x.col].filter(Boolean).join(' · '))}</small></div>
-        <div class="match" title="Proximité avec ce mix"><span><i style="width:${pc}%"></i></span><b>${pc} %</b></div>
-        <div class="scf">${VYBZ.priceHtml(x,'scpr')}${o?`<button type="button" class="scadd own" data-add="${esc(x.slug)}">✓ <span>Acheté</span></button>`:`<button type="button" class="scadd${inC?' in':''}" data-add="${esc(x.slug)}" aria-label="Ajouter ${esc(x.name)} au panier">${inC?'✓ <span>Au panier</span>':'+ <span>Ajouter</span>'}</button>`}</div></div></article>`}).join('');
+      <div class="scf">${VYBZ.priceHtml(x,'scpr')}${o?`<span class="scadd own">✓ <span>Acheté</span></span>`:`<button type="button" class="scadd${inC?' in':''}" data-add="${esc(x.slug)}" aria-label="${inC?'Déjà au panier':'Ajouter '+esc(x.name)+' au panier'}">${inC?'✓ <span>Au panier</span>':`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5 3H2"/><path d="M12 9.5v5M9.5 12h5"/></svg> <span>Ajouter</span>`}</button>`}</div></article>`}).join('');
   lay();
 }
 const per=()=>innerWidth<=600?2:innerWidth<=960?3:4;
 function lay(){const n=per(),max=Math.max(0,rail.children.length-n),pages=Math.max(1,Math.ceil(rail.children.length/n));ci=Math.min(Math.max(ci,0),pages-1);const st=Math.min(ci*n,max);car.style.setProperty('--n',n);const c=rail.children[0];const w=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||22):0;
-  rail.style.transform=`translate3d(${-st*w}px,0,0)`;document.getElementById('prev').disabled=ci<=0;document.getElementById('next').disabled=ci>=pages-1;[...rail.children].forEach((x,k)=>{x.inert=k<st||k>=st+n;const v=x.querySelector('.scv');if(v)x.style.setProperty('--cw',(v.offsetHeight+10)+'px')});
+  rail.style.transform=`translate3d(${-st*w}px,0,0)`;document.getElementById('prev').disabled=ci<=0;document.getElementById('next').disabled=ci>=pages-1;[...rail.children].forEach((x,k)=>{x.inert=k<st||k>=st+n;const v=x.querySelector('.scv');if(v)x.style.setProperty('--cw',v.offsetHeight+'px')});
   const dt=document.getElementById('cdots');dt.hidden=pages<2;if(dt.children.length!==pages)dt.innerHTML=Array.from({length:pages},(_,k)=>`<button type="button" aria-label="Aller à ${k+1}"></button>`).join('');[...dt.children].forEach((b,k)=>{b.classList.toggle('on',k===ci);b.onclick=()=>{ci=k;lay()}})}
 {let x0=null;car.addEventListener('pointerdown',e=>{x0=e.clientX});car.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){ci+=d<0?1:-1;lay()}})}
 document.getElementById('prev').onclick=()=>{ci--;lay()};document.getElementById('next').onclick=()=>{ci++;lay()};addEventListener('resize',lay);
