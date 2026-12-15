@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | VYBZ</title>
 <meta name="claude:search" content="Espace admin de VYBZ : tableau de bord des ventes (chiffre d'affaires, commandes, mix les plus vendus, promos utilisées), gestion des produits avec fichiers livrés, promotions (codes, promos automatiques, packs), liste des commandes et gestion des ambassadeurs (profils, accès, codes, statistiques). Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261215g" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215g">
+<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215h">
 <style data-pg>
 
 .sr{position:absolute;left:-9999px}
@@ -210,9 +210,10 @@ h3.sub{font:700 13px Montserrat;text-transform:uppercase;letter-spacing:.08em;co
 
 /* Coque de l'admin : menu latéral + contenu */
 .adm{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3vw,40px);width:min(1480px,100%);margin:0 auto;padding:28px clamp(16px,3vw,40px) 60px;align-items:start}
-.aside{position:sticky;top:90px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#151c38,#10162d);border:1px solid var(--line);border-radius:26px;padding:20px 14px;max-height:calc(100vh - 110px);overflow:auto}
+.aside{position:sticky;top:90px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#151c38,#10162d);border:1px solid var(--line);border-radius:26px;padding:20px 14px;max-height:calc(100vh - 110px);overflow:hidden}
 .abrand{padding:4px 10px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}.abrand small{display:block;font:800 11px Montserrat;letter-spacing:.2em;color:var(--v)}.abrand strong{font:italic 900 22px Poppins;letter-spacing:-.02em}
-.tabs{display:flex;flex-direction:column;gap:2px;margin:0}
+.tabs{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:0;margin:0 -8px 0 0;padding:0 8px 4px 0;overflow-y:auto;overscroll-behavior:contain}
+.tabs::-webkit-scrollbar{width:5px}.tabs::-webkit-scrollbar-track{background:transparent}.tabs::-webkit-scrollbar-thumb{background:rgba(146,114,232,.38);border:0;border-radius:99px}.tabs::-webkit-scrollbar-thumb:hover{background:var(--v)}
 .ng{margin:12px 10px 4px;font:800 10.5px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);opacity:.8}
 .tabs button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:14px;border:0;background:none;color:var(--mute);font:700 14px Montserrat;cursor:pointer;text-align:left;transition:background .2s,color .2s}
 .tabs button span{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -221,6 +222,10 @@ h3.sub{font:700 13px Montserrat;text-transform:uppercase;letter-spacing:.08em;co
 .tabs button[aria-selected=true] .tbn{background:#fff;color:var(--v)}
 .afoot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line)}.afoot .note{margin:0 0 8px;font-size:12px}
 .aback{font:700 13px Montserrat;color:var(--lav);text-decoration:none}.aback:hover{text-decoration:underline}
+.sqlb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;margin-bottom:22px;border-radius:20px;background:linear-gradient(120deg,rgba(255,184,77,.16),rgba(255,184,77,.04));border:1px solid rgba(255,184,77,.45)}.sqlb[hidden]{display:none}
+.sqlb .sqi{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffb84d;color:#17213C;font:900 20px Poppins}.sqlb b{font:800 16px Poppins}.sqlb p{margin:4px 0 0;color:#d6d2e6;font-size:13.5px;line-height:1.5}
+.sqa{display:flex;gap:8px;flex-wrap:wrap}.sqa .btn{min-height:44px;padding:0 16px;font-size:13px;width:auto}
+@media (max-width:900px){.sqlb{grid-template-columns:auto minmax(0,1fr)}.sqa{grid-column:1/-1}}
 .amain{min-width:0}
 .amain .pane{padding:0!important}.amain .pane>.wrap{width:100%;max-width:none;padding:0;margin:0}
 .phd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line)}
@@ -232,7 +237,7 @@ h3.sub{font:700 13px Montserrat;text-transform:uppercase;letter-spacing:.08em;co
 .lnk{border:0;background:none;color:var(--mute);font:600 13px Montserrat;text-decoration:underline;cursor:pointer;padding:0 6px}.lnk:hover{color:var(--lav)}
 .tools .search input,.sel{min-height:46px}
 body>footer,footer{display:none}
-@media (max-width:1000px){.adm{grid-template-columns:1fr;padding-top:14px}.aside{position:sticky;top:64px;z-index:20;flex-direction:row;align-items:center;padding:8px;border-radius:18px;max-height:none;overflow-x:auto;scrollbar-width:none}.abrand,.ng,.afoot{display:none}.tabs{flex-direction:row}.tabs button{width:auto;white-space:nowrap;min-height:40px}.qa{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){.adm{grid-template-columns:1fr;padding-top:14px}.aside{position:sticky;top:64px;z-index:20;flex-direction:row;align-items:center;padding:8px;border-radius:18px;max-height:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.aside::-webkit-scrollbar{display:none}.abrand,.ng,.afoot{display:none}.tabs{flex-direction:row;flex:none;margin:0;padding:0;overflow:visible}.tabs button{width:auto;white-space:nowrap;min-height:40px}.qa{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.tabs button span{display:none}.tabs button[aria-selected=true] span{display:flex}.qa{grid-template-columns:1fr}}
 .tbn[hidden]{display:none!important}
 .tabs button span.tbn{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;line-height:1;justify-content:center}
@@ -410,22 +415,6 @@ body>footer,footer{display:none}
 .par input{accent-color:var(--v);width:16px;height:16px;margin:0}.par label:has(input:checked){border-color:var(--v);background:rgba(146,114,232,.18)}.par label:has(input:disabled){opacity:.55;cursor:default}
 
 /* Ebooks & formations */
-.lcv{position:relative;aspect-ratio:3/4;border-radius:8px 18px 18px 8px;overflow:hidden;color:#fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08);container-type:inline-size;isolation:isolate}
-.lcv::before{content:"";position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 70%,transparent);z-index:2}
-.lcv.lv1{background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.55),transparent 45%),linear-gradient(155deg,#DFD3FB,#9272E8 75%);color:#17213C}
-.lcv.lv2{background:radial-gradient(circle at 85% 10%,rgba(223,211,251,.45),transparent 45%),linear-gradient(155deg,#9272E8,#3a2a86 70%,#17213C)}
-.lcv.lv3{background:radial-gradient(circle at 85% 12%,rgba(255,138,61,.45),transparent 45%),linear-gradient(155deg,#2a1f63,#17213C 60%,#0b0f1d)}
-.lcvi{position:absolute;inset:0;padding:9cqw 9cqw 10cqw 12cqw;display:flex;flex-direction:column;z-index:1}
-.lcvt{font:800 4.2cqw Montserrat;letter-spacing:.18em;opacity:.85}
-.lcvn{font:900 52cqw/1 Poppins;margin:2cqw 0 0 -2cqw;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:.7cqw currentColor;opacity:.9}
-.lcv.lv1 .lcvn{-webkit-text-stroke-color:#17213C}
-.lcvl{font:800 3.8cqw Montserrat;letter-spacing:.12em;margin-top:auto;opacity:.85}
-.lcvi strong{font:900 9.4cqw/1.02 Poppins;letter-spacing:-.03em;margin-top:2.5cqw;font-style:italic}
-.lcvi small{font:600 4.4cqw/1.3 Montserrat;opacity:.8;margin-top:2cqw}
-.lcvw{position:absolute;right:9cqw;top:9cqw;width:22cqw;height:12cqw;background:repeating-linear-gradient(90deg,currentColor 0 1.4cqw,transparent 1.4cqw 3cqw);-webkit-mask:linear-gradient(180deg,transparent 0 20%,#000 20% 80%,transparent 80%),radial-gradient(circle,#000,transparent);mask:linear-gradient(0deg,#000,#000);opacity:.35;clip-path:polygon(0 60%,10% 30%,20% 70%,30% 10%,40% 55%,50% 25%,60% 80%,70% 35%,80% 60%,90% 15%,100% 50%,100% 100%,0 100%)}
-.lcv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
-.lcv.k-formation{border-radius:18px}.lcv.k-formation::before{display:none}
-.lcv.k-formation .lcvi{padding:7cqw 8cqw}.lcv.k-formation .lcvn{position:absolute;right:6cqw;bottom:-4cqw;font-size:36cqw;margin:0}.lcv.k-formation .lcvt{font-size:3.2cqw}.lcv.k-formation .lcvl{font-size:3cqw;max-width:60%}.lcv.k-formation .lcvi strong{font-size:7.4cqw;max-width:64%}.lcv.k-formation .lcvi small{font-size:3.4cqw;max-width:60%}.lcv.k-formation .lcvw{width:15cqw;height:8cqw;right:8cqw;top:7cqw}
 .ltabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}.ltabs button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Montserrat;cursor:pointer}.ltabs button[aria-pressed="true"]{background:var(--v);border-color:var(--v);color:#fff}
 .evth .lcv{width:100%;height:100%;aspect-ratio:auto;border-radius:6px 14px 14px 6px;box-shadow:none}.evth .lcv.k-formation{border-radius:14px}
 .lpv{width:100%;max-width:260px;margin:0 auto 2px}.lpv .lcv{width:100%}
@@ -465,6 +454,7 @@ body>footer,footer{display:none}
   <nav class="tabs" role="tablist" aria-label="Sections de l'admin"><p class="ng">Ventes</p><button role="tab" data-tab="stats" aria-selected="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tableau de bord</span></button><button role="tab" data-tab="orders" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Commandes</span></button><button role="tab" data-tab="compta" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10v8M8 14h2M12 14h2M8 18h2M12 18h2"/></svg><span>Compta</span></button><p class="ng">Catalogue</p><button role="tab" data-tab="prod" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span>Mix &amp; finaux</span></button><button role="tab" data-tab="promo" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Promotions</span></button><p class="ng">Clients</p><button role="tab" data-tab="mem" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Membres</span></button><button role="tab" data-tab="cmix" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Custom Mix<span class="tbn" id="cmN" hidden></span></span></button><p class="ng">Événements</p><button role="tab" data-tab="ev" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Événements</span></button><button role="tab" data-tab="scan" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Scanner les billets</span></button><p class="ng">Contenus</p><button role="tab" data-tab="learn" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h5"/></svg><span>Ebooks &amp; formations</span></button><p class="ng">Communauté</p><button role="tab" data-tab="amb" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Ambassadeurs</span></button><button role="tab" data-tab="part" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5 5 0 0 1 6.1-.8L21 6M3 6l7.5 7.5"/></svg><span>Partenaires</span></button><p class="ng">Réglages</p><button role="tab" data-tab="mods" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><span>Sections du site</span></button><button role="tab" data-tab="soc" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Réseaux sociaux</span></button></nav>
   <div class="afoot"><p class="note" id="note" role="status"></p><a href="index.html" class="aback">← Retour au site</a></div></aside>
 <div class="amain">
+<div class="sqlb" id="sqlBan" hidden role="alert"><span class="sqi" aria-hidden="true">!</span><div><b>Mise à jour de la base à faire</b><p>Le site a été mis à jour, mais pas encore la base de données. Tant que ce n'est pas fait, les comptes admin ajoutés depuis Membres, la compta et les budgets ne fonctionnent pas. Copie le SQL, ouvre Supabase, colle-le dans l'éditeur et clique sur « Run ».</p></div><div class="sqa"><button type="button" class="btn fill" id="sqlCopy">1. Copier le SQL</button><a class="btn ghost" id="sqlOpen" href="https://supabase.com/dashboard" target="_blank" rel="noopener">2. Ouvrir Supabase</a></div></div>
 <section class="band pane" id="p-stats" style="padding-top:36px"><div class="wrap">
   <div class="phd"><div><h2>Tableau de bord</h2><p>Tes ventes en un coup d'œil.</p></div></div><div class="qa" id="qa"><button type="button" data-go="prod" data-then="new"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Ajouter un mix</button><button type="button" data-go="promo" data-then="newPromo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Créer une promo</button><button type="button" data-go="cmix"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Custom Mix à traiter<b id="qaN"></b></button><button type="button" data-go="orders"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Voir les commandes</button></div>
   <div class="stbar">
@@ -886,10 +876,10 @@ body>footer,footer{display:none}
 <datalist id="dlRib"><option value="Nouveauté"><option value="Meilleure vente"><option value="Promotion"><option value="Bientôt disponible"><option value="Final"></datalist>
 </main>
 
-<script src="assets/sb.js?v=20261215g"></script>
-<script src="assets/app.js?v=20261215g"></script>
-<script src="assets/dash.js?v=20261215g"></script>
-<script src="assets/viz.js?v=20261215g"></script>
+<script src="assets/sb.js?v=20261215h"></script>
+<script src="assets/app.js?v=20261215h"></script>
+<script src="assets/dash.js?v=20261215h"></script>
+<script src="assets/viz.js?v=20261215h"></script>
 <script>
 {
 const $=id=>document.getElementById(id),{esc,eur,cover}=VYBZ;
@@ -1346,7 +1336,14 @@ const t=setTimeout(()=>note("La base de données ne répond pas : la liste affic
   {const sub=(c,f)=>{try{db.collection(c).onSnapshot(sn=>{f(sn.docs.map(d=>[d.id,JSON.parse(JSON.stringify(d.data()||{}))]));if(ordLoaded)renderStats()},()=>{})}catch{}};sub('cmix',xoCmix);sub('tickets',xoTk);sub('learnbuy',xoLb)}
   db.collection('orders').onSnapshot(snap=>{ORD=snap.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.orders)?x.orders.filter(o=>o&&Array.isArray(o.items)).map(o=>({...o,uid:d.id})):[]}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));ordLoaded=true;renderStats();renderOrders();renderPromos();renderAmb()},()=>{});};
   startSubs();
-  if(!canEdit&&C.sb)VYBZ.ready(async()=>{if(subsOn)return;try{if(await u.canEdit()){canEdit=true;note('Connecté.');startSubs();render();renderPromos()}}catch{}});
+  /* Compte reconnu admin après coup (connexion sur cette page) : on recharge pour que tous les onglets aient les droits */
+  if(!canEdit&&C.sb)VYBZ.ready(async()=>{if(subsOn)return;try{if(await u.canEdit()){let last=0;try{last=+sessionStorage.getItem('vybz-adm-rl')||0}catch{}
+    if(Date.now()-last>15000){try{sessionStorage.setItem('vybz-adm-rl',String(Date.now()))}catch{}location.reload();return}
+    canEdit=true;note('Connecté.');startSubs();render();renderPromos()}}catch{}});
+  /* Base en retard sur le site (supabase/schema.sql pas relancé) : rappel en haut de l'admin */
+  if(C.sb&&C.sb.schema){const NEED_SQL=20261215;if(C.sb.sqlUrl)$('sqlOpen').href=C.sb.sqlUrl;
+    C.sb.schema().then(v=>{if(v!=null&&v<NEED_SQL)$('sqlBan').hidden=false}).catch(()=>{});
+    $('sqlCopy').onclick=async()=>{try{const r=await fetch('supabase/schema.sql?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());VYBZ.toast('SQL copié. Colle-le dans Supabase puis clique sur « Run ».')}catch{VYBZ.toast('Copie impossible ici : ouvre le fichier supabase/schema.sql du site.')}}}
   if(db&&canEdit){db.collection('ambassadors').onSnapshot(snap=>{AMB=snap.docs.map(d=>normA(d.id,d.data())).sort((a,b)=>aName(a).localeCompare(aName(b),'fr'));ambLoaded=true;renderAmb();renderPromos()},()=>{});
     db.collection('team').onSnapshot(snap=>{TEAM={};snap.docs.forEach(d=>{TEAM[d.id]=d.data()});teamLoaded=true;syncSoon()},()=>{});
     db.collection('ambspace').onSnapshot(snap=>{SPACE={};snap.docs.forEach(d=>{SPACE[d.id]=d.data()});spaceLoaded=true;syncSoon()},()=>{})}
@@ -1891,7 +1888,7 @@ $('p-learn').addEventListener('click',async e=>{
 /* Formulaire */
 const v=id=>$(id).value.trim();
 function kind(){const k=$('lKind').value;document.querySelectorAll('#lF [data-for]').forEach(s=>s.hidden=s.dataset.for!==k);$('lWhere').hidden=$('lFmt').value==='online';pv()}
-function pv(){const x=LE.norm('pv',{kind:$('lKind').value,title:v('lTitle')||'Ton titre',subtitle:v('lSub'),level:$('lLevel').value,cover});$('lPv').innerHTML=LE.cover(x);$('lRm').hidden=!cover}
+function pv(){const x=LE.norm('pv',{kind:$('lKind').value,title:v('lTitle')||'Ton titre',subtitle:v('lSub'),level:$('lLevel').value,cover,dates:F.dates});$('lPv').innerHTML=LE.cover(x);$('lRm').hidden=!cover}
 function chs(){$('lCh').innerHTML=F.ch.length?F.ch.map((c,i)=>`<div class="lrow" data-i="${i}"><div class="lrh"><b>${i+1}</b><input data-c="t" value="${esc(c.t)}" maxlength="140" placeholder="Titre du chapitre" aria-label="Titre du chapitre ${i+1}"><button type="button" class="ic" data-cm="-1" ${i?'':'disabled'} aria-label="Monter">${IC.up}</button><button type="button" class="ic" data-cm="1" ${i<F.ch.length-1?'':'disabled'} aria-label="Descendre">${IC.dn}</button><button type="button" class="ic" data-cx aria-label="Supprimer le chapitre">${IC.x}</button></div>
   <textarea data-c="body" rows="6" maxlength="40000" placeholder="Texte du chapitre (laisse une ligne vide entre deux paragraphes)" aria-label="Texte du chapitre ${i+1}">${esc(c.body)}</textarea>
   <div class="lchi">${c.img?`<img src="${esc(c.img)}" alt="">`:''}<label class="btn ghost up"><input type="file" accept="image/*" hidden data-ci>${c.img?'Changer l\'image':'Ajouter une image'}</label>${c.img?'<button type="button" class="rm" data-cr>Retirer</button>':''}</div></div>`).join(''):'<p class="hint">Aucun chapitre pour l\'instant.</p>'}
@@ -1911,12 +1908,12 @@ $('lChAdd').onclick=()=>{F.ch.push({t:'',body:'',img:''});chs();$('lCh').querySe
 $('lDateAdd').onclick=()=>{const l=F.dates[F.dates.length-1];F.dates.push({date:'',start:l?l.start:'09:00',end:l?l.end:'17:00'});dts()};
 $('lProgAdd').onclick=()=>{F.prog.push({t:'',d:''});prg();$('lProg').querySelector('.lrow:last-child input').focus()};
 $('lCh').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),k=e.target.dataset.c;if(r&&k)F.ch[+r.dataset.i][k]=e.target.value});
-$('lDates').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),k=e.target.dataset.d;if(r&&k)F.dates[+r.dataset.i][k]=e.target.value});
+$('lDates').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),k=e.target.dataset.d;if(r&&k){F.dates[+r.dataset.i][k]=e.target.value;if(k==='date')pv()}});
 $('lProg').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),k=e.target.dataset.p;if(r&&k)F.prog[+r.dataset.i][k]=e.target.value});
 $('lCh').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i;
   const m=e.target.closest('[data-cm]');if(m){const j=i+(+m.dataset.cm);if(j<0||j>=F.ch.length)return;[F.ch[i],F.ch[j]]=[F.ch[j],F.ch[i]];chs();return}
   if(e.target.closest('[data-cx]')){F.ch.splice(i,1);chs();return}if(e.target.closest('[data-cr]')){F.ch[i].img='';chs()}});
-$('lDates').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r&&e.target.closest('[data-dx]')){F.dates.splice(+r.dataset.i,1);dts()}});
+$('lDates').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r&&e.target.closest('[data-dx]')){F.dates.splice(+r.dataset.i,1);dts();pv()}});
 $('lProg').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r&&e.target.closest('[data-px]')){F.prog.splice(+r.dataset.i,1);prg()}});
 async function up(f,max){const bmp=await createImageBitmap(f);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));const a=await assets.upload(blob);return '/_blob/'+a.id}
@@ -2032,7 +2029,7 @@ function list(){const el=$('cList');if(!el)return;document.querySelectorAll('#cF
   const evs=filt&&filt!=='ev'?[]:evb().filter(e=>e.cost||e.inc).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}):'';
   const rows=(filt==='ev'?[]:its).map(i=>{const stop=i.end&&new Date(i.end+'T23:59').getTime()<t,tot=occ(i).reduce((s,x)=>s+x[1],0);return `<div class="cer"><span class="ci">${esc((CN[i.cat]||'A')[0])}</span><div><strong>${esc(i.label||CN[i.cat]||'Dépense')}<span class="fq${stop?' off':''}">${stop?'Arrêtée':FQ[i.freq]||''}</span></strong><small>${esc(CN[i.cat]||'Autre')} · ${i.freq==='once'?fd(i.date):'depuis le '+fd(i.date)+(i.end?' jusqu\'au '+fd(i.end):'')}${i.freq!=='once'?' · '+eur(tot)+' au total':''}</small></div><div class="am">${eur(+i.amount||0)}${i.freq==='month'?'<small> / mois</small>':i.freq==='year'?'<small> / an</small>':''}</div><div class="ca"><button type="button" data-ce="${esc(i.id)}">Modifier</button><button type="button" class="del" data-cx="${esc(i.id)}">${delArm===i.id?'Confirmer':'Supprimer'}</button></div></div>`}).join('')
-   +evs.map(e=>`<div class="cer"><span class="ci">É</span><div><strong>${esc(e.name)}<span class="fq">Événement</span></strong><small>${fd(e.date)} · ${e.items.filter(x=>x.unit!=='in').length} dépense${e.items.filter(x=>x.unit!=='in').length>1?'s':''}${e.inc?' · '+eur(e.inc)+' d\'autres recettes':''}</small></div><div class="am">${eur(e.cost)}</div><div class="ca"><button type="button" data-cev="${esc(e.id)}">Voir le budget</button></div></div>`).join('');
+   +evs.map(e=>`<div class="cer"><span class="ci">É</span><div><strong>${esc(e.name)}<span class="fq">Événement</span>${e.date&&new Date(e.date+'T12:00').getTime()>capTs()?'<span class="fq off">À venir, pas encore compté</span>':''}</strong><small>${fd(e.date)} · ${e.items.filter(x=>x.unit!=='in').length} dépense${e.items.filter(x=>x.unit!=='in').length>1?'s':''}${e.inc?' · '+eur(e.inc)+' d\'autres recettes':''}</small></div><div class="am">${eur(e.cost)}</div><div class="ca"><button type="button" data-cev="${esc(e.id)}">Voir le budget</button></div></div>`).join('');
   el.innerHTML=rows?`<div class="cexp">${rows}</div>`:'<p class="hint">Aucune dépense ici pour l\'instant.</p>'}
 function form(){const box=$('cForm');box.hidden=!F;if(!F){box.innerHTML='';return}
   box.innerHTML=`<form class="cfm" id="cFm" novalidate><h3>${edit?'Modifier la dépense':'Nouvelle dépense'}</h3><div class="cfg">

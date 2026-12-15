@@ -117,5 +117,60 @@ window.EV = (() => {
   }
   const visual = (ev, cls = '') => ev.poster ? `<img class="${cls}" src="${esc(ev.poster)}" alt="Affiche ${esc(ev.name)}" loading="lazy">`
     : `<div class="${cls} evgen" aria-hidden="true"><b>${esc(ev.kind)}</b><strong>${esc(ev.name)}</strong><span>${esc(ev.styles.join(' & ') || 'Step & Aéro')}</span></div>`;
-  return { KINDS, STATUS, STYLES, uid8, norm, fmtD, fmtLong, range, fmtH, past, from, slots, slotLabel, sold, left, qrText, parseQr, qrSvg, qrCanvas, ticketPng, visual, esc, isD, isT };
+  /* ---------- Agenda : ajouter un événement à Google Agenda, ou en fichier .ics (Apple, Outlook...) ---------- */
+  const addMin = (t, n) => { const [h, m] = t.split(':').map(Number), x = Math.min(1439, h * 60 + m + n); return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+  const nextD = d => { const x = dt(d); x.setDate(x.getDate() + 1); return x.toLocaleDateString('sv-SE'); };
+  /* Horaires d'un jour, comme sur la fiche : début du planning, fin du dernier créneau + 30 min */
+  function dayHours(ev, d) {
+    const P = ev.plan.filter(p => p.date === d); if (!P.length) return null;
+    return { start: P[0].start, end: addMin(P.reduce((a, p) => (p.end || p.start) > a ? (p.end || p.start) : a, ''), 30) };
+  }
+  /* Jours concernés par des billets : un pass couvre tous les jours, les autres tarifs le jour choisi */
+  function ticketDays(ev, T) {
+    const S = new Set();
+    for (const t of T || []) {
+      const tf = ev.tariffs.find(x => x.id === t.tariffId), k = tf ? tf.kind : t.kind;
+      if (k === 'day' || k === 'half') { const d = String(t.slot || '').split('|')[0]; if (ev.dates.includes(d)) S.add(d); else ev.dates.forEach(x => S.add(x)); }
+      else if (k === 'class') { const p = ev.plan.find(x => x.id === t.slot); if (p && ev.dates.includes(p.date)) S.add(p.date); else ev.dates.forEach(x => S.add(x)); }
+      else ev.dates.forEach(x => S.add(x));
+    }
+    return S.size ? [...S].sort() : ev.dates.slice();
+  }
+  /* Entrée d'agenda d'un événement : { title, days:[{date,start?,end?}], location, details } */
+  function calEntry(ev, o = {}) {
+    const days = (o.days && o.days.length ? o.days : ev.dates).map(d => { const h = dayHours(ev, d); return h ? { date: d, start: h.start, end: h.end } : { date: d }; });
+    const hours = days.filter(d => d.start), lines = [];
+    if (days.length > 1 && hours.length) lines.push(...hours.map(d => `${fmtD(d.date, { weekday: 'long', day: 'numeric', month: 'long' })} : ${fmtH(d.start)} – ${fmtH(d.end)}`));
+    if (o.note) lines.push(o.note);
+    if (o.url) lines.push(o.url);
+    return { uid: ev.id, title: ev.name + (/vybz/i.test(ev.name) ? '' : ' · VYBZ'), days, location: [ev.place, ev.address, ev.city].filter(Boolean).join(', '), details: lines.join('\n'), url: o.url || '' };
+  }
+  const cD = d => d.replace(/-/g, ''), cT = t => t.replace(':', '') + '00';
+  function gcalUrl(c) {
+    const a = c.days[0], b = c.days[c.days.length - 1]; if (!a) return '';
+    const run = c.days.every((x, i) => !i || nextD(c.days[i - 1].date) === x.date);
+    const dates = c.days.length === 1 || !run ? (a.start ? cD(a.date) + 'T' + cT(a.start) + '/' + cD(a.date) + 'T' + cT(a.end || a.start) : cD(a.date) + '/' + cD(nextD(a.date))) : cD(a.date) + '/' + cD(nextD(b.date));
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(c.title) + '&dates=' + dates + '&ctz=Europe/Paris' + (c.location ? '&location=' + encodeURIComponent(c.location) : '') + (c.details ? '&details=' + encodeURIComponent(c.details) : '');
+  }
+  function icsText(c) {
+    const z = n => String(n).padStart(2, '0'), n = new Date(), stamp = n.getUTCFullYear() + z(n.getUTCMonth() + 1) + z(n.getUTCDate()) + 'T' + z(n.getUTCHours()) + z(n.getUTCMinutes()) + z(n.getUTCSeconds()) + 'Z';
+    const tx = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+    /* une ligne ne dépasse pas 75 octets : la suite passe à la ligne, précédée d'une espace */
+    const fold = l => { const enc = new TextEncoder(); let out = '', cur = '', len = 0; for (const ch of l) { const b = enc.encode(ch).length; if (len + b > 73) { out += cur + '\r\n '; cur = ''; len = 1; } cur += ch; len += b; } return out + cur; };
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VYBZ//Evenements//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE', 'TZID:Europe/Paris', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+      'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE'];
+    /* jours sans horaire qui se suivent : un seul bloc sur plusieurs jours */
+    const G = []; for (const d of c.days) { const p = G[G.length - 1]; if (!d.start && p && !p.start && nextD(p.to) === d.date) p.to = d.date; else G.push({ ...d, to: d.date }); }
+    for (const d of G) {
+      L.push('BEGIN:VEVENT', 'UID:' + String(c.uid || 'vybz').replace(/[^\w.-]/g, '') + '-' + cD(d.date) + '@vybz', 'DTSTAMP:' + stamp);
+      if (d.start) L.push('DTSTART;TZID=Europe/Paris:' + cD(d.date) + 'T' + cT(d.start), 'DTEND;TZID=Europe/Paris:' + cD(d.date) + 'T' + cT(d.end && d.end > d.start ? d.end : addMin(d.start, 60)));
+      else L.push('DTSTART;VALUE=DATE:' + cD(d.date), 'DTEND;VALUE=DATE:' + cD(nextD(d.to)));
+      L.push('SUMMARY:' + tx(c.title)); if (c.location) L.push('LOCATION:' + tx(c.location)); if (c.details) L.push('DESCRIPTION:' + tx(c.details)); if (/^https:\/\//.test(c.url || '')) L.push('URL:' + c.url);
+      L.push('END:VEVENT');
+    }
+    L.push('END:VCALENDAR'); return L.map(fold).join('\r\n') + '\r\n';
+  }
+  const icsBlob = c => new Blob([icsText(c)], { type: 'text/calendar;charset=utf-8' });
+  return { KINDS, STATUS, STYLES, uid8, norm, fmtD, fmtLong, range, fmtH, past, from, slots, slotLabel, sold, left, qrText, parseQr, qrSvg, qrCanvas, ticketPng, visual, esc, isD, isT, dayHours, ticketDays, calEntry, gcalUrl, icsText, icsBlob };
 })();

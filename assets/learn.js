@@ -45,9 +45,12 @@
   const range=x=>!x.dates.length?'Dates à venir':x.dates.length===1?fmtD(x.dates[0].date):fmtD(x.dates[0].date,{day:'numeric',month:'long'})+' → '+fmtD(x.dates[x.dates.length-1].date,{day:'numeric',month:'long',year:'numeric'});
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const okImg=u=>/^(https:\/\/|\/_blob\/|assets\/)/.test(u||'');
-  /* Couverture : image importée, sinon couverture générée aux couleurs du niveau */
-  function cover(x,cls){const img=okImg(x.cover)?`<img src="${esc(x.cover)}" alt="" loading="lazy" onerror="this.remove()">`:'';
-    return `<div class="lcv lv${x.level} k-${x.kind}${cls?' '+cls:''}"><div class="lcvi"><span class="lcvt">VYBZ ${x.kind==='ebook'?'EBOOK':'FORMATION'}</span><b class="lcvn">${x.level}</b><span class="lcvl">${LV[x.level].toUpperCase()} · ${LVD[x.level].toUpperCase()}</span><strong>${esc(x.title)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}<i class="lcvw" aria-hidden="true"></i></div>${img}</div>`}
+  /* Couverture : image importée, sinon couverture générée (ebook : barres de niveau ; formation : date). Dessin dans assets/style.css (.lcv). */
+  function cover(x,cls){const img=okImg(x.cover)?`<img src="${esc(x.cover)}" alt="" loading="lazy" onerror="this.remove()">`:'',fo=x.kind==='formation';let art;
+    if(fo){const D=x.dates||[],d=D[0],e=D.length>1?D[D.length-1]:null,a=d&&new Date(d.date+'T12:00'),b=e&&new Date(e.date+'T12:00');
+      art=a&&!isNaN(a)?`<span class="lcvd"><b>${a.getDate()}${b&&!isNaN(b)?`<i>→${b.getDate()}</i>`:''}</b><em>${esc(fmtD((e||d).date,{month:'short',year:'numeric'}).replace('.',''))}</em></span>`:'<span class="lcvd"><em>Dates à venir</em></span>'}
+    else art='<span class="lcvb" aria-hidden="true"><i></i><i></i><i></i></span>';
+    return `<div class="lcv lv${x.level} k-${x.kind}${cls?' '+cls:''}"><div class="lcvi"><span class="lcvh"><span class="lcvt">VYBZ</span><span class="lcvk">${fo?'FORMATION':'EBOOK'}</span></span>${art}<span class="lcvl">${LV[x.level]} · ${LVD[x.level]}</span><strong>${esc(x.title)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}</div>${img}</div>`}
   const uid8=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(n));return [...b].map(v=>a[v%a.length]).join('')};
   window.LEARN={norm,SEED,SEEDN,seedContent,watch,content,sold,left,past,fmtD,range,cover,LV,LVD,KIND,uid8,okImg};
 })();

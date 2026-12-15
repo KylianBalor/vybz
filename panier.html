@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panier | VYBZ</title>
 <meta name="claude:search" content="Panier de VYBZ : mix ajoutés avec quantités, packs et promos automatiques, champ de code promo, récapitulatif et validation de commande. Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261215g" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215g">
+<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215h">
 <style data-pg>
 
 .cartw{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;align-items:start}
@@ -113,12 +113,7 @@
 .ckin:focus-within{border-color:var(--v);box-shadow:0 0 0 4px rgba(146,114,232,.18)}
 .ckin svg{color:var(--mute);flex:none}
 .ckin input{flex:1;min-width:0;min-height:50px;border:0;background:none;color:var(--ink);font:500 15px Poppins;outline:none}
-.ckc{display:flex;gap:12px;align-items:flex-start;margin:0 0 6px;font-size:13.5px;line-height:1.5;color:var(--mute);cursor:pointer}
-.ckc input{position:absolute;opacity:0;width:1px;height:1px}
-.ckc i{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(223,211,251,.35);display:grid;place-items:center;color:transparent;margin-top:1px;transition:.2s}
-.ckc input:checked+i{background:var(--v);border-color:var(--v);color:#fff}
-.ckc input:focus-visible+i{box-shadow:0 0 0 4px rgba(146,114,232,.3)}
-.ckc a{color:var(--lav);text-decoration:underline}
+.ckc{margin:0 0 8px}
 .ckm .cmsg{margin:6px 0 4px}
 .ckb{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:8px}
 .ckb .btn{width:100%;min-height:52px}
@@ -137,14 +132,14 @@
   <button type="button" class="ckx" id="closeX" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <div class="ckh"><span class="cki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h3 id="coT">Finaliser la commande</h3><p>Dernière étape avant tes fichiers.</p></div></div>
   <div class="cks" id="coSum"></div>
-  <label class="ckc"><input type="checkbox" id="coCgv"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i><span>J'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a> et je demande l'accès immédiat aux fichiers, ce qui met fin au droit de rétractation.</span></label>
+  <label class="agree ckc"><input type="checkbox" id="coCgv"><span>J'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a> et je demande l'accès immédiat aux fichiers, ce qui met fin au droit de rétractation.</span></label>
   <div class="cmsg" id="coErr" role="alert"></div>
   <div class="ckb"><button type="button" class="btn ghost" id="close">Annuler</button><button class="btn fill" id="coGo" type="submit">Valider la commande</button></div>
   <p class="ckn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Paiement simulé : aucun débit n'est effectué dans cette version.</p>
 </form></div>
 </main>
-<script src="assets/sb.js?v=20261215g"></script>
-<script src="assets/app.js?v=20261215g"></script>
+<script src="assets/sb.js?v=20261215h"></script>
+<script src="assets/app.js?v=20261215h"></script>
 <script>
 {
 

@@ -97,7 +97,10 @@
     signOut: async () => { const sb = await client(); await sb.auth.signOut(); adminP = null; kickAll(); },
     reset: async email => { const sb = await client(); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/compte.html#mdp' }); if (error) throw error; },
     newPassword: async password => { const sb = await client(); const { error } = await sb.auth.updateUser({ password }); if (error) throw error; },
-    onRecovery: async fn => { const sb = await client(); sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn(); }); }
+    onRecovery: async fn => { const sb = await client(); sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn(); }); },
+    /* Version des règles de la base (supabase/schema.sql). 0 = base plus ancienne que cette fonction ; null = inconnu (réseau). */
+    schema: async () => { try { const sb = await client(); const { data, error } = await sb.rpc('schema_version'); if (error) return (error.code === 'PGRST202' || /schema_version|not find|404/i.test(String(error.message || '') + String(error.status || ''))) ? 0 : null; return +data || 0; } catch { return null; } },
+    sqlUrl: 'https://supabase.com/dashboard/project/' + SB_URL.replace(/^https?:\/\//, '').split('.')[0] + '/sql/new'
   };
 
   /* Fichiers : stockage Supabase, servis en /_blob/<id> (réécriture Vercel) */
