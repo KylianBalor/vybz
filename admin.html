@@ -222,6 +222,10 @@ body>footer,footer{display:none}
 .ptr{display:grid;grid-template-columns:1.2fr 1.3fr 1.4fr 1fr 150px;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(8,12,28,.35);font-size:14px}
 .ptr small{display:block;color:var(--mute);font-size:12px}.ptr code{font:700 13px Montserrat;color:var(--lav)}
 .ptr.pth{background:none;padding:0 14px;font:600 12px Montserrat;color:var(--mute)}
+.pcd{display:block;margin:6px auto 0;border:0;background:none;color:var(--lav);font:600 12px Montserrat;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pcf{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr) auto auto;gap:10px;align-items:end;padding:14px;margin-top:4px;border-radius:12px;background:rgba(146,114,232,.1);border:1px solid rgba(146,114,232,.3)}
+.pcf p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}.pcf label{display:grid;gap:4px;font:600 12px Montserrat;color:var(--mute)}.pcf input{min-height:40px}
+@media (max-width:900px){.pcf{grid-template-columns:1fr 1fr}}
 .pbtn{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:700 13px Montserrat;cursor:pointer;width:100%}
 .pbtn.ok{background:rgba(142,240,184,.15);border-color:rgba(142,240,184,.4);color:#8ef0b8}
 .ilist{display:flex;flex-wrap:wrap;gap:8px}.ilist span{padding:10px 14px;border-radius:14px;background:rgba(8,12,28,.35);font-size:14px}.ilist small{display:block;color:var(--mute);font-size:12px}
@@ -1199,7 +1203,7 @@ render();
 <script>
 /* Événements : création, participants, intéressés, scanner de billets */
 (async()=>{const $=id=>document.getElementById(id),esc=VYBZ.esc,eur=VYBZ.eur,C=window.claude&&window.claude.use?window.claude:null;
-let mapImg='',db=null,assets=null,can=false,EVS=[],TKS=[],CHK={},INTS=[],SOLD={},edit=null,poster='',F={dates:[],plan:[],tariffs:[]},sel=null,pday='',delArm=null,q='';
+let mapImg='',db=null,assets=null,can=false,EVS=[],TKS=[],CHK={},INTS=[],SOLD={},edit=null,poster='',F={dates:[],plan:[],tariffs:[]},sel=null,pday='',delArm=null,q='',cede=null;
 try{await VYBZ.lib('assets/ev.js')}catch{$('evList').innerHTML='<p class="hint">Module événements indisponible.</p>';return}
 const EV=window.EV;
 if(C){try{[db,assets]=await Promise.all([C.use('db'),C.use('assets')]);const u=await C.use('user');can=!!db&&(u?((await u.canEdit())??true):true)}catch{}}
@@ -1222,8 +1226,9 @@ function part(){const box=$('evPart'),e=sel&&evOf(sel);box.hidden=!e;if(!e)retur
   const T=tOf(e).filter(x=>!q||[x.t.first,x.t.last,x.t.email,x.t.phone,x.t.id].join(' ').toLowerCase().includes(q)),I=intOf(e);
   box.innerHTML=`<div class="box evpb"><div class="evph"><h3>Participants · ${esc(e.name)}</h3><div class="evpa"><input id="evQ" placeholder="Rechercher un nom, un e-mail, un n°..." value="${esc(q)}"><button type="button" class="btn ghost" data-cp="tk">Copier les e-mails</button></div></div>
     ${T.length?`<div class="ptab"><div class="ptr pth"><span>Participant</span><span>Tarif</span><span>Contact</span><span>N° billet</span><span>Présence</span></div>${T.map(({uid,t})=>{const ck=CHK[t.id],ok=ck&&ck.present;
-      return `<div class="ptr"><span><strong>${esc(t.first)} ${esc(t.last)}</strong></span><span>${esc(t.tariffLabel)}<small>${esc(EV.slotLabel(e,t))}</small></span><span>${esc(t.phone)}<small>${esc(t.email)}</small></span><span><code>${esc(t.id)}</code></span>
-      <span>${can?`<button type="button" class="pbtn${ok?' ok':''}" data-pres="${esc(uid)}|${esc(t.id)}">${ok?'✓ Présent':'Marquer présent'}</button>`:ok?'✓ Présent':'—'}</span></div>`}).join('')}</div>`:'<p class="hint">Aucun billet vendu pour l\'instant.</p>'}
+      return `<div class="ptr"><span><strong>${esc(t.first)} ${esc(t.last)}</strong>${Array.isArray(t.ceded)&&t.ceded.length?`<small>Cédé par ${esc(t.ceded[t.ceded.length-1].from)}</small>`:''}</span><span>${esc(t.tariffLabel)}<small>${esc(EV.slotLabel(e,t))}</small></span><span>${esc(t.phone)}<small>${esc(t.email)}</small></span><span><code>${esc(t.id)}</code></span>
+      <span>${can?`<button type="button" class="pbtn${ok?' ok':''}" data-pres="${esc(uid)}|${esc(t.id)}">${ok?'✓ Présent':'Marquer présent'}</button>${ok?'':`<button type="button" class="pcd" data-cede="${esc(t.id)}">${cede===t.id?'Annuler':'Céder le billet'}</button>`}`:ok?'✓ Présent':'—'}</span>
+      ${cede===t.id?`<form class="pcf" data-cf="${esc(uid)}|${esc(t.id)}"><p>Nouveau titulaire du billet ${esc(t.id)}. Le n° et le QR code restent les mêmes, sans remboursement.</p><label>Prénom<input name="first" required value=""></label><label>Nom<input name="last" required></label><label>Téléphone<input name="phone" type="tel"></label><label>E-mail<input name="email" type="email"></label><button class="btn fill" type="submit">Céder</button><button class="btn ghost" type="button" data-cede="${esc(t.id)}">Annuler</button></form>`:''}</div>`}).join('')}</div>`:'<p class="hint">Aucun billet vendu pour l\'instant.</p>'}
     <div class="evph" style="margin-top:26px"><h3>Intéressés · ${I.length}</h3>${I.length?'<button type="button" class="btn ghost" data-cp="int">Copier les e-mails</button>':''}</div>
     ${I.length?`<div class="ilist">${I.map(x=>`<span>${esc([x.first,x.last].filter(Boolean).join(' ')||'Client')}<small>${esc(x.email||'')}</small></span>`).join('')}</div>`:'<p class="hint">Personne n\'a encore cliqué sur « Je suis intéressé·e ».</p>'}
     <p class="hint" style="margin-top:14px">Les e-mails automatiques (rappels, dernières places) demandent un service d'envoi : en attendant, copie la liste dans ton outil d'e-mailing.</p></div>`;
@@ -1236,7 +1241,19 @@ $('evList').addEventListener('click',async ev=>{const b=ev.target.closest('butto
 $('evPart').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const e=evOf(sel);if(!e)return;
   if(b.dataset.cp==='tk'){copy([...new Set(tOf(e).map(x=>x.t.email).filter(Boolean))].join(', '),'E-mails des participants copiés');return}
   if(b.dataset.cp==='int'){copy([...new Set(intOf(e).map(x=>x.email).filter(Boolean))].join(', '),'E-mails des intéressés copiés');return}
+  if(b.dataset.cede){cede=cede===b.dataset.cede?null:b.dataset.cede;part();const i=document.querySelector('.pcf input');if(i)i.focus();return}
   if(b.dataset.pres){const [u,id]=b.dataset.pres.split('|');const x=TKS.find(y=>y.uid===u&&y.t.id===id);if(x){b.disabled=true;await presence(x,!(CHK[id]&&CHK[id].present));b.disabled=false}}});
+$('evPart').addEventListener('submit',async ev=>{const fm=ev.target.closest('.pcf');if(!fm)return;ev.preventDefault();
+  const [uid,id]=fm.dataset.cf.split('|'),v=Object.fromEntries(new FormData(fm)),nb=fm.querySelector('[type=submit]');
+  const n={first:String(v.first||'').trim(),last:String(v.last||'').trim(),phone:String(v.phone||'').trim(),email:String(v.email||'').trim()};if(!n.first||!n.last)return;
+  nb.disabled=true;
+  try{const ref=db.collection('tickets').doc(uid),snap=await ref.get(),d=JSON.parse(JSON.stringify(snap.exists?snap.data():{}));
+    const L=Array.isArray(d.tickets)?d.tickets:[],t=L.find(x=>x&&x.id===id);if(!t)throw 0;
+    const from=`${t.first} ${t.last}`;t.ceded=[...(Array.isArray(t.ceded)?t.ceded:[]),{from,fromEmail:t.email||'',fromPhone:t.phone||'',at:new Date().toISOString()}];
+    Object.assign(t,n);await ref.set({...d,tickets:L});
+    const x=TKS.find(y=>y.uid===uid&&y.t.id===id);if(x)x.t=JSON.parse(JSON.stringify(t));
+    cede=null;VYBZ.toast(`Billet cédé à ${esc(n.first)} ${esc(n.last)}`);list()}
+  catch{VYBZ.toast('La cession a échoué.');nb.disabled=false}});
 /* ---------- Présence + activation du code boutique ---------- */
 async function presence(x,on){const t=x.t,e=evOf(t.eventId);
   try{const now=new Date();await db.doc('checkin/'+t.id).set({present:on,at:now.toISOString(),uid:x.uid,eventId:t.eventId});CHK[t.id]={present:on,at:now.toISOString()};
