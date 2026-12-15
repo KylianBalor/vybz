@@ -70,20 +70,48 @@
 .gate{max-width:560px}
 @media (max-width:860px){.acc{grid-template-columns:1fr}.side{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none}.side>*{white-space:nowrap}.kpis{grid-template-columns:1fr 1fr}}
 
-.tkl{display:grid;gap:16px}
-.tkc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;padding:22px;border-radius:26px;background:linear-gradient(135deg,#1f1a4a,#151c36);border:1px solid var(--line);position:relative;overflow:hidden}
-.tkc::after{content:"";position:absolute;left:214px;top:-12px;bottom:-12px;border-left:2px dashed rgba(223,211,251,.18)}
-.tkc.in{border-color:rgba(69,201,140,.5)}
-.tq{width:190px;height:190px;border-radius:18px;background:#fff;display:grid;place-items:center;padding:10px}
-.tq svg{width:100%;height:auto;display:block}
-.ti{padding-left:12px;min-width:0}.ti h3{margin:8px 0 4px;font-size:22px}.ti p{margin:0}.tl1{font:600 15px Montserrat;color:var(--lav)}
-.ti dl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0}.ti dt{font:600 11px Montserrat;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}.ti dd{margin:2px 0 0;font-weight:600}
-.here{color:#6fe0a8;font:700 14px Montserrat;margin-top:10px!important}
-.tpc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(146,114,232,.12);border:1px solid rgba(146,114,232,.3)}
-.tpc span{font:600 13px Montserrat;color:var(--mute)}.tpc code{font:800 16px Poppins;letter-spacing:.04em}
-.ps{font:700 12px Montserrat;padding:5px 10px;border-radius:999px}.ps.on{background:rgba(69,201,140,.18);color:#6fe0a8}.ps.off{background:rgba(255,255,255,.08);color:var(--mute)}.ps.wait{background:rgba(223,211,251,.14);color:var(--lav)}
-.tact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}.tact .btn{min-height:44px}.tact .lnk{color:var(--lav);font:600 14px Montserrat;text-decoration:underline}
-@media (max-width:640px){.tkc{grid-template-columns:1fr;justify-items:center}.tkc::after{display:none}.ti{padding:0;width:100%}}
+
+.order .bought,.order .cover::after{display:none!important}
+.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}
+.gtag{display:inline-block;margin-top:6px;font:700 11px Montserrat;padding:4px 9px;border-radius:999px;background:rgba(255,179,120,.14);color:#ffc89a;border:1px solid rgba(255,179,120,.35)}
+.mx .gtag{margin:6px 4px 0}.it .gtag{margin:0 0 0 8px;vertical-align:2px}.mx.gone .cover{filter:saturate(.5) brightness(.85)}
+.wpg{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:26px}
+.wpg button{min-width:42px;height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Montserrat;cursor:pointer}
+.wpg button:hover{border-color:var(--v)}.wpg button[aria-current]{background:var(--v);border-color:var(--v);color:#fff}
+/* Mes billets */
+.tev{margin-bottom:26px;border-radius:28px;border:1px solid rgba(146,114,232,.3);background:linear-gradient(180deg,#18204a,#121833);padding:clamp(14px,2.2vw,22px)}
+.tev.past{opacity:.6;filter:saturate(.6)}
+.teh{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:16px}
+.tvis{width:84px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#9272E8,#3a2a86 55%,#17213C)}
+.tvis img{width:100%;height:100%;object-fit:cover;display:block}.tgen{display:grid;place-items:center;height:100%}.tgen i{font:italic 900 20px Poppins;color:#fff}
+.teh h3{margin:6px 0 6px;font-size:clamp(20px,2.4vw,26px);line-height:1.1}
+.teh p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;color:#cfd3e6;font:600 13px Montserrat}.teh p span{display:inline-flex;gap:6px;align-items:center}.teh p svg{color:var(--v)}
+.tcount{text-align:right;display:grid;justify-items:end;gap:2px}.tcount b{font:900 30px/1 Poppins}.tcount small{color:var(--mute);font:600 12px Montserrat}.tcount .lnk{margin-top:6px;color:var(--lav);font:600 13px Montserrat;text-decoration:underline}
+.tkl{display:grid;gap:12px}
+.tkc{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0;padding:0;border-radius:22px;background:#0f1530;border:1px solid var(--line);position:relative;overflow:visible;
+  -webkit-mask:radial-gradient(circle 12px at calc(100% - 190px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at calc(100% - 190px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 12px at calc(100% - 190px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at calc(100% - 190px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tkc::after{content:"";position:absolute;right:190px;top:16px;bottom:16px;border-left:2px dashed rgba(223,211,251,.2)}
+.tkc.in{background:linear-gradient(90deg,rgba(69,201,140,.1),#0f1530 60%)}
+.ti{padding:18px 20px;min-width:0}
+.tth{display:flex;align-items:center;gap:12px}.tth>div{min-width:0}.tth b{display:block;font:800 17px Poppins}.tth small{color:var(--mute);font:600 13px Montserrat}
+.tav{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,#b39bf3,#6b4fd1);color:#fff;font:800 15px Poppins}
+.here{margin-left:auto;font:700 12px Montserrat;color:#6fe0a8;background:rgba(69,201,140,.15);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.tl1{margin:12px 0 0;font:600 14px Montserrat;color:var(--lav)}
+.tpc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(146,114,232,.12);border:1px solid rgba(146,114,232,.3)}
+.tpc span{font:600 12px Montserrat;color:var(--mute)}.tpc code{font:800 15px Poppins;letter-spacing:.04em}
+.ps{font:700 11px Montserrat;padding:4px 9px;border-radius:999px}.ps.on{background:rgba(69,201,140,.18);color:#6fe0a8}.ps.off{background:rgba(255,255,255,.08);color:var(--mute)}.ps.wait{background:rgba(223,211,251,.14);color:var(--lav)}
+.tact{margin-top:14px}.tact .btn{min-height:42px;gap:8px}
+.tstub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px}
+.tq{width:150px;height:150px;border-radius:16px;background:#fff;display:grid;place-items:center;padding:8px;border:0;cursor:zoom-in;transition:transform .2s}
+.tq:hover{transform:scale(1.03)}.tq svg{width:100%;height:auto;display:block}
+.tstub small{font:700 11px Montserrat;color:var(--mute);letter-spacing:.04em}.tzoom{font:600 11px Montserrat;color:var(--lav)}
+.tpast{margin:34px 0 14px;font-size:20px;color:var(--mute)}
+.qrbig{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(5,8,18,.85);backdrop-filter:blur(8px)}
+.qrb{display:grid;justify-items:center;gap:8px;width:min(420px,100%);padding:24px;border-radius:28px;background:#fff;color:var(--navy);text-align:center}
+.qrw{width:100%}.qrw svg{width:100%;height:auto;display:block}.qrb b{font:800 20px Poppins;margin-top:6px}.qrb small{color:#555b78;font:600 13px Montserrat}.qrb .btn{margin-top:10px;width:100%}
+@media (max-width:640px){.teh{grid-template-columns:64px minmax(0,1fr)}.tvis{width:64px}.tcount{grid-column:1/-1;grid-auto-flow:column;justify-content:start;align-items:baseline;gap:8px;text-align:left}
+ .tkc{grid-template-columns:1fr;-webkit-mask:none;mask:none}.tkc::after{right:auto;left:16px;right:16px;top:auto;bottom:auto;border-left:0}.tstub{border-top:2px dashed rgba(223,211,251,.2)}.tq{width:200px;height:200px}}
 </style>
 </head>
 <body>
@@ -100,23 +128,40 @@
 {
 
 const {esc,eur,cover}=VYBZ,root=document.getElementById('root');
-let TK=[],EVM={},CHK={},db,uid,orders=[],files={},CM=[],CO={},cmT=null,ups={},tab=['profil','achats','souhaits','mix','custom','billets'].includes(location.hash.slice(1))?location.hash.slice(1):'mix',me=null;
+let wpg=0,TK=[],EVM={},CHK={},db,uid,orders=[],files={},CM=[],CO={},cmT=null,ups={},tab=['profil','achats','souhaits','mix','custom','billets'].includes(location.hash.slice(1))?location.hash.slice(1):'mix',me=null;
+const gone=sl=>{const p=VYBZ.bySlug(sl);return VYBZ.fromDb&&(!p||p.status==='hidden')};
+const GONE='<span class="gtag" title="Ce mix n\'est plus vendu sur la boutique. Tu gardes tes fichiers.">Retiré de la boutique</span>';
+const fmtPh=v=>{let d=String(v||'').replace(/^\s*(\+|00)\s*33\s*0?/,'0').replace(/\D/g,'');if(/^33/.test(d))d='0'+d.slice(2);return d.slice(0,10).replace(/(\d{2})(?=\d)/g,'$1 ')};
+document.addEventListener('input',e=>{if(e.target.id!=='ph')return;const el=e.target,end=el.selectionStart===el.value.length;el.value=fmtPh(el.value);if(end)el.selectionStart=el.selectionEnd=el.value.length});
 const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 function shell(){root.innerHTML=`<div class="acc"><nav class="side" role="tablist"><button role="tab" data-tab="mix" aria-selected="${tab==='mix'}">Mes mix<span class="tb">${VYBZ.owned.size}</span></button><button role="tab" data-tab="souhaits" aria-selected="${tab==='souhaits'}">Liste de souhaits<span class="tb">${VYBZ.wish.list().length}</span></button><button role="tab" data-tab="custom" aria-selected="${tab==='custom'}">Custom Mix${CM.length?`<span class="tb">${CM.length}</span>`:''}</button><button role="tab" data-tab="billets" aria-selected="${tab==='billets'}">Mes billets${TK.length?`<span class="tb">${TK.length}</span>`:''}</button><button role="tab" data-tab="achats" aria-selected="${tab==='achats'}">Mes commandes</button><button role="tab" data-tab="profil" aria-selected="${tab==='profil'}">Mon profil</button><a class="btn ghost" href="boutique.html" style="margin-top:10px">Retour à la boutique</a><button type="button" class="btn ghost" id="logout" style="margin-top:4px;border-color:rgba(255,138,154,.4);color:#ff8a9a">Se déconnecter</button></nav><div id="pane"></div></div>`;
   root.querySelector('.side').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;history.replaceState(null,'','#'+tab);shell();draw()};root.querySelector('#logout').onclick=()=>VYBZ.logout()}
 /* MES BILLETS : QR code à présenter à l'entrée, code boutique activé au scan */
 function tkDraw(pane){if(!window.EV){pane.innerHTML='<p class="muted">Chargement...</p>';VYBZ.lib('assets/ev.js').then(draw).catch(()=>{});return}
   if(!TK.length){pane.innerHTML=`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Aucun billet pour l'instant</h2><p class="muted" style="margin:10px 0 22px">Conventions et stages step &amp; aéro : tes billets apparaîtront ici avec leur QR code.</p><a class="btn fill" href="evenements.html">Voir les événements</a></div>`;return}
-  const now=Date.now();
-  pane.innerHTML=`<div class="whead"><h2>Mes billets</h2><span class="muted">Présente le QR code à l'entrée de l'événement</span></div><div class="tkl">`+[...TK].reverse().map(t=>{const ev=EVM[t.eventId],ck=CHK[t.id],pr=t.promoCode&&VYBZ.PROMOS.find(x=>x.code===t.promoCode&&x.ticketId===t.id),used=t.promoCode&&VYBZ.TKUSED.has(t.promoCode),end=pr&&pr.end?new Date(pr.end).getTime():0;
-    const pst=!t.promoCode?'':used?'<b class="ps off">Utilisé</b>':pr&&pr.active&&(!end||end>now)?`<b class="ps on">Actif${pr.end?' jusqu\'au '+esc(VYBZ.fmtWhen(pr.end)):''}</b>`:pr?'<b class="ps off">Expiré</b>':'<b class="ps wait">Activé au scan de ton billet</b>';
-    return `<article class="tkc${ck&&ck.present?' in':''}"><div class="tq" data-qr="${esc(t.id)}"></div><div class="ti"><span class="chip">${esc(ev?ev.kind:'Événement')}</span><h3>${esc(ev?ev.name:t.eventName)}</h3>
-      <p class="tl1">${esc(EV.slotLabel(ev,t)||(ev?EV.range(ev.dates):''))}</p>${ev&&(ev.place||ev.city)?`<p class="muted">${esc([ev.place,ev.city].filter(Boolean).join(' · '))}</p>`:''}
-      <dl><div><dt>Billet</dt><dd>${esc(t.first)} ${esc(t.last)}</dd></div><div><dt>Tarif</dt><dd>${esc(t.tariffLabel)} · ${eur(+t.price||0)}</dd></div><div><dt>N°</dt><dd>${esc(t.id)}</dd></div></dl>
-      ${ck&&ck.present?'<p class="here">✓ Présence validée</p>':''}
+  const now=Date.now(),G={};[...TK].reverse().forEach(t=>{(G[t.eventId]=G[t.eventId]||[]).push(t)});
+  const grp=Object.entries(G).map(([id,L])=>{const ev=EVM[id];return{id,ev,L,past:ev?(EV.past(ev)||ev.status==='done'):false,d:ev&&ev.dates[0]||''}});
+  const up=grp.filter(g=>!g.past).sort((a,b)=>a.d.localeCompare(b.d)),old=grp.filter(g=>g.past).sort((a,b)=>b.d.localeCompare(a.d));
+  const tick=t=>{const ev=EVM[t.eventId],ck=CHK[t.id],pr=t.promoCode&&VYBZ.PROMOS.find(x=>x.code===t.promoCode&&x.ticketId===t.id),used=t.promoCode&&VYBZ.TKUSED.has(t.promoCode),end=pr&&pr.end?new Date(pr.end).getTime():0;
+    const pst=!t.promoCode?'':used?'<b class="ps off">Utilisé</b>':pr&&pr.active&&(!end||end>now)?`<b class="ps on">Actif${pr.end?' jusqu\'au '+esc(VYBZ.fmtWhen(pr.end)):''}</b>`:pr?'<b class="ps off">Expiré</b>':'<b class="ps wait">Activé au scan</b>';
+    return `<article class="tkc${ck&&ck.present?' in':''}"><div class="ti"><div class="tth"><span class="tav">${esc((t.first||'?')[0].toUpperCase())}</span><div><b>${esc(t.first)} ${esc(t.last)}</b><small>${esc(t.tariffLabel)} · ${eur(+t.price||0)}</small></div>${ck&&ck.present?'<span class="here">✓ Présent·e</span>':''}</div>
+      ${ev&&ev.dates.length>1||t.kind==='class'||t.kind==='half'?`<p class="tl1">${esc(EV.slotLabel(ev,t)||'')}</p>`:''}
       ${t.promoCode?`<div class="tpc"><span>Code boutique</span><code>${esc(t.promoCode)}</code>${pst}</div>`:''}
-      <div class="tact"><button type="button" class="btn ghost" data-tkdl="${esc(t.id)}">Télécharger le billet</button>${ev?`<a class="lnk" href="evenements.html#${esc(ev.id)}">Voir l'événement</a>`:''}</div></div></article>`}).join('')+'</div>';
+      <div class="tact"><button type="button" class="btn ghost" data-tkdl="${esc(t.id)}">${TDLI}Télécharger</button></div></div>
+      <div class="tstub"><button type="button" class="tq" data-qr="${esc(t.id)}" data-big="${esc(t.id)}" aria-label="Agrandir le QR code"></button><small>N° ${esc(t.id)}</small><span class="tzoom">Toucher pour agrandir</span></div></article>`};
+  const block=(g)=>{const ev=g.ev;return `<section class="tev${g.past?' past':''}"><header class="teh"><div class="tvis">${ev?vis(ev):''}</div><div><span class="chip">${esc(ev?ev.kind:'Événement')}</span><h3>${esc(ev?ev.name:g.L[0].eventName)}</h3>
+      <p>${ev?`<span>${ICA}${esc(EV.range(ev.dates))}</span>`:''}${ev&&(ev.place||ev.city)?`<span>${ICP}${esc([ev.place,ev.city].filter(Boolean).join(' · '))}</span>`:''}</p></div>
+      <div class="tcount"><b>${g.L.length}</b><small>billet${g.L.length>1?'s':''}</small>${ev&&!g.past?`<a class="lnk" href="evenements.html#${esc(ev.id)}">Voir l'événement</a>`:''}</div></header>
+      <div class="tkl">${g.L.map(tick).join('')}</div></section>`};
+  pane.innerHTML=`<div class="whead"><h2>Mes billets</h2><span class="muted">Présente le QR code à l'entrée de l'événement</span></div>`+up.map(block).join('')+(old.length?`<h3 class="tpast">Événements passés</h3>${old.map(block).join('')}`:'');
   pane.querySelectorAll('[data-qr]').forEach(async el=>{try{el.innerHTML=await EV.qrSvg(EV.qrText(uid,el.dataset.qr),170)}catch{}})}
+const ICA='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',ICP='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  TDLI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>';
+const vis=ev=>ev.poster?`<img src="${esc(ev.poster)}" alt="">`:`<span class="tgen"><i>VYBZ</i></span>`;
+document.addEventListener('click',async e=>{const q=e.target.closest('[data-big]');if(!q||!root.contains(q))return;const t=TK.find(x=>x.id===q.dataset.big);if(!t)return;
+  const m=document.createElement('div');m.className='qrbig';m.innerHTML=`<div class="qrb" role="dialog" aria-modal="true" aria-label="QR code du billet"><div class="qrw">${q.innerHTML}</div><b>${esc(t.first)} ${esc(t.last)}</b><small>${esc(t.tariffLabel)} · ${esc(t.id)}</small><button type="button" class="btn fill">Fermer</button></div>`;
+  m.addEventListener('click',ev=>{if(ev.target===m||ev.target.closest('button'))m.remove()});document.body.appendChild(m);m.querySelector('button').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wp]');if(!b||!root.contains(b))return;wpg=+b.dataset.wp;draw();document.getElementById('pane')?.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-tkdl]');if(!b||!root.contains(b))return;const t=TK.find(x=>x.id===b.dataset.tkdl);if(!t)return;
   const dl=window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null;if(!dl){VYBZ.toast('Le téléchargement n\'est pas disponible ici.');return}
   b.disabled=true;try{const blob=await EV.ticketPng(t,EVM[t.eventId],uid);await dl.save({filename:`Billet VYBZ - ${t.first} ${t.last} - ${t.id}.png`,data:blob})}catch(er){if(!(er&&er.code==='declined'))VYBZ.toast('Le téléchargement a échoué.')}b.disabled=false});
@@ -168,32 +213,32 @@ const dlBtns=slug=>{const f=files[slug];return f===undefined?'<span class="muted
 function draw(){const pane=document.getElementById('pane');if(!pane)return;
   const tb=root.querySelectorAll('.side .tb');if(tb.length>=2){tb[0].textContent=VYBZ.owned.size;tb[1].textContent=VYBZ.wish.list().length}
   if(tab==='mix'){const L=[];const seen=new Set();[...orders].reverse().forEach(o=>o.items.forEach(i=>{if(seen.has(i.slug))return;seen.add(i.slug);L.push({i,o})}));
-    pane.innerHTML=`<div class="whead"><h2>Mes mix</h2><span class="muted">${L.length} mix · retélécharge-les quand tu veux</span></div>`+(L.length?`<div class="mixg">${L.map(({i,o})=>{const p=VYBZ.bySlug(i.slug)||VYBZ.normalize(i.slug,{name:i.name});return `<article class="mx"><a href="produit.html#${esc(i.slug)}">${cover(p,400)}</a><div><h3>${esc(i.name)}</h3><small>${esc([p.type,p.col].filter(Boolean).join(' · '))} · acheté le ${fmt(o.date)}</small></div><div class="dl">${dlBtns(i.slug)}</div></article>`}).join('')}</div>`:`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Aucun mix pour l'instant</h2><p class="muted" style="margin:10px 0 22px">Les mix que tu achètes apparaîtront ici, prêts à être téléchargés.</p><a class="btn fill" href="boutique.html">Découvrir les mix</a></div>`);
-  } else if(tab==='souhaits'){const L=VYBZ.wish.list().map(VYBZ.bySlug).filter(Boolean);
-    pane.innerHTML=`<div class="whead"><h2>Ma liste de souhaits</h2><span class="muted">${L.length} mix</span></div>`+(L.length?`<div class="grid">${L.map(VYBZ.card).join('')}</div>`:`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Ta liste est vide</h2><p class="muted" style="margin:10px 0 22px">Clique sur le cœur d'un mix pour le garder ici. Il disparaît de la liste quand tu l'achètes.</p><a class="btn fill" href="boutique.html">Parcourir la boutique</a></div>`);
+    pane.innerHTML=`<div class="whead"><h2>Mes mix</h2><span class="muted">${L.length} mix · retélécharge-les quand tu veux</span></div>`+(L.length?`<div class="mixg">${L.map(({i,o})=>{const p=VYBZ.bySlug(i.slug)||VYBZ.normalize(i.slug,{name:i.name});return `<article class="mx${gone(i.slug)?' gone':''}">${gone(i.slug)?cover(p,400):`<a href="produit.html#${esc(i.slug)}">${cover(p,400)}</a>`}<div><h3>${esc(i.name)}</h3>${gone(i.slug)?GONE:''}<small>${esc([p.type,p.col].filter(Boolean).join(' · '))} · acheté le ${fmt(o.date)}</small></div><div class="dl">${dlBtns(i.slug)}</div></article>`}).join('')}</div>`:`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Aucun mix pour l'instant</h2><p class="muted" style="margin:10px 0 22px">Les mix que tu achètes apparaîtront ici, prêts à être téléchargés.</p><a class="btn fill" href="boutique.html">Découvrir les mix</a></div>`);
+  } else if(tab==='souhaits'){const L=VYBZ.wish.list().map(VYBZ.bySlug).filter(Boolean),PG=10,np=Math.max(1,Math.ceil(L.length/PG));wpg=Math.min(Math.max(0,wpg),np-1);const V=L.slice(wpg*PG,wpg*PG+PG);
+    pane.innerHTML=`<div class="whead"><h2>Ma liste de souhaits</h2><span class="muted">${L.length} article${L.length>1?'s':''}</span></div>`+(L.length?`<div class="grid">${V.map(VYBZ.card).join('')}</div>${np>1?`<nav class="wpg" aria-label="Pages de la liste">${wpg>0?`<button type="button" data-wp="${wpg-1}" aria-label="Page précédente">‹</button>`:''}${Array.from({length:np},(_,k)=>`<button type="button" data-wp="${k}"${k===wpg?' aria-current="page"':''}>${k+1}</button>`).join('')}${wpg<np-1?`<button type="button" data-wp="${wpg+1}" aria-label="Page suivante">›</button>`:''}</nav>`:''}`:`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Ta liste est vide</h2><p class="muted" style="margin:10px 0 22px">Clique sur le cœur d'un mix pour le garder ici. Il disparaît de la liste quand tu l'achètes.</p><a class="btn fill" href="boutique.html">Parcourir la boutique</a></div>`);
   } else if(tab==='billets'){ tkDraw(pane);
   } else if(tab==='custom'){ cmDraw(pane);
   } else if(tab==='achats'){
     const n=orders.reduce((a,o)=>a+o.items.length,0),sum=orders.reduce((a,o)=>a+(+o.total||0),0);
-    pane.innerHTML=`<div class="kpis"><div class="kpi"><small>Commandes</small><strong>${orders.length}</strong></div><div class="kpi"><small>Mix achetés</small><strong>${n}</strong></div><div class="kpi"><small>Total dépensé</small><strong>${eur(sum)}</strong></div></div>`+
+    pane.innerHTML=`<div class="kpis k2"><div class="kpi"><small>Commandes</small><strong>${orders.length}</strong></div><div class="kpi"><small>Articles achetés</small><strong>${n}</strong></div></div>`+
     (orders.length?[...orders].reverse().map(o=>`<article class="order"><div class="oh"><div><strong>${esc(o.id)}</strong><br><small>${fmt(o.date)} · ${esc(o.status||'payée')}</small></div><strong>${eur(+o.total||0)}</strong></div>
       ${o.items.map(i=>{const p=VYBZ.bySlug(i.slug)||VYBZ.normalize(i.slug,{name:i.name});const f=files[i.slug];
-        return `<div class="it">${cover(p,160)}<div><strong>${esc(i.name)}</strong>
+        return `<div class="it">${cover(p,160)}<div><strong>${esc(i.name)}</strong>${gone(i.slug)?GONE:''}
         <div class="dl">${dlBtns(i.slug)}</div></div></div>`}).join('')}
       ${o.discounts&&o.discounts.length?`<p class="muted">Remises : ${o.discounts.map(d=>esc(d.label)+' −'+eur(+d.amount||0)).join(' · ')}</p>`:''}</article>`).join(''):`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Aucun achat pour l'instant</h2><p class="muted" style="margin:10px 0 22px">Tes mix achetés et leurs fichiers apparaîtront ici.</p><a class="btn fill" href="boutique.html">Découvrir les mix</a></div>`);
   } else {
     pane.innerHTML=`<form class="panel" id="pf" novalidate style="max-width:640px"><h3 style="font-size:22px;margin-bottom:18px">Mes informations</h3>
       <div class="row2"><div class="field"><label for="fn">Prénom</label><input id="fn" autocomplete="given-name"></div><div class="field"><label for="ln">Nom</label><input id="ln" autocomplete="family-name"></div></div>
       <div class="field"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email"></div>
-      <div class="field"><label for="ph">Téléphone</label><input id="ph" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="ph">Téléphone</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="14" placeholder="06 12 34 56 78"></div>
       <label class="nlbox" style="margin-bottom:18px"><input type="checkbox" id="nl"><span class="nlt"><b>Recevoir la newsletter VYBZ</b><small>Reçois ton mix gratuitement</small></span><i class="nlv" aria-hidden="true"></i></label>
       <button class="btn fill" type="submit">Enregistrer</button><div class="ok" id="pok" role="status"></div></form>`;
     db.doc('data/users/'+uid+'/profile').get().then(s=>{const d=s.exists?s.data():{};const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||''};
-      set('fn',d.firstName||(me&&me.name||'').split(' ')[0]);set('ln',d.lastName);set('em',d.email||(me&&me.email));set('ph',d.phone);const nl=document.getElementById('nl');if(nl)nl.checked=!!d.newsletter}).catch(()=>{});
+      set('fn',d.firstName||(me&&me.name||'').split(' ')[0]);set('ln',d.lastName);set('em',d.email||(me&&me.email));set('ph',fmtPh(d.phone||''));const nl=document.getElementById('nl');if(nl)nl.checked=!!d.newsletter}).catch(()=>{});
     VYBZ.fmtInputs(document.getElementById('pf'),{'#fn':VYBZ.fmtFirst,'#ln':VYBZ.fmtLast,'#em':VYBZ.fmtMail});
     document.getElementById('pf').addEventListener('submit',async e=>{e.preventDefault();const v0=id=>document.getElementById(id).value.trim().slice(0,120),F={fn:VYBZ.fmtFirst,ln:VYBZ.fmtLast,em:VYBZ.fmtMail},v=id=>F[id]?F[id](v0(id)).trim():v0(id);const ok=document.getElementById('pok');
       const em=v('em');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ok.textContent='Adresse e-mail invalide.';return}
-      try{await db.doc('data/users/'+uid+'/profile').set({firstName:v('fn'),lastName:v('ln'),email:em,phone:v('ph'),newsletter:document.getElementById('nl').checked});if(em)await VYBZ.setAuthEmail(em);ok.textContent='Informations enregistrées.'}
+      try{await db.doc('data/users/'+uid+'/profile').set({firstName:v('fn'),lastName:v('ln'),email:em,phone:fmtPh(v('ph')),newsletter:document.getElementById('nl').checked});if(em)await VYBZ.setAuthEmail(em);ok.textContent='Informations enregistrées.'}
       catch{ok.textContent="L'enregistrement a échoué."}});
   }}
 function loadFiles(){const need=[...new Set(orders.flatMap(o=>o.items.map(i=>i.slug)))].filter(s=>files[s]===undefined);

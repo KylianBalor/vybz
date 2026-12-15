@@ -49,14 +49,53 @@
 .modal .field input{min-height:48px}
 .small{font-size:13px;color:var(--mute)}
 
+/* refonte 2026-12-15 */
+.chd{position:relative;overflow:hidden;text-align:center;padding:clamp(40px,6vw,72px) 0 clamp(20px,3vw,34px)}
+.chd::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 50% 0%,rgba(146,114,232,.35),transparent 65%);pointer-events:none}
+.chd .wrap{position:relative}.chd h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.045em;margin:0}.chd h1 em{font-style:italic;color:var(--v)}
+.cst{list-style:none;display:flex;justify-content:center;gap:clamp(8px,2vw,26px);padding:0;margin:22px 0 0;flex-wrap:wrap}
+.cst li{display:flex;align-items:center;gap:8px;font:700 13px Montserrat;color:var(--mute)}
+.cst li+li::before{content:"";width:clamp(16px,4vw,48px);height:2px;background:var(--line);margin-right:clamp(0px,1vw,10px)}
+.cst b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:800 12px Poppins}
+.cst li.on{color:var(--ink)}.cst li.on b{background:var(--v);border-color:var(--v);color:#fff}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.lh h2{font-size:22px;margin:0;display:flex;align-items:center;gap:10px}
+.lh h2 span{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:rgba(146,114,232,.25);color:var(--lav);font:800 13px Montserrat}
+.lnk{background:none;border:0;color:var(--mute);font:600 13px Montserrat;text-decoration:underline;cursor:pointer;min-height:40px}.lnk:hover{color:#ff8a9a}
+.lines{display:grid;gap:12px}
+.line{grid-template-columns:104px minmax(0,1fr) auto;margin:0;padding:14px;border-radius:24px;transition:border-color .2s}
+.line:hover{border-color:rgba(146,114,232,.45)}
+.lc .cover{border-radius:16px}
+.li h3{font-size:19px;margin:0}
+.lt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lt span{font:700 11px Montserrat;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#cfd3e6}
+.ldl{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--lav)!important;font:600 12px Montserrat!important}
+.lr{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch;gap:10px}
+.lp{font:800 20px Poppins;text-align:right}.lp s{display:block;color:var(--mute);font:600 13px Montserrat}
+.rmb{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.rmb:hover{color:#ff8a9a;border-color:rgba(255,138,154,.5);background:rgba(255,138,154,.08)}
+.pwb{margin-top:22px}.pwb h3{font-size:18px;margin:0 0 10px}
+.sumc{padding:clamp(22px,3vw,30px);border-radius:30px;background:linear-gradient(180deg,#171f42,#10162f) padding-box,linear-gradient(160deg,rgba(146,114,232,.8),rgba(146,114,232,.12) 40%,rgba(223,211,251,.3)) border-box;border:1.5px solid transparent;box-shadow:0 40px 90px -50px rgba(146,114,232,.7)}
+.sumc h3{font-size:22px;margin:0 0 10px}
+.sumc .t{font-size:26px}
+.save{margin:4px 0 0;padding:10px 14px;border-radius:14px;background:rgba(142,240,184,.12);color:#8ef0b8;font:700 13px Montserrat;text-align:center}
+.cdet{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.cdet summary{cursor:pointer;font:700 14px Montserrat;color:var(--lav);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.cdet summary::-webkit-details-marker{display:none}.cdet summary::after{content:"+";font:700 18px Poppins}.cdet[open] summary::after{content:"−"}
+.reas{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.reas li{display:flex;align-items:center;gap:10px;font:600 13px Montserrat;color:#cfd3e6}.reas svg{flex:none;color:var(--v)}
+.empty{padding:60px 20px 70px;background:radial-gradient(60% 80% at 50% 0%,rgba(146,114,232,.14),transparent 70%)}
+.evy{width:120px;height:120px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle,#0f1429 0 7%,#9272E8 8% 26%,#17213C 27%),repeating-radial-gradient(circle,#17213C 0 3px,#1e2a4d 3px 4px);box-shadow:0 30px 60px -20px rgba(146,114,232,.6);animation:spin 8s linear infinite}
+@media (prefers-reduced-motion:reduce){.evy{animation:none}}
+@media (max-width:520px){.cst{flex-wrap:nowrap;gap:6px}.cst li{font-size:11px;gap:5px}.cst li+li::before{width:10px;margin-right:0}.cst b{width:24px;height:24px}.line{grid-template-columns:80px minmax(0,1fr)}.lr{grid-column:1/-1;flex-direction:row;align-items:center}.lp{text-align:left}}
+
 </style>
 </head>
 <body>
 <main>
-<section class="phead"><div class="glow"></div><div class="wrap">
-  <div class="kicker">Panier</div><h1>Ton <em>panier</em></h1>
+<section class="chd"><div class="wrap">
+  <h1>Ton <em>panier</em></h1>
+  <ol class="cst" aria-label="Étapes de la commande"><li class="on"><b>1</b>Panier</li><li><b>2</b>Paiement</li><li><b>3</b>Téléchargement</li></ol>
 </div></section>
-<section class="band" style="padding-top:48px"><div class="wrap" id="cart"></div></section>
+<section class="band" style="padding-top:8px"><div class="wrap" id="cart"></div></section>
 <div class="modal" id="modal" hidden><form class="panel" id="co" novalidate style="max-width:460px;width:100%">
   <h3 style="font-size:24px">Finaliser la commande</h3>
   <p class="small" style="margin:6px 0 18px" id="coSum"></p>
@@ -77,28 +116,35 @@ const box=document.getElementById('cart');
 let code=''; try{code=sessionStorage.getItem('vybz-code')||''}catch{}
 function draw(){
   const items=cart.lines();
-  if(!items.length){box.innerHTML=`<div class="empty"><h2>Ton panier est vide</h2><p>Découvre nos derniers mix et trouve le rythme de ta prochaine séance.</p><a class="btn fill" href="boutique.html">Aller à la boutique</a></div>`;return}
-  const t=cart.totals(code);
-  const packs=VYBZ.PROMOS.filter(p=>p.kind==='auto'&&p.type==='pack'&&VYBZ.live(p)).sort((a,b)=>a.packQty-b.packQty);
-  const n=items.filter(([p])=>packs.some(pr=>VYBZ.eligible(pr,p))).reduce((a,[,q])=>a+q,0);
-  const next=packs.find(pr=>pr.packQty>n);
-  box.innerHTML=`<div class="cartw"><div>${VYBZ.packWidget(4)?`<div style="margin-bottom:14px">${VYBZ.packWidget(4)}</div>`:''}${items.map(([p,q])=>`<div class="line">
-      <a href="produit.html#${esc(p.slug)}">${cover(p,200)}</a>
-      <div><h3><a href="produit.html#${esc(p.slug)}">${esc(p.name)}</a></h3><small>${eur(p.price)} · ${esc([p.type,p.col].filter(Boolean).join(' · '))}</small>
-        ${VYBZ.owned.has(p.slug)?'<p class="ownd">Déjà acheté : tu le retrouves dans ton compte.</p>':''}<div class="ctl"><button class="rm" data-rm="${esc(p.slug)}">Retirer</button></div></div>
-      <div class="lp">${p.sale?`<s style="display:block;color:var(--mute);font-size:13px;font-weight:600">${eur(p.base)}</s>`:''}${eur(p.price)}</div></div>`).join('')}</div>
-    <aside class="panel sumc"><h3 style="font-size:22px;margin-bottom:10px">Récapitulatif</h3>
-      <div class="r"><span>Sous-total</span><strong>${eur(t.sub)}</strong></div>
+  if(!items.length){box.innerHTML=`<div class="empty"><div class="evy" aria-hidden="true"></div><h2>Ton panier est vide</h2><p>Découvre nos derniers mix et trouve le rythme de ta prochaine séance.</p><a class="btn fill" href="boutique.html">Aller à la boutique</a></div>`;return}
+  const t=cart.totals(code),N=items.length;
+  const TR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+  const OK=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const pw=VYBZ.packWidget(4);
+  box.innerHTML=`<div class="cartw"><div>
+      <div class="lh"><h2>Tes articles <span>${N}</span></h2><button type="button" class="lnk" id="clr">Vider le panier</button></div>
+      <div class="lines">${items.map(([p])=>`<div class="line">
+      <a class="lc" href="produit.html#${esc(p.slug)}">${cover(p,200)}</a>
+      <div class="li"><h3><a href="produit.html#${esc(p.slug)}">${esc(p.name)}</a></h3><div class="lt">${[p.type,p.col].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+        ${VYBZ.owned.has(p.slug)?'<p class="ownd">Déjà acheté : tu le retrouves dans ton compte.</p>':''}<small class="ldl">${OK('<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>')}Téléchargement dès le paiement</small></div>
+      <div class="lr"><div class="lp">${p.sale?`<s>${eur(p.base)}</s>`:''}${eur(p.price)}</div><button class="rmb" data-rm="${esc(p.slug)}" aria-label="Retirer ${esc(p.name)} du panier">${TR}</button></div></div>`).join('')}</div>
+      ${pw?`<div class="pwb"><h3>Économise avec les packs</h3>${pw}</div>`:''}</div>
+    <aside class="sumc"><h3>Récapitulatif</h3>
+      <div class="r"><span>Sous-total · ${N} article${N>1?'s':''}</span><strong>${eur(t.sub)}</strong></div>
       ${t.lines.map(l=>`<div class="r disc"><span>${esc(l.label)}</span><strong>−${eur(l.amount)}</strong></div>`).join('')}
       <div class="r t"><span>Total TTC</span><strong>${eur(t.total)}</strong></div>
+      ${t.disc>0?`<p class="save">Tu économises ${eur(t.disc)}</p>`:''}
+      <details class="cdet"${code?' open':''}><summary>J'ai un code promo</summary>
       <form class="code" id="cf"><label for="ci" style="position:absolute;left:-9999px">Code promo</label><input id="ci" placeholder="Code promo" value="${esc(code)}" autocomplete="off"><button class="btn ghost" type="submit">${t.code?'Modifier':'Appliquer'}</button></form>
-      <div class="cmsg ${t.code?'ok':''}" role="status">${t.code?'Code '+esc(t.code)+' appliqué.':code?esc(t.codeMsg):''}</div>
-      <button class="btn fill" id="pay" style="width:100%;margin-top:10px">Commander et payer</button>
-      <a class="btn ghost" href="boutique.html" style="width:100%;margin-top:10px">Continuer mes achats</a></aside></div>`;
+      <div class="cmsg ${t.code?'ok':''}" role="status">${t.code?'Code '+esc(t.code)+' appliqué.':code?esc(t.codeMsg):''}</div></details>
+      <button class="btn fill" id="pay" style="width:100%;margin-top:14px">Commander et payer</button>
+      <a class="btn ghost" href="boutique.html" style="width:100%;margin-top:10px">Continuer mes achats</a>
+      <ul class="reas"><li>${OK('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}Paiement sécurisé</li><li>${OK('<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>')}Fichiers disponibles tout de suite</li><li>${OK('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}Retrouve tes mix dans ton compte</li></ul></aside></div>`;
 }
 box.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();code=document.getElementById('ci').value.trim().toUpperCase();try{sessionStorage.setItem('vybz-code',code)}catch{};draw()});
 box.addEventListener('click',async e=>{const b=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
   if(r){cart.set(r.dataset.rm,0);draw()}
+  if(e.target.id==='clr'){VYBZ.confirmBox('Vider le panier ?','Tous les articles seront retirés.','Vider',()=>{cart.clear();draw()});return}
   if(e.target.id==='pay'&&!VYBZ.acct){VYBZ.needAcct('Il te faut un compte pour finaliser ta commande et retrouver tes mix.',()=>document.getElementById('pay').click());return}
   if(e.target.id==='pay'){const t=cart.totals(code);document.getElementById('coSum').textContent=`${cart.count()} article(s) · total ${eur(t.total)}`;
     const u=await VYBZ.userP;try{const me=u&&await u.me();if(me&&me.email&&!document.getElementById('coMail').value)document.getElementById('coMail').value=me.email}catch{}

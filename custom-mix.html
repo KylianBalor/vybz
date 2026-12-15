@@ -440,6 +440,9 @@ const upd=()=>{
 $('cmcB').onclick=()=>{CODE=$('cmc').value.trim().toUpperCase();if(!CODE)$('cmcM').textContent='';upd()};
 $('cmc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cmcB').click()}});
 VYBZ.ready(upd);
+/* compte connecté : nom et e-mail pré-remplis */
+const fillMe=()=>{const a=VYBZ.acct;if(!a)return;const n=$('nm'),m=$('em'),fn=[a.firstName,a.lastName].filter(Boolean).join(' ');if(n&&!n.value&&fn)n.value=fn;if(m&&!m.value&&a.email)m.value=a.email};
+VYBZ.ready(fillMe);VYBZ.acctP.then(fillMe);
 $('rf').addEventListener('change',e=>{if(e.target.id!=='cmc')upd()});
 let chosen=false;plan.addEventListener('change',()=>chosen=true);
 document.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{plan.value=b.dataset.pk;chosen=true;upd()}));

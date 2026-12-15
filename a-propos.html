@@ -11,89 +11,116 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style data-pg>
-.ahero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
-.ahero h1 em{display:block}
-.vstage{position:relative;max-width:440px;width:100%;margin:0 auto;aspect-ratio:1}
-.vinyl{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.05) 30.5% 31%,transparent 31.5%),repeating-radial-gradient(circle,#1b2246 0 2px,#10162d 2px 5px);box-shadow:0 40px 110px rgba(146,114,232,.35),inset 0 0 0 1px rgba(223,211,251,.08);animation:spin 14s linear infinite}
-.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(223,211,251,.12) 25%,transparent 32% 70%,rgba(223,211,251,.08) 75%,transparent 82%)}
-.vinyl::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#0b0f1d 0 6%,transparent 6.5%),linear-gradient(135deg,#9272E8,#5b3fc4)}
-.vlab{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;font:italic 900 clamp(20px,3vw,32px)/1 Poppins;color:#fff;letter-spacing:-.04em;transform:translateY(-18%)}
-.vchip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(11,15,29,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(223,211,251,.16);font:700 13px Montserrat;color:#fff;animation:fl 6s ease-in-out infinite}
-.vchip i{width:8px;height:8px;border-radius:50%;background:#9272E8;box-shadow:0 0 0 4px rgba(146,114,232,.25)}
-.vchip.a{top:8%;left:-4%}.vchip.b{top:46%;right:-6%;animation-delay:-2s}.vchip.c{bottom:6%;left:8%;animation-delay:-4s}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes fl{50%{transform:translateY(-10px)}}
-.story{background:linear-gradient(135deg,#7a58e0,#5b3fc4);color:#fff;position:relative;overflow:hidden}
-.story .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
-.story .kicker{color:var(--navy)}
-.story p{font-size:18px;line-height:1.7;opacity:.95}.story p+p{margin-top:16px}
-.story .sign{margin-top:24px;font:italic 900 22px Poppins;color:var(--navy)}
-.quote{font:italic 900 clamp(44px,6.5vw,88px)/.92 Poppins;letter-spacing:-.04em}
-.quote span{color:var(--navy)}
-.fgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-.fcard{position:relative;background:linear-gradient(180deg,#1a2244,#131a33);border:1px solid var(--line);border-radius:24px;padding:26px;overflow:hidden;transition:transform .3s,border-color .3s}
-.fcard:hover{transform:translateY(-4px);border-color:rgba(146,114,232,.5)}
-.fcard .n{position:absolute;right:20px;top:14px;font:italic 900 46px/1 Poppins;color:rgba(223,211,251,.07)}
-.fcard b{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(146,114,232,.18);color:var(--lav);margin-bottom:18px}
-.fcard p{color:var(--mute);margin-top:8px;font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;counter-reset:s}
-.step{position:relative;padding:24px 22px;border-radius:22px;background:rgba(146,114,232,.08);border:1px solid rgba(146,114,232,.22)}
-.step::before{counter-increment:s;content:"0" counter(s);display:block;font:900 14px Montserrat;color:#9272E8;letter-spacing:.1em;margin-bottom:14px}
-.step h3{font-size:19px}.step p{color:var(--mute);font-size:14.5px;margin-top:8px}
-.go2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gocard{display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3vw,36px);border-radius:28px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);transition:transform .3s}
-.gocard:hover{transform:translateY(-4px)}
-.gocard.v{background:linear-gradient(135deg,#9272E8,#5b3fc4);border-color:transparent;color:#fff}
-.gocard small{font:700 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.gocard h3{font-size:clamp(24px,2.6vw,32px)}.gocard p{opacity:.8}
-.gocard span{margin-top:auto;padding-top:10px;font:700 15px Montserrat}
-@media (max-width:900px){.ahero .wrap,.story .wrap{grid-template-columns:1fr}.fgrid2,.steps{grid-template-columns:1fr 1fr}.vstage{max-width:340px}.go2{grid-template-columns:1fr}}
-@media (max-width:560px){.fgrid2,.steps{grid-template-columns:1fr}.vchip{font-size:11px;padding:8px 12px}}
+.ah{position:relative;overflow:hidden;text-align:center;padding:clamp(56px,8vw,110px) 0 clamp(40px,5vw,64px)}
+.ah::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 0%,rgba(146,114,232,.4),transparent 65%),radial-gradient(30% 50% at 90% 90%,rgba(223,211,251,.08),transparent 60%);pointer-events:none}
+.ah .gtx{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font:italic 900 clamp(140px,28vw,380px)/1 Poppins;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px rgba(146,114,232,.12);white-space:nowrap;pointer-events:none;user-select:none}
+.ah .wrap{position:relative}.ah .kicker{justify-content:center}
+.ah h1{font-size:clamp(42px,7.4vw,96px);letter-spacing:-.045em;line-height:.95;margin:0 auto;max-width:13ch}.ah h1 em{font-style:italic;color:var(--v)}
+.ah .lead{margin:22px auto 0;max-width:620px}
+.ah .acta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.nums{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
+.nums div{min-width:150px;padding:16px 22px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.nums b{display:block;font:900 34px/1 Poppins;letter-spacing:-.02em}.nums small{color:var(--mute);font:600 13px Montserrat}
+.mani{padding:clamp(40px,6vw,80px) 0;text-align:center}
+.mani p{margin:0 auto;max-width:22ch;font:900 clamp(30px,4.6vw,60px)/1.08 Poppins;letter-spacing:-.035em;color:#3a4266}
+.mani p span{color:var(--ink)}.mani p em{font-style:italic;color:var(--v)}
+.story{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+.fcard2{position:relative;overflow:hidden;border-radius:34px;padding:clamp(26px,4vw,44px);min-height:440px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#9272E8,#4b37a8 60%,#1d1d4a);box-shadow:0 50px 100px -50px rgba(146,114,232,.8)}
+.fcard2::before{content:"";position:absolute;right:-35%;top:-20%;width:95%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 6px,rgba(23,33,60,.3) 6px 7px);opacity:.8}
+.fcard2>*{position:relative}
+.fcard2 .big{font:italic 900 clamp(64px,8vw,104px)/.9 Poppins;letter-spacing:-.04em}
+.fcard2 blockquote{margin:0;font:700 clamp(19px,2vw,24px)/1.35 Poppins}
+.fcard2 .who{display:flex;align-items:center;gap:12px;margin-top:18px}.fcard2 .who i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);font:900 18px Poppins;font-style:normal}
+.fcard2 .who b{display:block;font:800 16px Poppins}.fcard2 .who small{color:#e9e2ff;font:600 13px Montserrat}
+.stxt h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.035em;line-height:1.02;margin:0 0 20px}
+.stxt p{color:#cfd3e6;font-size:17px;line-height:1.75;margin:0 0 16px}
+.stxt p strong{color:var(--ink)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}.sh2 h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.035em;margin:0}.sh2 p{margin:0;max-width:420px;color:var(--mute)}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bc{position:relative;overflow:hidden;padding:26px;border-radius:28px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.bc:hover{transform:translateY(-3px);border-color:rgba(146,114,232,.5)}
+.bc b{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:rgba(146,114,232,.18);color:var(--lav);margin-bottom:18px}
+.bc h3{font-size:20px;margin:0 0 6px}.bc p{margin:0;color:var(--mute);font-size:15px;line-height:1.6}
+.bc.hl{grid-column:span 2;background:linear-gradient(135deg,#231c55,#141b35 70%);border-color:rgba(146,114,232,.4)}
+.bc.hl h3{font-size:clamp(24px,2.6vw,32px)}
+.wave{display:flex;align-items:flex-end;gap:4px;height:56px;margin-top:22px}.wave i{flex:1;border-radius:4px;background:linear-gradient(#DFD3FB,#9272E8);opacity:.85}
+.meth{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:m}
+.meth::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:linear-gradient(90deg,var(--v),rgba(146,114,232,.15))}
+.mst{position:relative;counter-increment:m}
+.mst::before{content:counter(m,decimal-leading-zero);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--v);font:900 18px Poppins;color:var(--lav);margin-bottom:18px;box-shadow:0 0 0 8px var(--bg)}
+.mst h3{font-size:19px;margin:0 0 6px}.mst p{margin:0;color:var(--mute);font-size:15px;line-height:1.6}
+.uni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.uc{display:flex;flex-direction:column;gap:10px;min-height:250px;padding:26px;border-radius:28px;background:var(--card);border:1px solid var(--line);color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.uc:hover{transform:translateY(-4px);border-color:rgba(146,114,232,.6);box-shadow:0 30px 60px -30px rgba(146,114,232,.5)}
+.uc small{font:800 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}.uc h3{font-size:24px;margin:0;line-height:1.1}.uc p{margin:0;color:var(--mute)}
+.uc span{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font:700 14px Montserrat;color:var(--ink)}
+.uc.v{background:linear-gradient(150deg,#9272E8,#5b44b8);border-color:transparent;color:#fff}.uc.v small{color:#efe9ff}.uc.v p{color:#ece6ff}
+.fin{position:relative;overflow:hidden;text-align:center;border-radius:36px;padding:clamp(36px,6vw,72px) 20px;background:radial-gradient(60% 90% at 50% 0%,rgba(146,114,232,.45),transparent 70%),#121833;border:1px solid rgba(146,114,232,.35)}
+.fin h2{font-size:clamp(32px,4.6vw,58px);letter-spacing:-.04em;margin:0}.fin h2 em{font-style:italic;color:var(--v)}
+.fin p{color:#cfd3e6;max-width:520px;margin:14px auto 26px}
+.fin .acta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.story{grid-template-columns:1fr}.fcard2{min-height:340px}.bento,.uni{grid-template-columns:1fr 1fr}.bc.hl{grid-column:1/-1}.meth{grid-template-columns:1fr 1fr;row-gap:30px}.meth::before{display:none}}
+@media (max-width:600px){.bento,.uni{grid-template-columns:1fr}.meth{grid-template-columns:1fr}.nums div{min-width:0;flex:1 1 40%}}
 </style>
 </head>
 <body>
 <main>
-<section class="phead ahero"><div class="glow"></div><div class="wrap">
-  <div><div class="kicker">À propos</div>
-  <h1>Des mix créés par un coach, <em>pour les coachs</em></h1>
+<section class="ah"><span class="gtx" aria-hidden="true">VYBZ</span><div class="wrap">
+  <div class="kicker">À propos</div>
+  <h1>La musique qui fait <em>bouger</em> tes cours</h1>
   <p class="lead">VYBZ crée des mix fitness et freestyle pensés pour le terrain : des enchaînements sans coupure, une énergie qui monte au bon moment et des sons qui donnent envie de se dépasser.</p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a href="boutique.html" class="btn fill">Découvrir les mix</a><a href="custom-mix.html" class="btn ghost">Créer mon mix</a></div></div>
-  <div class="vstage" aria-hidden="true"><div class="vinyl"></div><span class="vlab">VYBZ</span><span class="vchip a"><i></i>Fitness</span><span class="vchip b"><i></i>Freestyle</span><span class="vchip c"><i></i>Mixé &amp; masterisé</span></div>
+  <div class="acta"><a href="boutique.html" class="btn fill">Découvrir les mix</a><a href="custom-mix.html" class="btn ghost">Créer mon mix</a></div>
+  <div class="nums" id="nums"></div>
 </div></section>
-<section class="band story"><div class="wrap">
-  <div class="quote rv">Passion.<br>Fitness.<br><span>Musique.</span></div>
-  <div class="rv"><div class="kicker">Notre histoire</div>
-  <h2 style="margin-bottom:22px">Une passion devenue projet</h2>
-  <p>Tout est parti d'un constat simple. En tant que coach, je cherchais sans cesse des mix pour mes cours : trop de coupures, des passages qui cassent le rythme, une énergie qui retombe au mauvais moment. Alors j'ai commencé à créer les miens.</p>
-  <p>Chaque mix VYBZ est construit comme une séance : un départ qui met en route, des montées qui poussent, des transitions fluides et une fin qui laisse tout le monde à fond.</p>
-  <p>Aujourd'hui, VYBZ accompagne coachs et passionnés de fitness avec une seule mission : transmettre un maximum d'énergie à travers la musique.</p>
-  <p class="sign">Kylian, fondateur de VYBZ</p></div>
-</div></section>
-<section class="band"><div class="wrap">
-  <div class="kicker">Nos engagements</div>
-  <h2>Pourquoi choisir VYBZ ?</h2>
-  <p class="lead" style="margin-top:14px">Des mix pensés par et pour les passionnés de fitness, avec une seule mission : faire bouger ton monde.</p>
-  <div class="fgrid2"><div class="fcard rv"><span class="n">01</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></b><h3>Transitions fluides</h3><p>Des enchaînements travaillés pour un flow continu, sans aucune coupure.</p></div><div class="fcard rv"><span class="n">02</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/></svg></b><h3>Tous les styles</h3><p>Afro, latino, house, baile funk... Des mix variés pour tous tes cours et toutes les ambiances.</p></div><div class="fcard rv"><span class="n">03</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></b><h3>Aucun temps mort</h3><p>Pas de bridge ni de passage inutile : 100 % du mix est exploitable, du début à la fin.</p></div><div class="fcard rv"><span class="n">04</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></b><h3>Spécialiste du fitness</h3><p>Conçus pour le fitness et le freestyle, adaptés aux exigences du terrain.</p></div><div class="fcard rv"><span class="n">05</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4V14H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg></b><h3>Une vraie progression</h3><p>Chaque mix fait monter l'énergie au bon moment pour emmener ton groupe jusqu'au bout.</p></div><div class="fcard rv"><span class="n">06</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg></b><h3>Disponible tout de suite</h3><p>Achat, téléchargement, et tu es prêt(e). Simple, rapide, efficace.</p></div></div>
+<section class="mani"><div class="wrap"><p><span>Un bon cours,</span> ça se joue aussi sur le son. <em>On s'occupe du son.</em></p></div></section>
+<section class="band" style="padding-top:0"><div class="wrap story">
+  <div class="fcard2"><span class="big">VYBZ</span><div><blockquote>« Je voulais des mix qui suivent vraiment le rythme d'une séance. Je ne les trouvais pas, alors je les ai créés. »</blockquote>
+    <div class="who"><i aria-hidden="true">K</i><span><b>Kylian</b><small>Coach et fondateur de VYBZ</small></span></div></div></div>
+  <div class="stxt"><div class="kicker">Notre histoire</div><h2>Né sur le terrain, pour le terrain</h2>
+    <p>Tout est parti d'un constat de coach. Pour préparer mes cours, je passais des heures à chercher des mix : trop de coupures, des passages qui cassent le rythme, une énergie qui retombe pile au mauvais moment.</p>
+    <p>Alors j'ai commencé à créer les miens. Chaque mix VYBZ est construit <strong>comme une séance</strong> : un départ qui met le groupe en route, des montées qui poussent, des transitions fluides et une fin qui laisse tout le monde à fond.</p>
+    <p>Aujourd'hui, VYBZ accompagne les coachs et les passionnés de fitness avec une seule mission : <strong>transmettre un maximum d'énergie à travers la musique</strong>, en cours comme lors de nos conventions.</p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <div class="kicker">Notre méthode</div>
-  <h2>Comment naît un mix VYBZ</h2>
-  <div class="steps">
-    <div class="step rv"><h3>La sélection</h3><p>Des sons choisis pour leur énergie et leur efficacité en cours.</p></div>
-    <div class="step rv"><h3>La construction</h3><p>Le tempo et l'intensité suivent le déroulé d'une vraie séance.</p></div>
-    <div class="step rv"><h3>Le mixage</h3><p>Des transitions travaillées une à une, sans aucune coupure.</p></div>
-    <div class="step rv"><h3>Le mastering</h3><p>Un son puissant et équilibré, prêt pour ta sono.</p></div>
+  <div class="sh2"><div><div class="kicker">Nos engagements</div><h2>Ce qui fait un mix VYBZ</h2></div><p>Des mix pensés par et pour les passionnés de fitness, prêts à lancer dès le téléchargement.</p></div>
+  <div class="bento">
+    <div class="bc hl"><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></b><h3>Un flow continu, du premier au dernier son</h3><p>Des transitions travaillées une à une pour que ton cours ne s'arrête jamais. Pas de bridge, pas de temps mort : 100 % du mix est exploitable.</p><div class="wave" aria-hidden="true"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:78%"></i><i style="height:74%"></i><i style="height:86%"></i><i style="height:82%"></i><i style="height:92%"></i><i style="height:88%"></i><i style="height:100%"></i><i style="height:94%"></i><i style="height:86%"></i><i style="height:90%"></i><i style="height:96%"></i><i style="height:84%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:58%"></i></div></div>
+    <div class="bc"><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4V14H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg></b><h3>Une vraie progression</h3><p>L'énergie monte au bon moment pour emmener ton groupe jusqu'au bout.</p></div>
+    <div class="bc"><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/></svg></b><h3>Tous les styles</h3><p>Afro, latino, house, baile funk… de quoi varier tous tes cours.</p></div>
+    <div class="bc"><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></b><h3>Pensé pour le fitness</h3><p>Des BPM et des structures adaptés au step, à l'aéro et au freestyle.</p></div>
+    <div class="bc"><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg></b><h3>Prêt tout de suite</h3><p>Tu achètes, tu télécharges, tu lances ta séance. Tes mix restent dans ton compte.</p></div>
   </div>
 </div></section>
-<section class="band" style="padding-top:0"><div class="wrap go2">
-  <a class="gocard rv" href="boutique.html"><small>La boutique</small><h3>Des mix prêts à l'emploi</h3><p>Choisis ton mix, télécharge-le et lance ta séance.</p><span>Voir les mix →</span></a>
-  <a class="gocard v rv" href="custom-mix.html"><small>Custom Mix</small><h3>Un mix à ton image</h3><p>Tes morceaux, ton énergie, ta signature : on crée ton mix sur mesure.</p><span>Créer mon mix →</span></a>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh2"><div><div class="kicker">Notre méthode</div><h2>Comment naît un mix VYBZ</h2></div><p>Quatre étapes, la même exigence à chaque fois.</p></div>
+  <div class="meth">
+    <div class="mst"><h3>La sélection</h3><p>Des sons choisis pour leur énergie et leur efficacité en cours.</p></div>
+    <div class="mst"><h3>La construction</h3><p>Le tempo et l'intensité suivent le déroulé d'une vraie séance.</p></div>
+    <div class="mst"><h3>Le mixage</h3><p>Chaque transition est travaillée à la main, sans aucune coupure.</p></div>
+    <div class="mst"><h3>Le mastering</h3><p>Un son puissant et équilibré, prêt pour ta sono.</p></div>
+  </div>
 </div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh2"><div><div class="kicker">L'univers VYBZ</div><h2>Bien plus que des mix</h2></div></div>
+  <div class="uni">
+    <a class="uc" href="boutique.html"><small>La boutique</small><h3>Des mix prêts à l'emploi</h3><p>Choisis ton mix, télécharge-le et lance ta séance.</p><span>Voir les mix →</span></a>
+    <a class="uc v" href="custom-mix.html"><small>Custom Mix</small><h3>Un mix à ton image</h3><p>Tes morceaux, ton énergie, ta signature : on crée ton mix sur mesure.</p><span>Créer mon mix →</span></a>
+    <a class="uc" href="evenements.html"><small>Événements</small><h3>L'énergie VYBZ en vrai</h3><p>Conventions et stages step &amp; aéro : viens vivre nos mix en salle.</p><span>Voir les événements →</span></a>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="fin">
+  <h2>Prêt à faire <em>bouger</em> ton monde ?</h2><p>Trouve le mix de ta prochaine séance, ou fais créer le tien.</p>
+  <div class="acta"><a href="boutique.html" class="btn fill">Découvrir les mix</a><a href="ambassadeurs.html" class="btn ghost">Ambassadeurs &amp; partenaires</a></div>
+</div></div></section>
 </main>
 <script src="assets/sb.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
-
+/* chiffres réels du catalogue */
+VYBZ.ready(()=>{const el=document.getElementById('nums');if(!el)return;const L=VYBZ.list().filter(p=>p.status==='on'&&!p.info.soon),mix=L.filter(p=>p.type!=='Final'),cols=new Set(mix.map(p=>p.col).filter(Boolean)),sty=new Set(L.flatMap(p=>VYBZ.styles(p)));
+  const it=[[mix.length,'mix disponibles'],[cols.size,'collections'],[sty.size,'styles musicaux']].filter(([n])=>n>0);
+  el.innerHTML=it.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')});
 }
 </script>
 </body>
