@@ -640,6 +640,10 @@ const VYBZ = (() => {
 
   /* NAVIGATION SANS RECHARGEMENT : seulement quand un extrait est lancé, pour que le son ne s'arrête pas */
   let curPath=location.pathname, navSeq=0, dockUp=null;
+  const swipes=()=>{ document.querySelectorAll('.swipe-m').forEach(el=>{ if(el._sd) return; el._sd=1; const d=document.createElement('div'); d.className='sdots'; d.setAttribute('aria-hidden','true'); const kids=[...el.children]; d.innerHTML=kids.map(()=>'<i></i>').join(''); el.after(d);
+    const upd=()=>{ const r=el.getBoundingClientRect(), c=r.left+r.width/2; let k=0,b=1e9; kids.forEach((x,i)=>{ const q=x.getBoundingClientRect(), m=Math.abs(q.left+q.width/2-c); if(m<b){b=m;k=i;} }); d.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',i===k)); };
+    el.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true}); upd();
+    const hot=el.querySelector('.hot,.plan.top'); if(hot&&matchMedia('(max-width:640px)').matches) requestAnimationFrame(()=>{ const a=el.getBoundingClientRect(),b=hot.getBoundingClientRect(); el.scrollLeft+=b.left-a.left-(a.width-b.width)/2; upd(); }); }); };
   const reveal=()=>{ const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{threshold:.1}); document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el)); };
   const loadScript=src=>new Promise(res=>{ const s=document.createElement('script'); s.src=src; s.onload=s.onerror=()=>res(); document.body.appendChild(s); });
   function runInline(code,seq){ const W=window.addEventListener, D=document.addEventListener, mk=(t,orig)=>function(type,fn,opt){ leave(()=>t.removeEventListener(type,fn,opt)); return orig.call(this,type,fn,opt); };
@@ -668,7 +672,7 @@ const VYBZ = (() => {
     for(const s of doc.querySelectorAll('body script')){ const src=s.getAttribute('src');
       if(src){ if(/app\.js$/.test(src)||document.querySelector(`script[src="${src}"]`)) continue; await loadScript(src); continue; }
       if(!runInline(s.textContent,my)){ location.reload(); return; } }
-    reveal(); badge();
+    reveal(); swipes(); badge();
     if(u.hash){ const el=document.getElementById(decodeURIComponent(u.hash.slice(1))); if(el) el.scrollIntoView(); }
     im.setAttribute('tabindex','-1'); im.focus({preventScroll:true});
     document.documentElement.classList.remove('navving');
@@ -749,7 +753,7 @@ const VYBZ = (() => {
   const fmtSize = n => n>=1048576 ? (n/1048576).toFixed(n>=104857600?0:1).replace('.',',')+' Mo' : Math.max(1,Math.round(n/1024))+' Ko';
   /* Custom Mix */
   const CMIX = { plans:{o:['VYBZ Original',149.9],s:['VYBZ Signature',179.9],p:['VYBZ Premium',199.9],n:['Options seules',0]}, opts:{com:['Pack communication',29.9],fin:['Final pack',49.9],trk:['Mix piste par piste',4.9]},
-    st:{new:'En attente des fichiers',sent:'Fichiers reçus',prod:'En création',done:'Prêt à télécharger',retouch:'Retouche en cours'},
+    st:{new:'En attente des fichiers',sent:'Fichiers reçus',pay:'Paiement en attente',prod:'En création',done:'Prêt à télécharger',retouch:'Retouche en cours',final:'Finalisé'},
     cats:{mix:'Mix',finaux:'Finaux',com:'Pack communication',pistes:'Pistes',cover:'Cover',autre:'Autre'} };
   function boot(){
     if(location.hash==='#admin' && here!=='admin.html'){ location.replace('admin.html'); return; }
@@ -768,7 +772,7 @@ const VYBZ = (() => {
       const go2=()=>{ cart.add(p.slug); if(a.dataset.then){ go(a.dataset.then); return; } atc(p,1); };
       if(owned.has(p.slug)) confirmBox(`Tu as déjà acheté ${esc(p.name)}`,'Un mix ne s\'achète qu\'une fois : il t\'attend dans ton compte, rubrique <a href="compte.html#mix" style="text-decoration:underline">Mes mix</a>. Un souci avec ce mix ? Écris-nous.','Contacter VYBZ',()=>go('contact.html#rachat-'+encodeURIComponent(p.slug))); else needAcct('Il te faut un compte pour acheter des mix et les retrouver à tout moment.',go2);
     });
-    reveal();
+    reveal(); swipes();
     /* liens internes : chargés sans recharger la page tant qu'un extrait est lancé */
     document.addEventListener('click',e=>{ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
       const a=e.target.closest('a[href]'); if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download')) return;

@@ -380,6 +380,12 @@ body>footer,footer{display:none}
 .mod h3{margin:0;font-size:19px}.mod p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
 .mod .sw{margin:auto 0 0;padding-top:6px}.mod .mst{font:700 12px Montserrat;letter-spacing:.06em;text-transform:uppercase}.mod.on .mst{color:var(--lav)}.mod:not(.on) .mst{color:var(--mute)}
 @media (max-width:760px){.ldt{grid-template-columns:1fr 1fr}.ldt .field:first-child{grid-column:1/-1}}
+.pca{margin:4px 0 12px}.pca label{display:grid;gap:6px;font:600 12px Montserrat;color:var(--mute)}.pca label i{font-style:normal;color:var(--lav)}.pca input{min-height:46px;border-radius:12px;border:1px solid rgba(146,114,232,.5);background:var(--bg2);color:var(--ink);padding:0 14px;font:15px Poppins}
+.pcm{margin:8px 0 0;font:600 12px/1.45 Montserrat;color:var(--mute)}.pcm.ok{color:#8ef0b8}
+.cmst{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.cmpay{font:800 12px Montserrat;padding:6px 12px;border-radius:999px;background:rgba(255,184,77,.14);color:#ffc77a}.cmpay.ok{background:rgba(142,240,184,.14);color:#8ef0b8}
+.cmact{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:rgba(146,114,232,.1);border:1px solid rgba(146,114,232,.35)}
+.cmact p{margin:0;flex:1;min-width:220px;color:var(--mute);font-size:14px;line-height:1.5}.cmact p b{display:block;color:var(--ink);font:800 15px Montserrat;margin-bottom:2px}.cmact .btn{width:auto}
+.cmact.wait{background:rgba(255,184,77,.08);border-color:rgba(255,184,77,.35)}.cmact.ok{background:rgba(142,240,184,.07);border-color:rgba(142,240,184,.3)}
 </style>
 </head>
 <body>
@@ -1295,12 +1301,14 @@ if(C){try{db=await C.use('db');const u=await C.use('user');can=!!db&&(u?((await 
 const fdate=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})};
 const all=()=>Object.entries(IN).flatMap(([uid,reqs])=>reqs.map(q=>({uid,q,o:((OUT[uid]||{}).reqs||{})[q.id]||{}}))).sort((a,b)=>String(b.q.at).localeCompare(String(a.q.at)));
 const stOf=({q,o})=>o.status&&K.st[o.status]?o.status:(q.sent?'sent':'new');
-const todo=x=>{const st=stOf(x);return st!=='done'||(x.q.retouches||[]).length>((x.o.seenRt)||0)};
+const canFin=x=>!!x.q.validated||(x.q.retouches||[]).length>=2;
+const todo=x=>{const st=stOf(x);if((x.q.retouches||[]).length>((x.o.seenRt)||0))return true;if(st==='pay')return !!x.q.paid;if(st==='final')return false;if(st==='done')return !!x.q.validated;return true};
 function render(){const el=$('cmList');if(!db||!can){el.innerHTML='<p class="hint">Connecte-toi en tant que propriétaire pour voir les demandes.</p>';return}
   const f=$('cmF').value,L=all().filter(x=>!f||(f==='todo'?todo(x):!todo(x)));const n=all().filter(todo).length;$('cmN').hidden=!n;$('cmN').textContent=n;{const q=document.getElementById('qaN');if(q)q.textContent=n||''}
   el.innerHTML=L.length?L.map(x=>{const {uid,q,o}=x,st=stOf(x),plan=K.plans[q.plan]||K.plans.n,opts=(q.opts||[]).map(k=>K.opts[k]&&K.opts[k][0]).filter(Boolean),inF=(q.files||[]).map(VYBZ.normFile).filter(Boolean),outF=(o.files||[]).map(VYBZ.normFile).filter(Boolean),key=uid+'|'+q.id,up=Object.values(ups).filter(u=>u.key===key);
     return `<article class="cma ${todo(x)?'todo':''}" data-u="${esc(uid)}" data-q="${esc(q.id)}"><div class="cmah"><div><h3>${esc(q.mx||'Custom Mix')}</h3><small>${esc(q.name)} · ${esc(q.email)} · ${fdate(q.at)}</small><small>${esc(plan[0])}${opts.length?' + '+esc(opts.join(', ')):''} · <b style="color:var(--ink)">${VYBZ.eur(+q.total||0)}</b></small>${Array.isArray(q.promos)&&q.promos.length?`<small>Réduction : ${esc(q.promos.join(', '))}${q.base?' (au lieu de '+VYBZ.eur(+q.base)+')':''}</small>`:''}</div>
-      <select data-st aria-label="Statut">${Object.entries(K.st).map(([k,l])=>`<option value="${k}" ${k===st?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="cmst"><select data-st aria-label="Statut">${Object.entries(K.st).map(([k,l])=>`<option value="${k}" ${k===st?'selected':''} ${k==='final'&&st!=='final'&&!canFin(x)?'disabled':''}>${l}</option>`).join('')}</select>${PAY(x)}</div></div>
+      ${ACT(x)}
       ${q.ms?`<p class="cmi">${esc(q.ms)}</p>`:''}
       ${(q.retouches||[]).length?`<div class="cmi" style="border:1px solid rgba(255,107,138,.35)"><b>Retouches demandées (${q.retouches.length}/2)</b>${q.retouches.map(r=>`\n• ${esc(r.text)} (${fdate(r.at)})`).join('')}</div>`:''}
       <div class="cmg"><div class="cmb"><h4>Fichiers du client <small class="hint">${inF.length} · ${VYBZ.fmtSize(inF.reduce((a,f)=>a+f.size,0))}${q.sent?' · envoi terminé':''}</small></h4>
@@ -1311,6 +1319,15 @@ function render(){const el=$('cmList');if(!db||!can){el.innerHTML='<p class="hin
         ${up.map(u=>`<div class="cmf cmu${u.err?' err':''}" data-up="${u.k}"><span>${esc(u.name)}</span><small>${u.err?esc(u.err):VYBZ.upTxt(u.pct,u.info)}</small><i style="--p:${u.pct}"></i></div>`).join('')}
         <div class="cmup"><select data-cat aria-label="Catégorie">${Object.entries(K.cats).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><label data-drop><input type="file" multiple hidden data-fo>Glisse ou choisis les fichiers</label></div>
         <textarea class="cmnote" data-note placeholder="Message affiché au client (facultatif)" maxlength="500">${esc(o.note||'')}</textarea></div></div></article>`}).join(''):'<div class="empty">Aucune demande pour l\'instant.</div>'}
+function PAY({q}){return q.paid?`<span class="cmpay ok">Payé · ${VYBZ.eur(+q.paid.amount||+q.total||0)} · ${fdate(q.paid.at)}</span>`:''}
+function ACT(x){const {q}=x,st=stOf(x),nR=(q.retouches||[]).length,B=[];
+  if(!q.paid&&(st==='new'||st==='sent'))B.push(`<div class="cmact"><p><b>Paiement</b>${st==='sent'?'Fichiers reçus : vérifie-les puis ouvre le paiement.':'Le client n\'a pas encore confirmé l\'envoi de ses fichiers.'}</p><button type="button" class="btn fill" data-pay>Activer le paiement · ${VYBZ.eur(+q.total||0)}</button></div>`);
+  if(st==='pay'&&!q.paid)B.push(`<div class="cmact wait"><p><b>Paiement en attente</b>Le client voit le bouton « Payer » dans son espace. La création démarre après le paiement.</p><button type="button" class="btn ghost" data-unpay>Annuler le paiement</button></div>`);
+  if(st==='pay'&&q.paid)B.push(`<div class="cmact ok"><p><b>Payé</b>Tu peux lancer la création.</p><button type="button" class="btn fill" data-gost="prod">Passer en création</button></div>`);
+  if(st==='done'||st==='retouch'){const ok=canFin(x);B.push(`<div class="cmact${ok?' ok':''}"><p><b>Finalisation</b>${q.validated?'Le client a validé son mix le '+fdate(q.validated)+'.':nR>=2?'Les 2 retouches ont été utilisées.':'Possible quand le client valide son mix ou après ses 2 retouches ('+nR+'/2 utilisée'+(nR>1?'s':'')+').'}</p><button type="button" class="btn ${ok?'fill':'ghost'}" data-fin ${ok?'':'disabled'}>Finaliser le Custom Mix</button></div>`)}
+  if(st==='final')B.push(`<div class="cmact ok"><p><b>Finalisé</b>${q.validated?'Validé par le client le '+fdate(q.validated)+'.':'Clôturé après les 2 retouches.'} Les fichiers restent téléchargeables.</p></div>`);
+  return B.join('')}
+async function setQ(uid,qid,fn){const s=await db.doc('cmix/'+uid).get(),d=JSON.parse(JSON.stringify(s.exists?s.data():{})),L=Array.isArray(d.reqs)?d.reqs:[];const q=L.find(x=>x&&x.id===qid);if(!q)throw 0;fn(q);await db.doc('cmix/'+uid).set({...d,reqs:L})}
 const later=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('[data-note]'))render()},150)};
 async function saveOut(uid,qid,fn){const cur=OUT[uid]||{reqs:{}};const reqs={...(cur.reqs||{})};reqs[qid]={...(reqs[qid]||{}),...fn(reqs[qid]||{})};OUT[uid]={...cur,reqs};await db.doc('cmixout/'+uid).set({reqs})}
 async function addOut(uid,qid,cat,list){const todo=list.map(file=>{const k='o'+Date.now()+Math.random().toString(36).slice(2,6);ups[k]={k,key:uid+'|'+qid,name:file.name,pct:0};return[k,file]});render();
@@ -1319,13 +1336,18 @@ async function addOut(uid,qid,cat,list){const todo=list.map(file=>{const k='o'+D
 async function get(f,btn){if(btn.dataset.busy)return;btn.dataset.busy=1;const o=btn.textContent;try{await VYBZ.dlFile(f,p=>btn.textContent=p+' %')}catch(er){if(!(er&&er.code==='declined'))VYBZ.toast('Téléchargement échoué.')}btn.textContent=o;delete btn.dataset.busy}
 const el=$('cmList');$('cmF').onchange=render;
 el.addEventListener('change',async e=>{const c=e.target.closest('.cma');if(!c)return;const {u,q}=c.dataset;
-  if(e.target.matches('[data-st]')){const v=e.target.value;await saveOut(u,q,o=>({status:v,seenRt:v==='done'?((IN[u]||[]).find(x=>x.id===q)||{retouches:[]}).retouches.length:o.seenRt||0}));VYBZ.toast('Statut mis à jour : '+K.st[v])}
+  if(e.target.matches('[data-st]')){const v=e.target.value;if(v==='final'&&!canFin({q:(IN[u]||[]).find(x=>x.id===q)||{}})){render();return}await saveOut(u,q,o=>({status:v,seenRt:v==='done'||v==='final'?(((IN[u]||[]).find(x=>x.id===q)||{}).retouches||[]).length:o.seenRt||0}));VYBZ.toast('Statut mis à jour : '+K.st[v])}
   if(e.target.matches('[data-fo]')&&e.target.files.length){addOut(u,q,c.querySelector('[data-cat]').value,[...e.target.files]);e.target.value=''}
   if(e.target.matches('[data-note]')){await saveOut(u,q,()=>({note:e.target.value.trim().slice(0,500)}));VYBZ.toast('Message enregistré')}});
 el.addEventListener('dragover',e=>{const d=e.target.closest('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
 el.addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('over')});
 el.addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');const c=d.closest('.cma');if(e.dataTransfer.files.length)addOut(c.dataset.u,c.dataset.q,c.querySelector('[data-cat]').value,[...e.dataTransfer.files])});
 el.addEventListener('click',async e=>{const c=e.target.closest('.cma');if(!c)return;const {u,q}=c.dataset,req=(IN[u]||[]).find(x=>x.id===q);if(!req)return;
+  const st0=async(v,msg)=>{await saveOut(u,q,o=>({status:v,seenRt:v==='done'||v==='final'?(req.retouches||[]).length:o.seenRt||0}));render();VYBZ.toast(msg||'Statut mis à jour : '+K.st[v])};
+  if(e.target.closest('[data-pay]')){await st0('pay','Paiement activé : le client peut payer depuis son espace');return}
+  if(e.target.closest('[data-unpay]')){await st0(req.sent?'sent':'new','Paiement désactivé');return}
+  const gg=e.target.closest('[data-gost]');if(gg){await st0(gg.dataset.gost);return}
+  if(e.target.closest('[data-fin]')){if(!canFin({q:req}))return;await st0('final','Custom Mix finalisé');return}
   const gi=e.target.closest('[data-gin]');if(gi){const f=VYBZ.normFile(req.files[+gi.dataset.gin]);if(f)get(f,gi);return}
   if(e.target.closest('[data-gall]')){const b=e.target.closest('[data-gall]');for(const [k,f0] of (req.files||[]).entries()){const f=VYBZ.normFile(f0);if(f){b.textContent=`Fichier ${k+1}/${req.files.length}...`;try{await VYBZ.dlFile(f)}catch(er){if(er&&er.code==='declined')break}}}b.textContent='Tout télécharger';return}
   const ro=e.target.closest('[data-rmo]');if(ro){const L=(((OUT[u]||{}).reqs||{})[q]||{}).files||[];const f=VYBZ.normFile(L[+ro.dataset.rmo]);await saveOut(u,q,o=>({files:(o.files||[]).filter((_,i)=>i!==+ro.dataset.rmo)}));render();
@@ -1363,7 +1385,7 @@ function part(){const box=$('evPart'),e=sel&&evOf(sel);box.hidden=!e;if(!e)retur
     ${T.length?`<div class="ptab"><div class="ptr pth"><span>Participant</span><span>Tarif</span><span>Contact</span><span>N° billet</span><span>Présence</span></div>${T.map(({uid,t})=>{const ck=CHK[t.id],ok=ck&&ck.present;
       return `<div class="ptr"><span><strong>${esc(t.first)} ${esc(t.last)}</strong>${Array.isArray(t.ceded)&&t.ceded.length?`<small>Cédé par ${esc(t.ceded[t.ceded.length-1].from)}</small>`:''}</span><span>${esc(t.tariffLabel)}<small>${esc(EV.slotLabel(e,t))}</small></span><span>${esc(t.phone)}<small>${esc(t.email)}</small></span><span><code>${esc(t.id)}</code></span>
       <span>${can?`<button type="button" class="pbtn${ok?' ok':''}" data-pres="${esc(uid)}|${esc(t.id)}">${ok?'✓ Présent':'Marquer présent'}</button>${ok?'':`<button type="button" class="pcd${cede===t.id?' on':''}" data-cede="${esc(t.id)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>${cede===t.id?'Annuler':'Céder'}</button>`}`:ok?'✓ Présent':'—'}</span>
-      ${cede===t.id?`<form class="pcf" data-cf="${esc(uid)}|${esc(t.id)}"><div class="pch"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></i><div><b>Céder le billet ${esc(t.id)}</b><small>Le numéro et le QR code restent les mêmes. Aucun remboursement.</small></div><div class="pcw"><span>${esc(t.first)} ${esc(t.last)}</span><em>→</em><span class="nw" data-nw>Nouveau titulaire</span></div></div><div class="pcg"><label><span>Prénom</span><input name="first" required autocomplete="off"></label><label><span>Nom</span><input name="last" required autocomplete="off"></label><label><span>Téléphone <i>(facultatif)</i></span><input name="phone" type="tel" autocomplete="off"></label><label><span>E-mail <i>(facultatif)</i></span><input name="email" type="email" autocomplete="off"></label></div><div class="pcb"><p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>L'ancien titulaire reste visible dans l'historique.</p><button class="btn ghost" type="button" data-cede="${esc(t.id)}">Annuler</button><button class="btn fill" type="submit">Confirmer la cession</button></div></form>`:''}</div>`}).join('')}</div>`:'<p class="hint">Aucun billet vendu pour l\'instant.</p>'}
+      ${cede===t.id?`<form class="pcf" data-cf="${esc(uid)}|${esc(t.id)}"><div class="pch"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></i><div><b>Céder le billet ${esc(t.id)}</b><small>Aucun remboursement. Choisis un compte VYBZ pour que le billet arrive dans son espace.</small></div><div class="pcw"><span>${esc(t.first)} ${esc(t.last)}</span><em>→</em><span class="nw" data-nw>Nouveau titulaire</span></div></div><div class="pca"><label><span>Compte VYBZ du nouveau titulaire <i>(conseillé)</i></span><input name="acct" list="dlAcct" placeholder="Nom ou e-mail du membre" autocomplete="off"></label><p class="pcm" data-pcm>Sans compte : le billet reste dans l'espace de l'acheteur, seul le nom change.</p></div><div class="pcg"><label><span>Prénom</span><input name="first" required autocomplete="off"></label><label><span>Nom</span><input name="last" required autocomplete="off"></label><label><span>Téléphone <i>(facultatif)</i></span><input name="phone" type="tel" autocomplete="off"></label><label><span>E-mail <i>(facultatif)</i></span><input name="email" type="email" autocomplete="off"></label></div><div class="pcb"><p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>L'ancien titulaire reste visible dans l'historique.</p><button class="btn ghost" type="button" data-cede="${esc(t.id)}">Annuler</button><button class="btn fill" type="submit">Confirmer la cession</button></div></form>`:''}</div>`}).join('')}</div>`:'<p class="hint">Aucun billet vendu pour l\'instant.</p>'}
     <div class="evph" style="margin-top:26px"><h3>Intéressés · ${I.length}</h3>${I.length?'<button type="button" class="btn ghost" data-cp="int">Copier les e-mails</button>':''}</div>
     ${I.length?`<div class="ilist">${I.map(x=>`<span>${esc([x.first,x.last].filter(Boolean).join(' ')||'Client')}<small>${esc(x.email||'')}</small></span>`).join('')}</div>`:'<p class="hint">Personne n\'a encore cliqué sur « Je suis intéressé·e ».</p>'}
     <p class="hint" style="margin-top:14px">Les e-mails automatiques (rappels, dernières places) demandent un service d'envoi : en attendant, copie la liste dans ton outil d'e-mailing.</p></div>`;
@@ -1378,7 +1400,20 @@ $('evPart').addEventListener('click',async ev=>{const b=ev.target.closest('butto
   if(b.dataset.cp==='int'){copy([...new Set(intOf(e).map(x=>x.email).filter(Boolean))].join(', '),'E-mails des intéressés copiés');return}
   if(b.dataset.cede){cede=cede===b.dataset.cede?null:b.dataset.cede;part();const i=document.querySelector('.pcf input');if(i)i.focus();return}
   if(b.dataset.pres){const [u,id]=b.dataset.pres.split('|');const x=TKS.find(y=>y.uid===u&&y.t.id===id);if(x){b.disabled=true;await presence(x,!(CHK[id]&&CHK[id].present));b.disabled=false}}});
-$('evPart').addEventListener('input',ev=>{const fm=ev.target.closest('.pcf');if(!fm)return;const n=[fm.first.value,fm.last.value].map(x=>x.trim()).filter(Boolean).join(' ');fm.querySelector('[data-nw]').textContent=n||'Nouveau titulaire'});
+let ACC=null;
+async function accts(){if(ACC)return ACC;const P={},ids=new Set(TKS.map(x=>x.uid));
+  try{if(typeof db.collectionGroup==='function'){const g=await db.collectionGroup('profile').get();g.docs.forEach(d=>{const m=d.ref.path.match(/^data\/users\/([^/]+)\/profile$/);if(m){P[m[1]]=JSON.parse(JSON.stringify(d.data()||{}));ids.add(m[1])}})}}catch{}
+  for(const c of ['orders','cmix','evint','learnbuy']){try{const s=await db.collection(c).get();s.docs.forEach(d=>ids.add(d.id))}catch{}}
+  await Promise.all([...ids].filter(u=>!P[u]).map(async u=>{try{const s=await db.doc('data/users/'+u+'/profile').get();if(s.exists)P[u]=JSON.parse(JSON.stringify(s.data()||{}))}catch{}}));
+  ACC=Object.entries(P).map(([uid,p])=>({uid,first:p.firstName||'',last:p.lastName||'',email:p.email||'',phone:p.phone||''})).filter(a=>a.email||a.first);
+  let dl=document.getElementById('dlAcct');if(!dl){dl=document.createElement('datalist');dl.id='dlAcct';document.body.appendChild(dl)}
+  dl.innerHTML=ACC.map(a=>`<option value="${esc(a.email||a.first+' '+a.last)}">${esc((a.first+' '+a.last).trim())}</option>`).join('');return ACC}
+const accOf=v=>{v=String(v||'').trim().toLowerCase();if(!v||!ACC)return null;return ACC.find(a=>a.email&&a.email.toLowerCase()===v)||ACC.find(a=>(a.first+' '+a.last).trim().toLowerCase()===v)||null};
+$('evPart').addEventListener('focusin',ev=>{if(ev.target.name==='acct')accts()});
+$('evPart').addEventListener('input',ev=>{const fm=ev.target.closest('.pcf');if(!fm)return;
+  if(ev.target.name==='acct'){const a=accOf(ev.target.value),m=fm.querySelector('[data-pcm]'),cur=fm.dataset.cf.split('|')[0];fm.dataset.to=a?a.uid:'';
+    if(a){fm.first.value=a.first;fm.last.value=a.last;fm.email.value=a.email;fm.phone.value=a.phone;m.className='pcm ok';m.textContent=a.uid===cur?'C\'est déjà le compte qui détient ce billet : seul le nom changera.':`Compte trouvé : le billet passera dans l'espace de ${a.first||a.email}, avec un nouveau QR code (l'ancien ne marchera plus).`}
+    else{m.className='pcm';m.textContent=ev.target.value.trim()?'Aucun compte trouvé avec ce nom ou cet e-mail.':'Sans compte : le billet reste dans l\'espace de l\'acheteur, seul le nom change.'}}const n=[fm.first.value,fm.last.value].map(x=>x.trim()).filter(Boolean).join(' ');fm.querySelector('[data-nw]').textContent=n||'Nouveau titulaire'});
 $('evPart').addEventListener('submit',async ev=>{const fm=ev.target.closest('.pcf');if(!fm)return;ev.preventDefault();
   const [uid,id]=fm.dataset.cf.split('|'),v=Object.fromEntries(new FormData(fm)),nb=fm.querySelector('[type=submit]');
   const n={first:String(v.first||'').trim(),last:String(v.last||'').trim(),phone:String(v.phone||'').trim(),email:String(v.email||'').trim()};if(!n.first||!n.last)return;
@@ -1386,9 +1421,13 @@ $('evPart').addEventListener('submit',async ev=>{const fm=ev.target.closest('.pc
   try{const ref=db.collection('tickets').doc(uid),snap=await ref.get(),d=JSON.parse(JSON.stringify(snap.exists?snap.data():{}));
     const L=Array.isArray(d.tickets)?d.tickets:[],t=L.find(x=>x&&x.id===id);if(!t)throw 0;
     const from=`${t.first} ${t.last}`;t.ceded=[...(Array.isArray(t.ceded)?t.ceded:[]),{from,fromEmail:t.email||'',fromPhone:t.phone||'',at:new Date().toISOString()}];
-    Object.assign(t,n);await ref.set({...d,tickets:L});
-    const x=TKS.find(y=>y.uid===uid&&y.t.id===id);if(x)x.t=JSON.parse(JSON.stringify(t));
-    cede=null;VYBZ.toast(`Billet cédé à ${esc(n.first)} ${esc(n.last)}`);list()}
+    Object.assign(t,n);const to=fm.dataset.to||'';
+    if(to&&to!==uid){t.ceded[t.ceded.length-1].fromUid=uid;t.ceded[t.ceded.length-1].toUid=to;
+      const r2=db.collection('tickets').doc(to),s2=await r2.get(),d2=JSON.parse(JSON.stringify(s2.exists?s2.data():{}));
+      await r2.set({...d2,tickets:[...(Array.isArray(d2.tickets)?d2.tickets:[]),t]});await ref.set({...d,tickets:L.filter(x=>x!==t)});
+      TKS=TKS.filter(y=>!(y.uid===uid&&y.t.id===id));TKS.push({uid:to,t:JSON.parse(JSON.stringify(t))})}
+    else{await ref.set({...d,tickets:L});const x=TKS.find(y=>y.uid===uid&&y.t.id===id);if(x)x.t=JSON.parse(JSON.stringify(t))}
+    cede=null;VYBZ.toast(`Billet cédé à ${esc(n.first)} ${esc(n.last)}`+(to&&to!==uid?' : il est dans son espace':''));list()}
   catch{VYBZ.toast('La cession a échoué.');nb.disabled=false}});
 /* ---------- Présence + activation du code boutique ---------- */
 async function presence(x,on){const t=x.t,e=evOf(t.eventId);
@@ -1543,7 +1582,7 @@ list();
 let db=null,can=false;if(C){try{db=await C.use('db');const u=await C.use('user');can=!!db&&(u?((await u.canEdit())??true):true)}catch{}}
 const box=$('mList');if(!db||!can){box.innerHTML='<p class="hint">Connecte-toi en admin pour voir les membres.</p>';return}
 const D={prof:{},ord:{},tk:{},cm:{},cmo:{},int:{},app:{},wish:{},chk:{},amb:[]};let open=null,shown=30,loaded=false;
-const PLAN={o:'Essentiel',s:'Signature',p:'Premium',n:'Options seules'},CST={new:'En attente des fichiers',sent:'Fichiers reçus',prod:'En production',done:'Livré',retouch:'Retouche demandée'};
+const PLAN={o:'Essentiel',s:'Signature',p:'Premium',n:'Options seules'},CST={new:'En attente des fichiers',sent:'Fichiers reçus',pay:'Paiement en attente',prod:'En production',done:'Livré',retouch:'Retouche demandée',final:'Finalisé'};
 const fd=d=>{if(!d)return'';const x=new Date(typeof d==='number'?d:String(d).length<=10?d+'T12:00':d);return isNaN(x)?String(d):x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})};
 const ts=d=>{if(!d)return 0;const x=new Date(typeof d==='number'?d:d);return isNaN(x)?0:x.getTime()};
 const J=v=>JSON.parse(JSON.stringify(v??null));

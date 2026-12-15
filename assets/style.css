@@ -498,3 +498,26 @@ select option{background:#17213C;color:#fff}
 .modoff .mo{max-width:560px;margin:0 auto;text-align:center;padding:clamp(28px,5vw,48px);border-radius:28px;background:linear-gradient(135deg,rgba(146,114,232,.18),rgba(146,114,232,.04));border:1px solid rgba(146,114,232,.35)}
 .modoff .mo>span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(135deg,var(--v),#5b3fd0);font-size:26px}
 .modoff h1{font-size:clamp(30px,4.5vw,46px);margin:0 0 10px}.modoff p{color:var(--mute);margin:0 0 24px}
+
+/* ===== Téléphone (2026-12-15) ===== */
+.sdots{display:none}
+@media (max-width:640px){
+ .swipe-m{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:calc(-1*max(5vw,18px));margin-right:calc(-1*max(5vw,18px));padding:10px max(5vw,18px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 max(5vw,18px)}
+ .swipe-m::-webkit-scrollbar{display:none}
+ .swipe-m>*{flex:0 0 84%;min-width:0;scroll-snap-align:center}
+ .swipe-m>.rv{opacity:1;transform:none}
+ .sdots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}
+ .sdots i{width:7px;height:7px;border-radius:99px;background:rgba(223,211,251,.25);transition:width .25s,background .25s}
+ .sdots i.on{width:22px;background:var(--v)}
+ .dlv+.sdots i:not(.on){background:rgba(23,33,60,.2)}
+ footer{padding-top:48px}
+ .fbrand{text-align:center}.fbrand p{margin-left:auto;margin-right:auto}.fbrand .soc,.fbrand>div:last-child{justify-content:center}
+ .fcols{gap:22px 16px}
+ footer li a{font-size:14px}
+ .fcols>div:last-child ul{grid-auto-flow:column;justify-content:start;gap:24px}
+ .legal{justify-content:center;text-align:center;margin-top:36px}.legal div{justify-content:center}
+ .card .add{font-size:12px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .card .ribbon{max-width:calc(100% - 58px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;padding:5px 8px}
+ .card .cover:not(.isfin) .art em,.mx .cover:not(.isfin) .art em{display:none}
+ .h2,h2{overflow-wrap:break-word}
+}
