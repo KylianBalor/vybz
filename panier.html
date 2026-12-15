@@ -142,7 +142,8 @@ function draw(){
     <aside class="sumc"><h3>Récapitulatif</h3>
       <div class="r"><span>Sous-total · ${N} article${N>1?'s':''}</span><strong>${eur(t.sub)}</strong></div>
       ${t.lines.map(l=>`<div class="r disc"><span>${esc(l.label)}</span><strong>−${eur(l.amount)}</strong></div>`).join('')}
-      <div class="r t"><span>Total TTC</span><strong>${eur(t.total)}</strong></div>
+      <div class="r t"><span>Total</span><strong>${eur(t.total)}</strong></div>
+      <p class="tva" style="margin:4px 0 0;font-size:12px;color:var(--mute);text-align:right">TVA non applicable, art. 293 B du CGI</p>
       ${t.disc>0?`<p class="save">Tu économises ${eur(t.disc)}</p>`:''}
       <details class="cdet"${code||cmsg?' open':''}><summary>${CL().length?'Code promo':'J\'ai un code promo'}</summary>
       ${CL().length?`<div class="cchips">${CL().map(c=>`<span class="cchip${t.codes.includes(c)?'':' bad'}"><b>${esc(c)}</b>${t.codes.includes(c)?'':`<small>${esc(t.msgs[c]||'')}</small>`}<button type="button" data-rmc="${esc(c)}" aria-label="Retirer le code ${esc(c)}">✕</button></span>`).join('')}</div>`:''}
