@@ -83,7 +83,7 @@
   /* Compte : Supabase Auth (e-mail + mot de passe) */
   async function session(){ const sb = await client(); const { data } = await sb.auth.getSession(); return data && data.session; }
   let adminP = null;
-  const isAdmin = async () => { const s = await session(); if (!s) return false; return adminP || (adminP = (async () => { const sb = await client(); const { data, error } = await sb.rpc('is_admin'); return !error && data === true; })()); };
+  const isAdmin = async () => { const s = await session(); if (!s) return false; return adminP || (adminP = (async () => { const sb = await client(); const { data, error } = await sb.rpc('is_admin'); const ok = !error && data === true; if (!ok) setTimeout(() => { adminP = null; }, 0); return ok; })()); };
   const user = {
     id: async () => { const s = await session(); return s ? s.user.id : null; },
     me: async () => { const s = await session(); if (!s) return null; const m = s.user.user_metadata || {}; return { id: s.user.id, email: s.user.email, name: m.name || '' }; },

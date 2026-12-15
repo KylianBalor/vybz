@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | VYBZ</title>
 <meta name="claude:search" content="Espace admin de VYBZ : tableau de bord des ventes (chiffre d'affaires, commandes, mix les plus vendus, promos utilisées), gestion des produits avec fichiers livrés, promotions (codes, promos automatiques, packs), liste des commandes et gestion des ambassadeurs (profils, accès, codes, statistiques). Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261215d" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215d">
+<link href="assets/fonts.css?v=20261215e" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215e">
 <style data-pg>
 
 .sr{position:absolute;left:-9999px}
@@ -80,7 +80,8 @@
 .kp small{display:block;color:var(--mute);font:600 12px Montserrat;margin-bottom:4px}
 .cdr{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font:600 13px Montserrat}.cdr[hidden]{display:none}.cdr input{min-height:44px}
 .bxh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.bxh h3{margin:0}.bxs{display:flex;gap:8px}.bxs .sel{min-height:38px;font-size:13px;padding-top:0;padding-bottom:0}
-.kd{display:flex;align-items:center;gap:6px;margin-top:6px;font:600 11px Montserrat;color:var(--mute)}.kd em{font-style:normal;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:#cfd3e6}.kd em.up{background:rgba(142,240,184,.14);color:#8ef0b8}.kd em.dn{background:rgba(255,138,154,.14);color:#ff8a9a}.kd i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kd{display:flex;align-items:center;justify-content:flex-start;gap:6px;margin-top:8px;font:600 11px Montserrat;color:var(--mute)}.kd em{flex:none;display:inline-block;width:auto;font-style:normal;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:#cfd3e6}.kd em.up{background:rgba(142,240,184,.14);color:#8ef0b8}.kd em.dn{background:rgba(255,138,154,.14);color:#ff8a9a}.kd i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clk{background:none;border:0;padding:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(146,114,232,.5);text-underline-offset:3px}.clk:hover{color:var(--lav)}
 .cmp{margin:10px 0 0;color:var(--mute);font-size:13px}.cmp b{color:var(--ink)}
 .cb:hover rect+rect{fill:#b49cf5}
 .kp strong{font:800 clamp(20px,2.2vw,28px)/1.1 Poppins;white-space:nowrap}
@@ -814,10 +815,10 @@ body>footer,footer{display:none}
 <datalist id="dlRib"><option value="Nouveauté"><option value="Meilleure vente"><option value="Promotion"><option value="Bientôt disponible"><option value="Final"></datalist>
 </main>
 
-<script src="assets/sb.js?v=20261215d"></script>
-<script src="assets/app.js?v=20261215d"></script>
-<script src="assets/dash.js?v=20261215d"></script>
-<script src="assets/viz.js?v=20261215d"></script>
+<script src="assets/sb.js?v=20261215e"></script>
+<script src="assets/app.js?v=20261215e"></script>
+<script src="assets/dash.js?v=20261215e"></script>
+<script src="assets/viz.js?v=20261215e"></script>
 <script>
 {
 const $=id=>document.getElementById(id),{esc,eur,cover}=VYBZ;
@@ -963,20 +964,23 @@ function inR(r){return ALL().filter(o=>{const t=new Date(o.date).getTime();retur
 function inPer(){return inR(range())}
 function prevPer(){const r=range();if(r.all)return null;const d=r.to-r.from;return inR({from:r.from-d-1,to:r.from-1})}
 function bars(rows,fmtV){const max=Math.max(...rows.map(r=>r[1]),1);return rows.length?rows.map(([l,v,x])=>`<div class="hb"><span class="hl">${esc(l)}</span><span class="ht"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="hv">${fmtV(v,x)}</span></div>`).join(''):'<p class="hint">Pas encore de ventes sur la période.</p>'}
+const NM={},NMw={};function pName(u){if(!u||u==='?'||u in NMw||!db)return;NMw[u]=1;db.doc('data/users/'+u+'/profile').get().then(sn=>{const p=sn.exists?sn.data():null,n=p&&[p.firstName,p.lastName].filter(Boolean).join(' ');if(n){NM[u]=n;clearTimeout(pName.t);pName.t=setTimeout(renderStats,150)}}).catch(()=>{})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mem]');if(!b)return;const t=document.querySelector('[data-tab="mem"]');if(t)t.click();if(window.__openMember)window.__openMember(b.dataset.mem)});
 const SECN={shop:'Boutique',cmix:'Custom Mix',tk:'Événements',lb:'Ebooks & formations'};
 const mval=(o,met)=>met==='ca'?+o.total||0:met==='n'?1:o.items.reduce((b,i)=>b+(+i.qty||0),0);
 const kpiOf=O=>{const ca=O.reduce((a,o)=>a+(+o.total||0),0);return{ca,n:O.length,avg:O.length?ca/O.length:0,mix:O.filter(o=>o.src==='shop').reduce((a,o)=>a+o.items.reduce((b,i)=>b+(+i.qty||0),0),0),disc:O.reduce((a,o)=>a+(o.discounts||[]).reduce((b,d)=>b+(+d.amount||0),0),0),cli:new Set(O.map(o=>o.uid||o.email)).size}};
 function renderStats(){
   const O=inPer(),P=prevPer(),k=kpiOf(O),kp=P&&kpiOf(P);
-  const dl=(a,b,inv)=>{if(!kp)return'';if(!b)return a?'<em class="up">nouveau</em>':'';const x=(a-b)/b*100;if(Math.abs(x)<.5)return'<em>=</em>';return `<em class="${(x>0)!==!!inv?'up':'dn'}">${x>0?'+':''}${x.toFixed(0)} %</em>`};
-  $('kpis').innerHTML=[["Chiffre d'affaires",VYBZ.eur(k.ca),dl(k.ca,kp&&kp.ca)],['Commandes',k.n,dl(k.n,kp&&kp.n)],['Panier moyen',VYBZ.eur(k.avg),dl(k.avg,kp&&kp.avg)],['Mix vendus',k.mix,dl(k.mix,kp&&kp.mix)],['Remises accordées',VYBZ.eur(k.disc),dl(k.disc,kp&&kp.disc,1)],['Clients',k.cli,dl(k.cli,kp&&kp.cli)]].map(([l,v,d])=>`<div class="kp"><small>${l}</small><strong>${v}</strong>${d?`<span class="kd" title="Par rapport à la période précédente">${d}<i>vs avant</i></span>`:''}</div>`).join('');
+  const dl=(a,b,inv)=>{if(!kp)return'';if(!b)return a?'<em class="up">Nouveau</em>':'';const x=(a-b)/b*100;if(Math.abs(x)<.5)return'<em>=</em>';return `<em class="${(x>0)!==!!inv?'up':'dn'}">${x>0?'+':''}${x.toFixed(0)} %</em>`};
+  $('kpis').innerHTML=[["Chiffre d'affaires",VYBZ.eur(k.ca),dl(k.ca,kp&&kp.ca)],['Commandes',k.n,dl(k.n,kp&&kp.n)],['Panier moyen',VYBZ.eur(k.avg),dl(k.avg,kp&&kp.avg)],['Mix vendus',k.mix,dl(k.mix,kp&&kp.mix)],['Remises accordées',VYBZ.eur(k.disc),dl(k.disc,kp&&kp.disc,1)],['Clients',k.cli,dl(k.cli,kp&&kp.cli)]].map(([l,v,d])=>`<div class="kp"><small>${l}</small><strong>${v}</strong>${d?`<span class="kd" title="Par rapport à la période précédente">${d}</span>`:''}</div>`).join('');
   const by=(f)=>{const m={};O.forEach(o=>o.items.forEach(i=>{const k=f(i,o);if(!k)return;m[k]=m[k]||[0,0];m[k][0]+=+i.qty||0;m[k][1]+=(+i.price||0)*(+i.qty||0)}));return Object.entries(m)};
   $('top').innerHTML=bars(by(i=>i.name).sort((a,b)=>b[1][0]-a[1][0]).slice(0,8).map(([k,[q,r]])=>[k,q,r]),(q,r)=>`${q} · ${VYBZ.eur(r)}`);
   $('bycol').innerHTML=bars(by(i=>i.collection||i.type||'Autre').sort((a,b)=>b[1][1]-a[1][1]).slice(0,8).map(([k,[q,r]])=>[k,r,q]),v=>VYBZ.eur(v));
   const sm={};O.forEach(o=>{const k=SECN[o.src]||'Autre';sm[k]=sm[k]||[0,0];sm[k][0]++;sm[k][1]+=+o.total||0});
   $('bysec').innerHTML=bars(Object.entries(sm).sort((a,b)=>b[1][1]-a[1][1]).map(([k,[n,c]])=>[k,c,n]),(c,n)=>`${VYBZ.eur(c)} · ${n} cmd`);
   const cm={};O.forEach(o=>{const k=o.uid||o.email||'?';cm[k]=cm[k]||{n:0,c:0,e:o.email||''};cm[k].n++;cm[k].c+=+o.total||0;if(!cm[k].e&&o.email)cm[k].e=o.email});
-  $('topc').innerHTML=bars(Object.values(cm).sort((a,b)=>b.c-a.c).slice(0,8).map(x=>[x.e||'Client sans e-mail',x.c,x.n]),(c,n)=>`${VYBZ.eur(c)} · ${n} cmd`);
+  {const T=Object.entries(cm).sort((a,b)=>b[1].c-a[1].c).slice(0,8),max=Math.max(1,...T.map(x=>x[1].c));T.forEach(([u])=>pName(u));
+   $('topc').innerHTML=T.length?T.map(([u,x])=>{const nm=NM[u]||x.e||'Client';return `<div class="hb"><span class="hl"><button type="button" class="clk" data-mem="${esc(u)}" title="Voir le profil">${esc(nm)}</button></span><span class="ht"><i style="width:${(x.c/max*100).toFixed(1)}%"></i></span><span class="hv">${VYBZ.eur(x.c)} · ${x.n} cmd</span></div>`}).join(''):'<p class="hint">Pas encore de ventes sur la période.</p>'}
   const WD=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],wd=WD.map(()=>[0,0]);O.forEach(o=>{const d=new Date(o.date);if(isNaN(d))return;const i=(d.getDay()+6)%7;wd[i][0]++;wd[i][1]+=+o.total||0});
   $('wdays').innerHTML=O.length?bars(WD.map((l,i)=>[l,wd[i][1],wd[i][0]]),(c,n)=>`${VYBZ.eur(c)} · ${n}`):'<p class="hint">Pas encore de ventes sur la période.</p>';
   const first={};ALL().filter(secOk).forEach(o=>{const c=o.uid||o.email;if(!c)return;const t=new Date(o.date).getTime();if(!first[c]||t<first[c])first[c]=t});const r=range(),cs=new Set(O.map(o=>o.uid||o.email).filter(Boolean));let nw=0,rt=0;cs.forEach(c=>{first[c]>=r.from?nw++:rt++});
@@ -1260,8 +1264,11 @@ const t=setTimeout(()=>note("La base de données ne répond pas : la liste affic
   if(C.sb&&!canEdit) VYBZ.needAcct('Connecte-toi avec ton compte administrateur.',()=>{});
   note(!d?"Base de données indisponible : lecture seule.":canEdit?(VYBZ.fromDb?'':'Connecté.'):"Tu peux consulter le catalogue, mais seul le propriétaire peut le modifier.");
   render();renderPromos();
-  if(db&&canEdit){const sub=(c,f)=>{try{db.collection(c).onSnapshot(sn=>{f(sn.docs.map(d=>[d.id,JSON.parse(JSON.stringify(d.data()||{}))]));if(ordLoaded)renderStats()},()=>{})}catch{}};sub('cmix',xoCmix);sub('tickets',xoTk);sub('learnbuy',xoLb)}
-  if(db&&canEdit)db.collection('orders').onSnapshot(snap=>{ORD=snap.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.orders)?x.orders.filter(o=>o&&Array.isArray(o.items)).map(o=>({...o,uid:d.id})):[]}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));ordLoaded=true;renderStats();renderOrders();renderPromos();renderAmb()},()=>{});
+  let subsOn=false;const startSubs=()=>{if(subsOn||!db||!canEdit)return;subsOn=true;
+  {const sub=(c,f)=>{try{db.collection(c).onSnapshot(sn=>{f(sn.docs.map(d=>[d.id,JSON.parse(JSON.stringify(d.data()||{}))]));if(ordLoaded)renderStats()},()=>{})}catch{}};sub('cmix',xoCmix);sub('tickets',xoTk);sub('learnbuy',xoLb)}
+  db.collection('orders').onSnapshot(snap=>{ORD=snap.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.orders)?x.orders.filter(o=>o&&Array.isArray(o.items)).map(o=>({...o,uid:d.id})):[]}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));ordLoaded=true;renderStats();renderOrders();renderPromos();renderAmb()},()=>{});};
+  startSubs();
+  if(!canEdit&&C.sb)VYBZ.ready(async()=>{if(subsOn)return;try{if(await u.canEdit()){canEdit=true;note('Connecté.');startSubs();render();renderPromos()}}catch{}});
   if(db&&canEdit){db.collection('ambassadors').onSnapshot(snap=>{AMB=snap.docs.map(d=>normA(d.id,d.data())).sort((a,b)=>aName(a).localeCompare(aName(b),'fr'));ambLoaded=true;renderAmb();renderPromos()},()=>{});
     db.collection('team').onSnapshot(snap=>{TEAM={};snap.docs.forEach(d=>{TEAM[d.id]=d.data()});teamLoaded=true;syncSoon()},()=>{});
     db.collection('ambspace').onSnapshot(snap=>{SPACE={};snap.docs.forEach(d=>{SPACE[d.id]=d.data()});spaceLoaded=true;syncSoon()},()=>{})}
@@ -1717,6 +1724,7 @@ box.addEventListener('click',e=>{if(e.target.closest('.rlr'))return;const b=e.ta
 const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);VYBZ.toast(msg)}catch{prompt('Copie cette liste :',t)}};
 $('mMail').onclick=()=>{const L=[...new Set(VIS.map(m=>m.email).filter(Boolean))];cp(L.join(', '),`${L.length} e-mail${L.length>1?'s':''} copié${L.length>1?'s':''}`)};
 $('mCsv').onclick=()=>{const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';cp([['Prénom','Nom','E-mail','Téléphone','Inscription','Newsletter','Commandes','Mix achetés','Billets','Custom Mix','Total dépensé','Dernier achat'].map(c).join(';'),...VIS.map(m=>[m.first,m.last,m.email,m.phone,m.since?fd(m.since):'',m.nl?'oui':'non',m.O.length,m.mixes,m.T.length,m.R.length,String(m.spent).replace('.',','),m.lb?fd(m.lb):''].map(c).join(';'))].join('\n'),'Membres copiés en CSV')};
+window.__openMember=uid=>{open=uid;$('mQ').value='';$('mF').value='';shown=Math.max(shown,999);draw();setTimeout(()=>{const r=box.querySelector(`[data-m="${CSS.escape(uid)}"]`);if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},120)};
 VYBZ.ready(()=>{if(loaded)draw()});
 profiles();
 })();

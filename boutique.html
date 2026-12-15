@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boutique VYBZ</title>
 <meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection, énergie et style, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
-<link href="assets/fonts.css?v=20261215d" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215d">
+<link href="assets/fonts.css?v=20261215e" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215e">
 <style data-pg>
 
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -148,6 +148,7 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
 .opt:hover{background:rgba(146,114,232,.1)}
 .opt:has(input:checked){color:#fff;background:rgba(146,114,232,.16)}
 .opt small{font:700 11px Montserrat;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mute)}
+.frs{opacity:0;visibility:hidden;transform:translateX(8px) scale(.9);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.3,1.3),visibility 0s .3s,background .2s!important}.frs.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.3,1.3),visibility 0s,background .2s!important}
 .frs{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(146,114,232,.14);color:var(--lav);font:700 12px Montserrat;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .2s}.frs:hover{background:rgba(146,114,232,.3);color:#fff}
 /* barre */
 .bar{padding:8px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin-bottom:22px}
@@ -211,8 +212,8 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
   </section>
 </div></section>
 </main>
-<script src="assets/sb.js?v=20261215d"></script>
-<script src="assets/app.js?v=20261215d"></script>
+<script src="assets/sb.js?v=20261215e"></script>
+<script src="assets/app.js?v=20261215e"></script>
 <script>
 {
 
@@ -259,16 +260,19 @@ function draw(){try{shc();shw()}catch{}
   if(st.s==='na')l=[...l].sort((a,b)=>VYBZ.owned.has(a.slug)-VYBZ.owned.has(b.slug)||a.i-b.i);
   const pages=Math.max(1,Math.ceil(l.length/PER));pg=Math.min(pg,pages);const from=(pg-1)*PER,view=l.slice(from,from+PER);
   document.getElementById('count').textContent=l.length+' article'+(l.length>1?'s':'');
+  {const on=!!(st.t.size||st.c.size||st.e.size||st.g.size||st.q||st.pm<+document.getElementById('pm').max);const rb=document.getElementById('reset');rb.classList.toggle('show',on);rb.tabIndex=on?0:-1;rb.setAttribute('aria-hidden',on?'false':'true')}
   document.getElementById('grid').innerHTML=l.length?view.map(card).join(''):'<div class="empty" style="grid-column:1/-1">Aucun mix ne correspond. Essaie un autre filtre.</div>';
   const nums=[];for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-pg)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…');
   const ch=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   document.getElementById('pager').innerHTML=pages>1?`<button type="button" data-pg="${pg-1}" ${pg<=1?'disabled':''} aria-label="Page précédente">${ch('M15 18l-6-6 6-6')}</button>${nums.map(n=>n==='…'?'<span class="gap">…</span>':`<button type="button" data-pg="${n}" ${n===pg?'aria-current="page"':''}>${n}</button>`).join('')}<button type="button" data-pg="${pg+1}" ${pg>=pages?'disabled':''} aria-label="Page suivante">${ch('M9 6l6 6-6 6')}</button>`:'';
   document.getElementById('pinfo').textContent=pages>1?`${from+1} à ${from+view.length} sur ${l.length} articles`:'';
-  reco();
+  try{reco()}catch(er){console.error(er);try{recoFallback()}catch{}}
 }
 document.getElementById('pager').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;pg=+b.dataset.pg;draw();
   const g=document.getElementById('grid');scrollTo({top:g.getBoundingClientRect().top+scrollY-110,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 /* Sélectionné pour toi : on apprend les goûts à partir des achats, de la liste de souhaits et du panier (styles, type, collection, BPM), puis on note chaque mix */
+function recoFallback(){const L=VYBZ.list().filter(p=>p.status!=='hidden'&&p.type!=='Final').slice(0,4);const r=document.getElementById('reco');r.hidden=!L.length;
+  document.getElementById('recoS').textContent='Nos dernières sorties';document.getElementById('rgrid').innerHTML=L.map(p=>`<div class="rc"><span class="why">Dernière sortie</span>${card(p)}</div>`).join('')}
 function reco(){const L=VYBZ.list().filter(p=>p.status==='on'&&!p.info.soon),own=VYBZ.owned,wl=VYBZ.wish.list(),ct=Object.keys(VYBZ.cart.get());
   const hist=[...[...own].map(s=>[s,3]),...wl.map(s=>[s,2]),...ct.map(s=>[s,1.5])].map(([s,w])=>[VYBZ.bySlug(s),w]).filter(x=>x[0]);
   const W={st:{},ty:{},co:{}};let bs=0,bw=0;
@@ -291,7 +295,8 @@ function reco(){const L=VYBZ.list().filter(p=>p.status==='on'&&!p.info.soon),own
   else{out=L.filter(p=>p.type!=='Final').slice(0,4).map((p,k)=>({p,why:k<4?'Dernière sortie':'Populaire',m:0}));
     document.getElementById('taste').innerHTML='<span>Achète ou ajoute des mix à ta liste de souhaits : la sélection s\'adaptera à <b>tes goûts</b>.</span>';
     document.getElementById('recoS').textContent='Nos dernières sorties, en attendant de mieux connaître tes goûts';}
-  document.getElementById('reco').hidden=!out.length;
+  if(!out.length)return recoFallback();
+  document.getElementById('reco').hidden=false;
   document.getElementById('rgrid').innerHTML=out.map(x=>`<div class="rc"><span class="why">${x.m?`<b>${x.m} %</b>`:''}${VYBZ.esc(x.why)}</span>${card(x.p)}</div>`).join('');
 }
 {const m=location.hash.match(/^#style=(.+)$/);if(m)st.g.add(decodeURIComponent(m[1]))}
