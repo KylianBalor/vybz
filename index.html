@@ -102,16 +102,17 @@
 .stage.playing .deck>:first-child{--r:-7.5deg;--x:-22px}
 .stage.playing .deck>:last-child{--r:7deg;--x:22px}
 /* Cartes des mix suivants : cliquables, elles passent devant */
-.deck .dk{pointer-events:auto;cursor:pointer;background:none;border:0}
-.deck .dk>.frame{position:absolute;inset:0;filter:brightness(.82);transition:filter .4s}
+.deck .dk{pointer-events:auto;cursor:pointer;background:none;border:0;--k:0px}
+.deck .dk>.frame{position:absolute;inset:0;filter:brightness(.82);transition:filter .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .deck .dk:hover>.frame,.deck .dk:focus-visible>.frame{filter:none}
 .deck .dk .peq{display:none}
 .deck .dk:first-child{--r:-7deg;--x:-34px;--y:6px}
 .deck .dk:last-child{--r:6.5deg;--x:34px;--y:12px}
 .stage.playing .deck .dk:first-child{--r:-9deg;--x:-42px}
 .stage.playing .deck .dk:last-child{--r:8.5deg;--x:42px}
-.deck .dk:first-child:hover,.deck .dk:first-child:focus-visible{--r:-10deg;--x:-58px}
-.deck .dk:last-child:hover,.deck .dk:last-child:focus-visible{--r:9.5deg;--x:58px}
+/* Au survol, seule l'image de la carte s'écarte : la zone de survol reste fixe, la carte ne tremble plus */
+.deck .dk:first-child:hover>.frame,.deck .dk:first-child:focus-visible>.frame{transform:translateX(-22px) rotate(-3deg)}
+.deck .dk:last-child:hover>.frame,.deck .dk:last-child:focus-visible>.frame{transform:translateX(22px) rotate(3deg)}
 .deck .dk:focus-visible{outline:2px solid var(--lav);outline-offset:3px;border-radius:34px}
 .frame.ghost{position:absolute;inset:0;z-index:0;pointer-events:none}
 .stage.swapping>.frame:not(.ghost){z-index:1}
