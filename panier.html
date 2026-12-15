@@ -93,6 +93,37 @@
 .cchip b{font:800 14px Montserrat;letter-spacing:.04em;color:#8ef0b8}.cchip small{grid-column:1;font:600 12px Montserrat;color:#ffb3bd}
 .cchip:not(.bad) button{grid-row:1}.cchip.bad{background:rgba(255,138,154,.08);border-color:rgba(255,138,154,.35)}.cchip.bad b{color:#ffb3bd}
 .cchip button{grid-row:1/span 2;align-self:center;grid-column:2;width:30px;height:30px;border-radius:9px;border:0;background:rgba(255,255,255,.06);color:var(--mute);cursor:pointer}.cchip button:hover{color:#ff8a9a}
+
+/* fenêtre de commande */
+.modal{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ckm{position:relative;max-width:470px!important;width:100%;padding:30px 30px 22px;border-radius:28px;background:linear-gradient(180deg,#1d2547,#141a33);border:1px solid rgba(223,211,251,.12);box-shadow:0 30px 80px rgba(0,0,0,.55);animation:ckIn .28s ease}
+@keyframes ckIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ckx{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.ckx:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+.ckh{display:flex;gap:14px;align-items:center;margin-bottom:20px;padding-right:40px}
+.cki{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#9272E8,#6c4fd0);color:#fff;box-shadow:0 10px 24px rgba(146,114,232,.35)}
+.ckh h3{font:800 22px Poppins;margin:0;line-height:1.15}
+.ckh p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.cks{border-radius:18px;background:rgba(146,114,232,.1);border:1px solid rgba(146,114,232,.22);padding:14px 16px;margin-bottom:20px;display:grid;gap:8px}
+.cks div{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.cks .sv{color:#8ef0b8}
+.cks .t{color:var(--ink);font:800 20px Poppins;padding-top:8px;border-top:1px solid rgba(223,211,251,.12)}
+.ckf label{display:block;font:700 13px Montserrat;color:var(--lav);margin-bottom:8px}
+.ckin{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(5,7,15,.35);border-radius:16px;padding:0 16px;transition:border-color .2s,box-shadow .2s}
+.ckin:focus-within{border-color:var(--v);box-shadow:0 0 0 4px rgba(146,114,232,.18)}
+.ckin svg{color:var(--mute);flex:none}
+.ckin input{flex:1;min-width:0;min-height:50px;border:0;background:none;color:var(--ink);font:500 15px Poppins;outline:none}
+.ckc{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;font-size:13.5px;line-height:1.5;color:var(--mute);cursor:pointer}
+.ckc input{position:absolute;opacity:0;width:1px;height:1px}
+.ckc i{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(223,211,251,.35);display:grid;place-items:center;color:transparent;margin-top:1px;transition:.2s}
+.ckc input:checked+i{background:var(--v);border-color:var(--v);color:#fff}
+.ckc input:focus-visible+i{box-shadow:0 0 0 4px rgba(146,114,232,.3)}
+.ckc a{color:var(--lav);text-decoration:underline}
+.ckm .cmsg{margin:6px 0 4px}
+.ckb{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:8px}
+.ckb .btn{width:100%;min-height:52px}
+.ckn{display:flex;gap:7px;align-items:center;justify-content:center;font-size:12px;color:var(--mute);margin:14px 0 0;text-align:center}
+@media (max-width:520px){.modal{place-items:end center;padding:0}.ckm{border-radius:26px 26px 0 0;padding:26px 20px calc(18px + env(safe-area-inset-bottom))}.ckb{grid-template-columns:1fr}.ckb #close{order:2}.ckh h3{font-size:19px}.cki{width:42px;height:42px;border-radius:14px}}
 </style>
 </head>
 <body>
@@ -102,14 +133,15 @@
   <ol class="cst" aria-label="Étapes de la commande"><li class="on"><b>1</b>Panier</li><li><b>2</b>Paiement</li><li><b>3</b>Téléchargement</li></ol>
 </div></section>
 <section class="band" style="padding-top:8px"><div class="wrap" id="cart"></div></section>
-<div class="modal" id="modal" hidden><form class="panel" id="co" novalidate style="max-width:460px;width:100%">
-  <h3 style="font-size:24px">Finaliser la commande</h3>
-  <p class="small" style="margin:6px 0 18px" id="coSum"></p>
-  <div class="field"><label for="coMail">E-mail de réception *</label><input id="coMail" type="email" autocomplete="email" required></div>
-  <label style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:14px;color:var(--mute)"><input type="checkbox" id="coCgv" style="accent-color:var(--v);width:18px;height:18px;margin-top:2px"> J'accepte les <a href="cgv.html" style="color:var(--lav);text-decoration:underline">conditions générales de vente</a> et je demande l'accès immédiat aux fichiers, ce qui met fin au droit de rétractation.</label>
-  <p class="small" style="margin-bottom:16px">Paiement simulé : aucun débit n'est effectué dans cette version.</p>
+<div class="modal" id="modal" hidden><form class="panel ckm" id="co" novalidate role="dialog" aria-modal="true" aria-labelledby="coT">
+  <button type="button" class="ckx" id="closeX" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="ckh"><span class="cki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h3 id="coT">Finaliser la commande</h3><p>Dernière étape avant tes fichiers.</p></div></div>
+  <div class="cks" id="coSum"></div>
+  <div class="ckf"><label for="coMail">E-mail de réception</label><div class="ckin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input id="coMail" type="email" autocomplete="email" placeholder="ton@email.fr" required></div></div>
+  <label class="ckc"><input type="checkbox" id="coCgv"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i><span>J'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a> et je demande l'accès immédiat aux fichiers, ce qui met fin au droit de rétractation.</span></label>
   <div class="cmsg" id="coErr" role="alert"></div>
-  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn ghost" id="close">Annuler</button><button class="btn fill" id="coGo" type="submit">Valider la commande</button></div>
+  <div class="ckb"><button type="button" class="btn ghost" id="close">Annuler</button><button class="btn fill" id="coGo" type="submit">Valider la commande</button></div>
+  <p class="ckn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>Paiement simulé : aucun débit n'est effectué dans cette version.</p>
 </form></div>
 </main>
 <script src="assets/sb.js?v=20261215c"></script>
@@ -159,10 +191,11 @@ box.addEventListener('click',async e=>{const b=e.target.closest('[data-q]'),r=e.
   const rc=e.target.closest('[data-rmc]');if(rc){cmsg='';saveC(CL().filter(x=>x!==rc.dataset.rmc));draw();return}
   if(e.target.id==='clr'){VYBZ.confirmBox('Vider le panier ?','Tous les articles seront retirés.','Vider',()=>{cart.clear();draw()});return}
   if(e.target.id==='pay'&&!VYBZ.acct){VYBZ.needAcct('Il te faut un compte pour finaliser ta commande et retrouver tes mix.',()=>document.getElementById('pay').click());return}
-  if(e.target.id==='pay'){const t=cart.totals(code);document.getElementById('coSum').textContent=`${cart.count()} article(s) · total ${eur(t.total)}`;
+  if(e.target.id==='pay'){const t=cart.totals(code);{const n=cart.count();document.getElementById('coSum').innerHTML=`<div><span>${n} article${n>1?'s':''}</span><span>${eur(t.sub)}</span></div>${t.disc>0?`<div class="sv"><span>Remises</span><span>−${eur(t.disc)}</span></div>`:''}<div class="t"><span>Total</span><span>${eur(t.total)}</span></div>`;document.getElementById('coGo').textContent='Payer '+eur(t.total)}
     const u=await VYBZ.userP;try{const me=u&&await u.me();if(me&&me.email&&!document.getElementById('coMail').value)document.getElementById('coMail').value=me.email}catch{}
     document.getElementById('coErr').textContent='';document.getElementById('modal').hidden=false;document.getElementById('coMail').focus()}});
-document.getElementById('close').onclick=()=>document.getElementById('modal').hidden=true;
+document.getElementById('close').onclick=document.getElementById('closeX').onclick=()=>document.getElementById('modal').hidden=true;
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.hidden=true});
 document.getElementById('co').addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('coErr'),go=document.getElementById('coGo');
   const mail=document.getElementById('coMail').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Entre une adresse e-mail valide.';return}
