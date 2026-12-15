@@ -173,10 +173,11 @@
 <main>
 <div id="ev"><section class="evtop"><div class="wrap"><p class="muted">Chargement...</p></div></section></div>
 </main>
+<script src="assets/sb.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
-const root=document.getElementById('ev'),esc=VYBZ.esc,eur=VYBZ.eur,EMBED=!(window.claude&&typeof window.claude.use==='function');
+const root=document.getElementById('ev'),esc=VYBZ.esc,eur=VYBZ.eur,EMBED=!(window.claude&&typeof window.claude.use==='function')||!!(window.claude&&window.claude.sb);
 let EV=null,db=null,uid=null,EVS=[],SOLD={},INT={},n=1,day=0,cur=null,live=true,tick=null;
 const I=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICO={cal:I('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',18),pin:I('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18),

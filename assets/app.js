@@ -130,13 +130,16 @@ const VYBZ = (() => {
      data/users/<uid>/auth = {email, salt, hash} (PBKDF2-SHA256, mot de passe jamais stocké en clair), data/users/<uid>/profile = fiche ; session dans localStorage. */
   let acct=null, prof=null, auth=null, acctRef=null, authRef=null, acctDone; const acctP=new Promise(r=>acctDone=r);
   if(!C) acctDone();
+  /* Site hébergé : comptes Supabase (assets/sb.js) ; dans la preview, SB est null */
+  const SB = C && C.sb ? C.sb : null;
+  const sbReload = () => { if(/(compte|custom-mix|evenements|panier|admin|ambassadeur)\.html$/.test(location.pathname)) setTimeout(()=>location.reload(),700); };
   const lsStr = k => { try{ return localStorage.getItem(k)||''; }catch{ return ''; } };
   const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
   async function pwHash(pw,salt){ const e=new TextEncoder(); const k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']); return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(salt),iterations:150000,hash:'SHA-256'},k,256)); }
   function login(){ try{ localStorage.setItem('vybz-sess',UID); }catch{} acct=prof; loadUser(); notify(); badge(); }
-  function logout(){ try{ localStorage.removeItem('vybz-sess'); }catch{} acct=null; unsub.forEach(f=>{ try{ f(); }catch{} }); unsub=[]; wishRef=null; owned.clear(); wishS.clear(); lsSet('vybz-owned',[]); lsSet('vybz-wish',[]); notify(); badge(); toast('Tu es déconnecté'); go('index.html'); }
+  function logout(){ try{ localStorage.removeItem('vybz-sess'); }catch{} if(SB){ SB.signOut().catch(()=>{}); UID=null; acctRef=null; authRef=null; prof=null; auth=null; } acct=null; unsub.forEach(f=>{ try{ f(); }catch{} }); unsub=[]; wishRef=null; owned.clear(); wishS.clear(); lsSet('vybz-owned',[]); lsSet('vybz-wish',[]); notify(); badge(); toast('Tu es déconnecté'); go('index.html'); }
   async function saveAcct(d){ if(!acctRef) throw new Error('hors ligne'); const v={...(prof||{}),...d}; await acctRef.set(v); prof=v; if(acct) acct=v; notify(); return v; }
-  async function setAuthEmail(em){ if(authRef&&auth&&em){ auth={...auth,email:String(em).trim().toLowerCase()}; await authRef.set(auth); } }
+  async function setAuthEmail(em){ if(SB) return; if(authRef&&auth&&em){ auth={...auth,email:String(em).trim().toLowerCase()}; await authRef.set(auth); } }
   /* Prénom : majuscule au début de chaque partie (Jean-Pierre, Marie Claire, D'Artagnan) ; nom en majuscules ; e-mail en minuscules */
   const fmtFirst = v => String(v).toLocaleLowerCase('fr').replace(/(^|[\s\-'’])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase('fr'));
   const fmtLast = v => String(v).toLocaleUpperCase('fr');
@@ -149,7 +152,7 @@ const VYBZ = (() => {
       m.addEventListener('mousedown',e=>{ if(e.target===m) close(); }); m.addEventListener('click',e=>{ if(e.target.closest('[data-aux]')) close(); const ey=e.target.closest('[data-eye]'); if(ey){ const i=document.getElementById(ey.dataset.eye); i.type=i.type==='password'?'text':'password'; ey.classList.toggle('on',i.type==='text'); } });
       m.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); }); }
     function close(){ m.classList.remove('show'); m.hidden=true; document.documentElement.style.overflow=''; }
-    const b=m.firstChild; let tab=mode||(auth?'login':'signup');
+    const b=m.firstChild; let tab=mode||(SB||auth?'login':'signup');
     const draw=()=>{ b.innerHTML=`<button type="button" class="aux" data-aux aria-label="Fermer">✕</button><div class="aus">
       <div class="aulogo" aria-hidden="true">VYBZ</div>
       <h3 id="auT">${tab==='login'?'Bon retour parmi nous':'Crée ton compte VYBZ'}</h3>${why?`<p class="muted">${esc(why)}</p>`:''}
@@ -177,9 +180,20 @@ const VYBZ = (() => {
       fmtInputs(b,{'#auFn':fmtFirst,'#auLn':fmtLast,'#auEm':fmtMail});
       b.querySelector('#auF').onsubmit=async e=>{ e.preventDefault(); const v=id=>b.querySelector(id).value.trim().slice(0,120), er=b.querySelector('#auErr'), go=b.querySelector('#auGo'), pw=b.querySelector('#auPw').value;
         const em=v('#auEm').toLowerCase(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ er.textContent='Adresse e-mail invalide.'; return; }
-        if(!acctRef){ er.textContent="La connexion fonctionne sur la version en ligne du site."; return; }
+        if(!acctRef&&!SB){ er.textContent="La connexion fonctionne sur la version en ligne du site."; return; }
         const lbl=go.textContent; go.disabled=true; er.textContent='';
         try{
+          if(SB){ const nm=tab==='signup'?v('#auFn'):'';
+            if(tab==='login'){ if(!pw){ er.textContent='Indique ton mot de passe.'; return; } go.textContent='Connexion…';
+              try{ await SB.signIn(em,pw); }catch(x){ er.textContent=/confirm/i.test(String(x&&x.message))?"Confirme d'abord ton adresse e-mail.":'E-mail ou mot de passe incorrect.'; return; }
+              await initAcct(); close(); toast(`Content de te revoir ${esc((prof&&prof.firstName)||'')} !`); if(fn) fn(); sbReload(); return; }
+            if(!nm){ er.textContent='Indique ton prénom.'; return; } if(pw.length<8){ er.textContent='Le mot de passe doit faire au moins 8 caractères.'; return; } if(pw!==b.querySelector('#auPw2').value){ er.textContent='Les deux mots de passe ne correspondent pas.'; return; }
+            go.textContent='Création…';
+            try{ await SB.signUp(em,pw,{name:fmtFirst(nm)}); }catch(x){ const ms=String(x&&x.message);
+              if(/registered|exists/i.test(ms)){ er.innerHTML='Tu as déjà un compte. <button type="button" class="aulink" data-at2>Connecte-toi</button>'; er.querySelector('[data-at2]').onclick=()=>{ tab='login'; draw(); b.querySelector('#auEm').value=em; }; }
+              else er.textContent=x&&x.code==='confirm'?"Ton compte est créé : confirme ton adresse e-mail puis connecte-toi.":/password/i.test(ms)?'Ce mot de passe est trop faible.':'Une erreur est survenue, réessaie.'; return; }
+            await initAcct(); await saveAcct({firstName:fmtFirst(nm),lastName:fmtLast(v('#auLn')),email:em,newsletter:b.querySelector('#auNl').checked,createdAt:Date.now()}); acct=prof; notify(); badge();
+            close(); toast(`Bienvenue ${esc(fmtFirst(nm))}, ton compte est créé`); if(fn) fn(); sbReload(); return; }
           if(tab==='login'){ if(!pw){ er.textContent='Indique ton mot de passe.'; return; } go.textContent='Connexion…';
             if(!auth){ er.innerHTML='Aucun compte trouvé avec cet e-mail. <button type="button" class="aulink" data-at2>Crée ton compte</button>'; er.querySelector('[data-at2]').onclick=()=>{ tab='signup'; draw(); b.querySelector('#auEm').value=em; }; return; }
             if(auth.email!==em||await pwHash(pw,auth.salt)!==auth.hash){ er.textContent='E-mail ou mot de passe incorrect.'; return; }
@@ -202,13 +216,14 @@ const VYBZ = (() => {
     const off=db.doc('orders/'+uid).onSnapshot(s=>{ const L=s.exists&&Array.isArray(s.data().orders)?s.data().orders:[]; owned.clear(); L.forEach(o=>(o&&Array.isArray(o.items)?o.items:[]).forEach(i=>i&&i.slug&&owned.add(String(i.slug)))); lsSet('vybz-owned',[...owned]); badge(); notify(); },()=>{}); if(typeof off==='function') unsub.push(off);
     wishRef=db.doc('data/users/'+uid+'/wish');
     wishRef.get().then(s=>{ const L=s.exists&&Array.isArray(s.data().slugs)?s.data().slugs.map(String):null; if(L){ const loc=[...wishS]; wishS.clear(); L.forEach(x=>wishS.add(x)); if(loc.some(x=>!wishS.has(x))){ loc.forEach(x=>wishS.add(x)); wishSave(); } lsSet('vybz-wish',[...wishS]); notify(); } else if(wishS.size) wishSave(); }).catch(()=>{}); }
-  if (C) Promise.all([rawDbP,userP]).then(async([db,u])=>{ if(!db||!u){ acctDone(); return; } let uid=null; try{ uid=await u.id(); }catch{} if(!uid){ acctDone(); return; }
+  async function initAcct(){ const [db,u]=await Promise.all([rawDbP,userP]); if(!db||!u){ acctDone(); return; } let uid=null; try{ uid=await u.id(); }catch{} if(!uid){ acctDone(); return; }
     UID=uid; DB=db; acctRef=db.doc('data/users/'+uid+'/profile'); authRef=db.doc('data/users/'+uid+'/auth');
-    try{ const [ps,as]=await Promise.all([acctRef.get(),authRef.get()]); prof=ps.exists?ps.data():null; auth=as.exists?as.data():null; }catch{}
-    acct = prof&&auth&&lsStr('vybz-sess')===uid ? prof : null;
+    if(SB){ try{ const ps=await acctRef.get(); prof=ps.exists?ps.data():null; }catch{} let me=null; try{ me=await u.me(); }catch{} auth={email:(me&&me.email)||''}; acct=prof||{email:auth.email}; }
+    else { try{ const [ps,as]=await Promise.all([acctRef.get(),authRef.get()]); prof=ps.exists?ps.data():null; auth=as.exists?as.data():null; }catch{}
+      acct = prof&&auth&&lsStr('vybz-sess')===uid ? prof : null; }
     if(acct) loadUser(); else { owned.clear(); wishS.clear(); lsSet('vybz-owned',[]); lsSet('vybz-wish',[]); }
-    acctDone(); notify(); badge();
-  }).catch(()=>acctDone());
+    acctDone(); notify(); badge(); }
+  if (C) initAcct().catch(()=>acctDone());
   /* Espace ambassadeur : clé dérivée de l'identifiant et du mot de passe (PBKDF2) */
   const ambKey = async (login,pass) => { const e=new TextEncoder(); const k=await crypto.subtle.importKey('raw',e.encode(String(login).trim().toLowerCase()+'\n'+String(pass)),'PBKDF2',false,['deriveBits']);
     const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode('vybz-ambassadeur-v1'),iterations:200000,hash:'SHA-256'},k,256);

@@ -613,6 +613,7 @@ body>footer,footer{display:none}
 <datalist id="dlRib"><option value="Nouveauté"><option value="Meilleure vente"><option value="Promotion"><option value="Bientôt disponible"><option value="Final"></datalist>
 </main>
 
+<script src="assets/sb.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/dash.js"></script>
 <script src="assets/viz.js"></script>
@@ -1014,6 +1015,7 @@ const t=setTimeout(()=>note("La base de données ne répond pas : la liste affic
   const [d,u,a]=await Promise.all([C.use('db'),C.use('user'),C.use('assets')]);
   db=d;assets=a;clearTimeout(t);
   canEdit=!!d&&(u?((await u.canEdit())??true):true);
+  if(C.sb&&!canEdit) VYBZ.needAcct('Connecte-toi avec ton compte administrateur.',()=>{});
   note(!d?"Base de données indisponible : lecture seule.":canEdit?(VYBZ.fromDb?'':'Connecté.'):"Tu peux consulter le catalogue, mais seul le propriétaire peut le modifier.");
   render();renderPromos();
   if(db&&canEdit)db.collection('orders').onSnapshot(snap=>{ORD=snap.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.orders)?x.orders.filter(o=>o&&Array.isArray(o.items)).map(o=>({...o,uid:d.id})):[]}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));ordLoaded=true;renderStats();renderOrders();renderPromos();renderAmb()},()=>{});
