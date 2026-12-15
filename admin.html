@@ -832,7 +832,7 @@ const ROLE={perso:'Personnel −25 %',communaute:'Communauté −10 %',sortie:'S
 const addDays=(iso,n)=>{const d=new Date((iso||VYBZ.today())+'T12:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const addMonths=(iso,n)=>{const d=new Date((iso||VYBZ.today())+'T12:00');d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,10)};
 const frD=iso=>iso?new Date(iso+(iso.length===10?'T12:00':'')).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}):'';
-const normA=(id,d)=>({id,firstName:String(d.firstName||'').slice(0,40),lastName:String(d.lastName||'').slice(0,40),instagram:String(d.instagram||'').slice(0,40),city:String(d.city||'').slice(0,60),email:String(d.email||'').slice(0,120),phone:String(d.phone||'').slice(0,30),birthday:String(d.birthday||'').slice(0,10),login:String(d.login||'').slice(0,40),password:String(d.password||'').slice(0,60),spaceKey:String(d.spaceKey||''),status:ST_A[d.status]?d.status:'active',since:String(d.since||'').slice(0,10),renewal:String(d.renewal||'').slice(0,10),notes:String(d.notes||'').slice(0,1000),photo:/^\/_blob\/[\w-]+$/.test(d.photo||'')?d.photo:'',created:String(d.created||'')});
+const normA=(id,d)=>({id,firstName:String(d.firstName||'').slice(0,40),lastName:String(d.lastName||'').slice(0,40),instagram:String(d.instagram||'').slice(0,40),city:String(d.city||'').slice(0,60),email:String(d.email||'').slice(0,120),phone:String(d.phone||'').slice(0,30),birthday:String(d.birthday||'').slice(0,10),login:String(d.login||'').slice(0,40),password:String(d.password||'').slice(0,60),spaceKey:String(d.spaceKey||''),status:ST_A[d.status]?d.status:'active',since:String(d.since||'').slice(0,10),renewal:String(d.renewal||'').slice(0,10),notes:String(d.notes||'').slice(0,1000),photo:/^\/_blob\/[\w.-]+$/.test(d.photo||'')?d.photo:'',created:String(d.created||'')});
 const avHtml=(a,cls='')=>{const ini=((a.firstName||'')[0]||'')+((a.lastName||'')[0]||'');return `<span class="av ${cls}">${a.photo?`<img src="${esc(a.photo)}" alt="">`:esc(ini.toUpperCase()||'?')}</span>`};
 const aName=a=>[a.firstName,a.lastName].filter(Boolean).join(' ');
 const aCodes=a=>VYBZ.PROMOS.filter(p=>p.ambassadorId===a.id);
@@ -1033,7 +1033,7 @@ const t=setTimeout(()=>note("La base de données ne répond pas : la liste affic
 let db=null,assets=null,can=false,P=[],edit=null,logo='',delArm=null;
 if(C){try{[db,assets]=await Promise.all([C.use('db'),C.use('assets')]);const u=await C.use('user');can=!!db&&(u?((await u.canEdit())??true):true)}catch{}}
 const ini=n=>esc(String(n||'?').trim().slice(0,2).toUpperCase());
-const lg=x=>/^\/_blob\/[\w-]+$/.test(x.logo||'')?`<img src="${esc(x.logo)}" alt="">`:ini(x.name);
+const lg=x=>/^\/_blob\/[\w.-]+$/.test(x.logo||'')?`<img src="${esc(x.logo)}" alt="">`:ini(x.name);
 function list(){const el=$('partList');if(!db){el.innerHTML='<p class="hint">Base de données indisponible ici.</p>';return}
   el.innerHTML=P.length?P.map(x=>`<div class="prt"><span class="plogo">${lg(x)}</span><div><strong>${esc(x.name)}</strong><small>${esc([x.category,x.city,x.offer].filter(Boolean).join(' · '))}${x.status==='off'?' · <b class="st hidden">Masqué</b>':''}</small></div>
     <div class="act">${can?`<button type="button" data-pe="${esc(x.id)}">Modifier</button><button type="button" class="del" data-pd="${esc(x.id)}">${delArm===x.id?'Confirmer la suppression':'Supprimer'}</button>`:''}</div></div>`).join(''):'<div class="empty">Aucun partenaire pour l\'instant.</div>';

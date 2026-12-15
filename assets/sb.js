@@ -99,8 +99,7 @@
   /* Fichiers : stockage Supabase, servis en /_blob/<id> (réécriture Vercel) */
   const assets = {
     upload: async (blob, opts) => { const sb = await client(); const type = (opts && opts.type) || blob.type || 'application/octet-stream';
-      const ext = ({ 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'text/plain': '.txt' })[type] || '';
-      const id = (crypto.randomUUID ? crypto.randomUUID() : rid()) + ext;
+      const id = crypto.randomUUID ? crypto.randomUUID() : rid();
       const { error } = await sb.storage.from(BUCKET).upload(id, blob, { contentType: type, cacheControl: '31536000', upsert: false }); if (error) throw error;
       return { id, url: '/_blob/' + id }; },
     delete: async id => { const sb = await client(); const { error } = await sb.storage.from(BUCKET).remove([String(id).replace(/^\/_blob\//, '')]); if (error) throw error; },

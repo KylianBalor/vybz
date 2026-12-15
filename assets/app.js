@@ -54,7 +54,7 @@ const VYBZ = (() => {
       c:[col(d.c1)||'#9272E8', col(d.c2)||'#DFD3FB'], ext:normExt(d.ext) };
   }
   /* Extrait audio d'un produit : morceaux base64 stockés en assets (l'hébergement refuse l'audio brut) */
-  function normExt(e){ if(!e||!Array.isArray(e.chunks)) return null; const ch=e.chunks.map(String).filter(x=>/^[\w-]+$/.test(x)).slice(0,200); if(!ch.length) return null;
+  function normExt(e){ if(!e||!Array.isArray(e.chunks)) return null; const ch=e.chunks.map(String).filter(x=>/^[\w.-]+$/.test(x)).slice(0,200); if(!ch.length) return null;
     return { chunks:ch, mime:/^audio\/[\w.+-]+$/.test(e.mime||'')?e.mime:'audio/mpeg', name:str(e.name,120), dur:Math.max(0,num(e.dur)), at:Math.max(0,num(e.at)), peaks:Array.isArray(e.peaks)?e.peaks.slice(0,400).map(num):[] }; }
   const list = () => P.filter(p=>p.status!=='hidden');
   const bySlug = s => P.find(p=>p.slug===s);
@@ -466,7 +466,7 @@ const VYBZ = (() => {
     const L=new Set(), emit=()=>L.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } });
     const SK='vybz-play';
     const save=()=>{ try{ if(!T){ sessionStorage.removeItem(SK); return; } const d=isFinite(a.duration)?a.duration:T.dur; sessionStorage.setItem(SK,JSON.stringify({t:{...T,dur:d||0},at:url?a.currentTime:pendSec})); }catch{} };
-    const valid=t=>t&&typeof t==='object'&&typeof t.id==='string'&&Array.isArray(t.chunks)&&t.chunks.length&&t.chunks.every(x=>/^[\w-]+$/.test(String(x)));
+    const valid=t=>t&&typeof t==='object'&&typeof t.id==='string'&&Array.isArray(t.chunks)&&t.chunks.length&&t.chunks.every(x=>/^[\w.-]+$/.test(String(x)));
     const meta=()=>{ if(!('mediaSession' in navigator)) return; try{ const p=T&&bySlug(T.slug), u=p&&imgUrl(p,300);
       navigator.mediaSession.metadata = T ? new MediaMetadata({title:T.name||'Extrait', artist:'VYBZ', album:'Extrait', artwork:u&&/^\/_blob\//.test(u)?[{src:new URL(u,location.href).href}]:[]}) : null; }catch{} };
     const loadViz=()=>new Promise((res,rej)=>{ if(window.VYBZ&&VYBZ.audio) return res(); let s=document.querySelector('script[src="assets/viz.js"]');
@@ -691,7 +691,7 @@ const VYBZ = (() => {
     bar.hidden=false;tick();tm=setInterval(tick,1000)}
   rawDbP.then(db=>{if(!db)return;db.doc('settings/banner').onSnapshot(x=>show(x.exists?x.data():null),()=>{})}) }
   /* Fichiers volumineux : l'audio et les zip sont découpés en morceaux base64 (text/plain), les images envoyées telles quelles */
-  const UPCH=1536*1024, okId=x=>typeof x==="string"&&/^[A-Za-z0-9_-]{8,64}$/.test(x);
+  const UPCH=1536*1024, okId=x=>typeof x==="string"&&/^[A-Za-z0-9_.-]{8,64}$/.test(x);
   const toB64=blob=>new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=rej; r.readAsDataURL(blob); });
   /* Envoi : morceaux de 1,5 Mo, 6 en parallèle, progression lissée (octets envoyés + estimation des morceaux en cours) */
   async function upFile(file,{onPct,isCancel}={}){ const as=C?await C.use('assets'):null; if(!as) throw Object.assign(new Error('assets'),{code:'noassets'});

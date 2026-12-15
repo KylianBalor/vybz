@@ -451,7 +451,7 @@ if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 /* Ambassadeurs & partenaires (depuis l'espace admin) */
 {const sec=document.getElementById('communaute'),ht=document.getElementById('hteam'),hp=document.getElementById('hpart'),esc=VYBZ.esc;let nT=0,nP=0;
 const vis=()=>{sec.hidden=!(nT||nP)};
-const blob=u=>/^\/_blob\/[\w-]+$/.test(u||'');
+const blob=u=>/^\/_blob\/[\w.-]+$/.test(u||'');
 /* Bandeau promo (réglé dans l'admin, onglet Promotions) */
 VYBZ.dbP.then(db=>{if(!db)return;
   db.collection('team').onSnapshot(q=>{const L=q.docs.map(x=>x.data()).sort((a,b)=>(+a.order||0)-(+b.order||0)||String(a.firstName).localeCompare(String(b.firstName),'fr')).slice(0,10);nT=L.length;ht.hidden=!nT;

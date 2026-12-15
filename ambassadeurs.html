@@ -91,7 +91,7 @@ $('perks').innerHTML=[['tag','Des réductions exclusives sur tout le site'],['mu
 const handle=s=>{const m=String(s||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[/?].*$/,'').replace(/^@/,'');return /^[A-Za-z0-9._]{1,30}$/.test(m)?m:''};
 function team(list){const el=$('team');
   el.innerHTML=list.length?`<div class="team">${list.map(a=>{const h=handle(a.instagram),ini=((a.firstName||'')[0]||'')+((a.lastName||'')[0]||'');
-    return `<article class="mem"><div class="ph">${/^\/_blob\/[\w-]+$/.test(a.photo||'')?`<img src="${esc(a.photo)}" alt="Photo de ${esc(a.firstName||'')}" loading="lazy">`:`<span aria-hidden="true">${esc(ini.toUpperCase())}</span>`}</div>
+    return `<article class="mem"><div class="ph">${/^\/_blob\/[\w.-]+$/.test(a.photo||'')?`<img src="${esc(a.photo)}" alt="Photo de ${esc(a.firstName||'')}" loading="lazy">`:`<span aria-hidden="true">${esc(ini.toUpperCase())}</span>`}</div>
     <h3>${esc([a.firstName,a.lastName].filter(Boolean).join(' '))}</h3>${a.city?`<p>${esc(a.city)}</p>`:''}
     ${h?`<a class="ig" href="https://instagram.com/${esc(h)}" target="_blank" rel="noopener">${svg('insta').replace(/26/g,'18')} @${esc(h)}</a>`:''}</article>`}).join('')}</div>`:'<p class="empty">La team VYBZ se construit. Les premiers ambassadeurs arrivent bientôt !</p>'}
 /* Partenaires : chaque champ vide dans l'espace admin est simplement caché */
@@ -105,7 +105,7 @@ const LBL={site:'Site web',instagram:'Instagram',tiktok:'TikTok',facebook:'Faceb
 function parts(list){const el=$('parts');
   el.innerHTML=list.length?`<div class="parts">${list.map(p=>{const links=Object.keys(LBL).map(k=>{const u=url(k,p[k]);return u?`<a href="${esc(u)}"${k==='email'?'':' target="_blank" rel="noopener"'}>${ico(k)} ${k==='instagram'||k==='tiktok'?(/^https?:/i.test(p[k])?LBL[k]:'@'+esc(String(p[k]).trim().replace(/^@/,''))):LBL[k]}</a>`:''}).join('');
     const sub=[p.category,p.city].filter(Boolean).map(esc).join(' · ');
-    return `<article class="pt"><div class="pth"><span class="plg">${/^\/_blob\/[\w-]+$/.test(p.logo||'')?`<img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" loading="lazy">`:esc(String(p.name).slice(0,2).toUpperCase())}</span><div><h3>${esc(p.name)}</h3>${sub?`<p class="ct">${sub}</p>`:''}</div></div>
+    return `<article class="pt"><div class="pth"><span class="plg">${/^\/_blob\/[\w.-]+$/.test(p.logo||'')?`<img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" loading="lazy">`:esc(String(p.name).slice(0,2).toUpperCase())}</span><div><h3>${esc(p.name)}</h3>${sub?`<p class="ct">${sub}</p>`:''}</div></div>
       ${p.description?`<p class="ds">${esc(p.description)}</p>`:''}
       ${p.offer||p.code?`<div class="pof">${p.offer?`<span>${esc(p.offer)}</span>`:''}${p.code?`<span>Code <code>${esc(p.code)}</code></span>`:''}</div>`:''}
       ${links?`<div class="pln">${links}</div>`:''}</article>`}).join('')}</div>`:'<p class="empty">Nos premiers partenaires arrivent bientôt.</p>'}

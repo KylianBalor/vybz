@@ -23,7 +23,7 @@ window.EV = (() => {
     const pr = d.promo || {};
     return {
       id, name: str(d.name, 80) || 'Événement', kind: str(d.kind, 30) || 'Convention', styles: (Array.isArray(d.styles) ? d.styles : []).map(String).filter(Boolean),
-      place: str(d.place, 100), city: str(d.city, 80), address: str(d.address, 160), desc: str(d.desc, 2000), poster: /^\/_blob\/[\w-]+$/.test(d.poster || '') ? d.poster : '', mapImg: /^\/_blob\/[\w-]+$/.test(d.mapImg || '') ? d.mapImg : '',
+      place: str(d.place, 100), city: str(d.city, 80), address: str(d.address, 160), desc: str(d.desc, 2000), poster: /^\/_blob\/[\w.-]+$/.test(d.poster || '') ? d.poster : '', mapImg: /^\/_blob\/[\w.-]+$/.test(d.mapImg || '') ? d.mapImg : '',
       dates: [...new Set(dates)].sort(), plan, tariffs, maxPer: Math.max(1, Math.floor(num(d.maxPer)) || 4), capacity: Math.max(0, Math.floor(num(d.capacity))), lowAt: Math.max(0, Math.floor(num(d.lowAt ?? 10))),
       promo: { on: !!pr.on, type: pr.type === 'amount' ? 'amount' : 'percent', value: Math.max(0, num(pr.value)), days: Math.max(0, Math.floor(num(pr.days))) },
       status: STATUS[d.status] ? d.status : 'on', at: str(d.at, 40)
