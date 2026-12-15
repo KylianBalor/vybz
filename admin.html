@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | VYBZ</title>
 <meta name="claude:search" content="Espace admin de VYBZ : tableau de bord des ventes (chiffre d'affaires, commandes, mix les plus vendus, promos utilisées), gestion des produits avec fichiers livrés, promotions (codes, promos automatiques, packs), liste des commandes et gestion des ambassadeurs (profils, accès, codes, statistiques). Fond sombre, accents violets.">
@@ -37,6 +38,10 @@
 .empty{padding:50px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:20px}
 .drawer{position:fixed;inset:0;z-index:80;background:rgba(5,7,15,.72);display:flex;justify-content:flex-end}
 .drawer[hidden]{display:none}
+.sheet [hidden]{display:none!important}
+#f .esec .row2:last-child,#f .esec>.field:last-child,#pf .esec>*:last-child{margin-bottom:12px}
+.sheet:not(#evF){background:linear-gradient(180deg,#121933,var(--bg) 320px)}
+.sfoot{z-index:3}
 .drawer.center{align-items:center;justify-content:center;padding:20px}
 .sheet{width:min(980px,100%);height:100%;overflow:auto;background:var(--bg);border-left:1px solid var(--line);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column}
 .shead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
@@ -410,17 +415,27 @@ body>footer,footer{display:none}
         
       </div>
       <div>
-        <div class="field"><label for="name">Nom *</label><input id="name" required maxlength="80" placeholder="Ex. : HERMÈS"></div>
+        <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><h3>Le mix</h3><p>Nom, type et collection.</p></div></header>
+<div class="field"><label for="name">Nom *</label><input id="name" required maxlength="80" placeholder="Ex. : HERMÈS"></div>
         <div class="row2">
           <div class="field"><label for="type">Type *</label><input id="type" list="dlType" required maxlength="40" placeholder="Freestyle, Final..."></div>
           <div class="field"><label for="collection">Collection</label><input id="collection" list="dlCol" maxlength="40" placeholder="Grecque, Nordique..."></div>
         </div>
-        <div class="row3">
+        </section>
+<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></svg></span><div><h3>Prix &amp; mise en vente</h3><p>Prix, statut et date de sortie.</p></div></header>
+<div class="row3">
           <div class="field"><label for="price">Prix (€) *</label><input id="price" type="number" min="0" step="0.01" required></div>
           <div class="field"><label for="status">Statut</label><select id="status"><option value="on">En vente</option><option value="soon">Bientôt disponible</option><option value="hidden">Masqué</option></select></div>
           <div class="field"><label for="ribbon">Ruban</label><input id="ribbon" list="dlRib" maxlength="30" placeholder="Nouveauté..."></div>
         </div>
-        <div class="field"><label>Extrait à écouter (boutique)</label>
+        <div class="row2">
+          <div class="field"><label for="date">Date de sortie</label><input id="date" type="date"></div>
+          <div class="field"><label for="rtime">Heure de sortie</label><input id="rtime" type="time"></div>
+        </div>
+        <div class="field"><label for="pre">Avant la date de sortie</label><select id="pre"><option value="soon">Afficher en « Bientôt disponible »</option><option value="hidden">Masquer sur le site</option></select><p class="hint" style="margin:6px 0 0">Un mix « En vente » dont la date de sortie n'est pas encore arrivée s'affiche ainsi, puis passe en vente tout seul le jour J.</p></div>
+        </section>
+<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><div><h3>Son &amp; fichiers</h3><p>L'extrait à écouter et les fichiers livrés.</p></div></header>
+<div class="field"><label>Extrait à écouter (boutique)</label>
           <label class="drop" id="eDrop" tabindex="0"><input type="file" id="eFile" accept="audio/*" hidden>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             <strong id="eDropT">Glisse ici l'extrait audio</strong><span>ou clique pour choisir un fichier (MP3, 15 Mo max)</span></label>
@@ -432,7 +447,9 @@ body>footer,footer{display:none}
             <strong>Glisse tes fichiers ici</strong><span>ou clique pour les choisir · mp3, m4a, zip, pdf</span></label>
           <div id="filesBox"></div>
           <small class="hint">Les clients téléchargent ces fichiers depuis leur compte après l'achat.</small></div>
-        <div class="field"><label for="tagIn">Styles musicaux</label>
+        </section>
+<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><div><h3>Détails</h3><p>Ce qui s'affiche sur la fiche du mix.</p></div></header>
+<div class="field"><label for="tagIn">Styles musicaux</label>
           <div class="tags" id="tagsBox"><span id="chips"></span><input id="tagIn" list="dlTag" placeholder="House, Afro, Baile Funk... puis Entrée"></div><p class="hint" style="margin:6px 0 0">Affichés sur la fiche du mix et utilisés pour le filtre « Style musical » de la boutique.</p></div>
         <div class="row3">
           <div class="field"><label for="bpm">BPM</label><input id="bpm" type="number" min="40" max="220"></div>
@@ -440,16 +457,12 @@ body>footer,footer{display:none}
           <div class="field"><label for="energy">Énergie</label><select id="energy"><option value="">Non précisée</option><option>Explosif</option><option>Énergique</option><option>Chill</option><option>Relax</option></select></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="date">Date de sortie</label><input id="date" type="date"></div>
-          <div class="field"><label for="rtime">Heure de sortie</label><input id="rtime" type="time"></div>
-        </div>
-        <div class="field"><label for="pre">Avant la date de sortie</label><select id="pre"><option value="soon">Afficher en « Bientôt disponible »</option><option value="hidden">Masquer sur le site</option></select><p class="hint" style="margin:6px 0 0">Un mix « En vente » dont la date de sortie n'est pas encore arrivée s'affiche ainsi, puis passe en vente tout seul le jour J.</p></div>
-        <div class="row2">
           <div class="field"><label for="fileT">Fichier</label><input id="fileT" maxlength="20" value="mp3"></div>
           <div class="field"><label for="track">Piste</label><input id="track" maxlength="80" placeholder="Disponible en une seule piste"></div>
         </div>
         <div class="field"><label for="preview">Lien de pré-écoute (SoundCloud...)</label><input id="preview" type="url" placeholder="https://soundcloud.com/..."></div>
         <div class="field"><label for="desc">Description</label><textarea id="desc" maxlength="1200"></textarea></div>
+        </section>
         <input id="order" type="hidden">
       </div>
     </div>
@@ -459,12 +472,16 @@ body>footer,footer{display:none}
 <div class="drawer" id="pdrawer" hidden>
   <form class="sheet narrow" id="pf" novalidate>
     <div class="shead"><h2 id="pft" style="font-size:26px">Nouvelle promotion</h2><button type="button" class="icon-btn" id="px" aria-label="Fermer">✕</button></div>
-    <div class="field"><label for="pname">Nom *</label><input id="pname" maxlength="60" placeholder="Ex. : Black Friday"></div>
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3>La promotion</h3><p>Son nom et comment elle se déclenche.</p></div></header>
+<div class="field"><label for="pname">Nom *</label><input id="pname" maxlength="60" placeholder="Ex. : Black Friday"></div>
     <div class="row2">
       <div class="field"><label for="pkind">Déclenchement</label><select id="pkind"><option value="code">Avec un code promo</option><option value="auto">Automatique (au panier)</option><option value="sale">Prix barré (sans code)</option></select></div>
       <div class="field" id="pcodeF"><label for="pcode">Code *</label><input id="pcode" maxlength="30" placeholder="VYBZ10" style="text-transform:uppercase"></div>
     </div>
-    <div class="row2">
+    <label style="display:flex;gap:10px;align-items:center;margin:6px 0 10px"><input type="checkbox" id="pact" checked style="accent-color:var(--v);width:18px;height:18px"> Promotion active</label>
+    </section>
+<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><div><h3>La remise</h3><p>Pourcentage, montant ou pack.</p></div></header>
+<div class="row2">
       <div class="field"><label for="ptype">Remise</label><select id="ptype"><option value="percent">Pourcentage</option><option value="amount">Montant fixe</option><option value="pack">Pack (X articles pour Y €)</option></select></div>
       <div class="field" id="pvalF"><label for="pval" id="pvalL">Valeur (%) *</label><input id="pval" type="number" min="0" step="0.01"></div>
     </div>
@@ -472,7 +489,9 @@ body>footer,footer{display:none}
       <div class="field"><label for="pqty">Nombre d'articles *</label><input id="pqty" type="number" min="2" step="1"></div>
       <div class="field"><label for="pprice">Prix du pack (€) *</label><input id="pprice" type="number" min="0" step="0.01"></div>
     </div>
-    <div class="row2">
+    </section>
+<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><h3>Conditions</h3><p>Sur quels articles et à quelles dates.</p></div></header>
+<div class="row2">
       <div class="field"><label for="pscope">S'applique à</label><select id="pscope"><option value="all">Tout le catalogue</option><option value="collection">Une collection</option><option value="type">Un type d'article</option><option value="product">Des produits précis</option><option value="price">Les articles à un prix donné</option><option value="cmix">Custom Mix uniquement</option></select></div>
       <div class="field" id="psvF" hidden><label for="psv" id="psvL">Valeur</label><input id="psv" list="dlScope" maxlength="200"></div>
     </div>
@@ -481,11 +500,13 @@ body>footer,footer{display:none}
       <div class="field"><label for="pstart">Début (date et heure)</label><input id="pstart" type="datetime-local"></div>
       <div class="field"><label for="pend">Fin (date et heure)</label><input id="pend" type="datetime-local"></div>
     </div>
-    <label style="display:flex;gap:10px;align-items:center;margin:6px 0 10px"><input type="checkbox" id="pact" checked style="accent-color:var(--v);width:18px;height:18px"> Promotion active</label>
-    <div style="margin:4px 0 12px"><button type="button" class="tgl" id="pstack" aria-pressed="true"><i aria-hidden="true"></i><span>Cumulable avec les autres offres</span></button><p class="hint" style="margin:6px 0 0" id="pstackH"></p></div>
+    </section>
+<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><div><h3>Options</h3><p>Cumul, Custom Mix et packs.</p></div></header>
+<div style="margin:4px 0 12px"><button type="button" class="tgl" id="pstack" aria-pressed="true"><i aria-hidden="true"></i><span>Cumulable avec les autres offres</span></button><p class="hint" style="margin:6px 0 0" id="pstackH"></p></div>
     <div id="pcmF" style="margin:4px 0 12px"><button type="button" class="tgl" id="pcm" aria-pressed="false"><i aria-hidden="true"></i><span>Inclure le Custom Mix et ses options</span></button><p class="hint" style="margin:6px 0 0">Si activé, la réduction s'applique aussi aux formules et options Custom Mix.</p></div>
     <div id="ppF" style="margin:4px 0 12px"><button type="button" class="tgl" id="ppause" aria-pressed="false"><i aria-hidden="true"></i><span>Mettre les packs en pause pendant cette promo</span></button><p class="hint" style="margin:6px 0 0">Les packs se désactivent tout seuls au début de la promo et reviennent à sa fin.</p></div>
-    <p class="hint" id="pprev"></p>
+    </section>
+<p class="hint" id="pprev"></p>
     <div class="sfoot"><span class="err" id="perr" role="alert"></span><button type="button" class="btn ghost" id="pcancel">Annuler</button><button class="btn fill" type="submit" id="psave">Enregistrer</button></div>
   </form>
 </div>
@@ -494,9 +515,10 @@ body>footer,footer{display:none}
   <form class="sheet narrow" id="partF" novalidate>
     <div class="shead"><h2 id="partT" style="font-size:26px">Nouveau partenaire</h2><div style="display:flex;gap:10px;align-items:center"><button class="btn fill" id="pSave" type="submit">Enregistrer</button><button type="button" class="icon-btn" id="pX" aria-label="Fermer">✕</button></div></div>
     <p class="err" id="pErr" role="alert"></p>
-    <h3 class="sub">Logo</h3>
-    <div class="aph" id="pLogoZ"><span class="plogo" id="pLogoV"></span><div><label class="btn ghost up"><input type="file" id="pLogoF" accept="image/*" hidden>Choisir un logo</label><button type="button" class="rm" id="pLogoRm">Retirer le logo</button><p class="hint">Ou glisse une image ici (PNG transparent idéal).</p></div></div>
-    <h3 class="sub">Présentation</h3>
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><div><h3>Logo</h3><p>Affiché sur la carte du partenaire.</p></div></header>
+    <div class="aph" id="pLogoZ"><span class="plogo" id="pLogoV"></span><div><label class="btn ghost up"><input type="file" id="pLogoF" accept="image/*" hidden>Choisir un logo</label><button type="button" class="rm" id="pLogoRm">Retirer le logo</button><p class="hint">Ou glisse une image ici (PNG transparent idéal).</p></div></div></section>
+
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span><div><h3>Présentation</h3><p>Nom, catégorie et description.</p></div></header>
     <div class="row2">
       <div class="field"><label for="pName">Nom *</label><input id="pName" maxlength="60"></div>
       <div class="field"><label for="pCat">Catégorie</label><input id="pCat" maxlength="50" placeholder="Salle de sport, marque, événement..."></div>
@@ -505,13 +527,15 @@ body>footer,footer{display:none}
     <div class="row2">
       <div class="field"><label for="pCity">Ville</label><input id="pCity" maxlength="60"></div>
       <div class="field"><label for="pStatus">Affichage</label><select id="pStatus"><option value="on">Visible</option><option value="off">Masqué</option></select></div>
-    </div>
-    <h3 class="sub">Avantage</h3>
+    </div></section>
+
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg></span><div><h3>Avantage</h3><p>L'offre réservée à la communauté VYBZ.</p></div></header>
     <div class="row2">
       <div class="field"><label for="pOffer">Avantage proposé</label><input id="pOffer" maxlength="100" placeholder="Ex. : −10 % sur l'abonnement"></div>
       <div class="field"><label for="pCode">Code promo</label><input id="pCode" maxlength="40"></div>
-    </div>
-    <h3 class="sub">Liens</h3>
+    </div></section>
+
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><div><h3>Liens</h3><p>Un champ vide n'est pas affiché.</p></div></header>
     <div class="row2">
       <div class="field"><label for="pSite">Site web</label><input id="pSite" maxlength="200" placeholder="https://..."></div>
       <div class="field"><label for="pIg">Instagram</label><input id="pIg" maxlength="200" placeholder="@compte"></div>
@@ -520,13 +544,14 @@ body>footer,footer{display:none}
       <div class="field"><label for="pYt">YouTube</label><input id="pYt" maxlength="200" placeholder="Lien de la chaîne"></div>
       <div class="field"><label for="pMail">E-mail de contact</label><input id="pMail" type="email" maxlength="120"></div>
     </div>
-    <input id="pOrder" type="hidden">
+    </section>
+<input id="pOrder" type="hidden">
   </form>
 </div>
 <div class="drawer" id="adrawer" hidden>
   <form class="sheet narrow" id="af" novalidate>
     <div class="shead"><h2 id="aft" style="font-size:26px">Nouvel ambassadeur</h2><button type="button" class="icon-btn" id="ax" aria-label="Fermer">✕</button></div>
-    <h3 class="sub">Profil</h3>
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h3>Profil</h3><p>Photo et coordonnées.</p></div></header>
     <div class="aph" id="aph"><span class="av big" id="apv"></span><div><label class="btn ghost up" id="aupl"><input type="file" id="afile" accept="image/*" hidden>Choisir une photo</label><button type="button" class="rm" id="arm">Retirer la photo</button><p class="hint">Ou glisse une image ici. Elle est recadrée en carré.</p></div></div>
     <div class="row2">
       <div class="field"><label for="afirst">Prénom *</label><input id="afirst" maxlength="40"></div>
@@ -540,25 +565,29 @@ body>footer,footer{display:none}
       <div class="field"><label for="aemail">E-mail</label><input id="aemail" type="email" maxlength="120"></div>
       <div class="field"><label for="aphone">Téléphone</label><input id="aphone" type="tel" maxlength="30"></div>
       <div class="field"><label for="abirth">Anniversaire</label><input id="abirth" type="date"></div>
-    </div>
-    <h3 class="sub">Accès à l'espace ambassadeur</h3>
+    </div></section>
+
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M17 6l3 3"/></svg></span><div><h3>Accès à l'espace ambassadeur</h3><p>Identifiant et mot de passe de son espace.</p></div></header>
     <div class="row2">
       <div class="field"><label for="alogin">Identifiant *</label><input id="alogin" maxlength="40" autocomplete="off"></div>
       <div class="field"><label for="apass">Mot de passe *</label><div class="pw"><input id="apass" maxlength="60" autocomplete="new-password"><button type="button" class="rm" id="agen">Générer</button></div></div>
-    </div>
-    <h3 class="sub">Statut</h3>
+    </div></section>
+
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4M4 4h13l-2 4 2 4H4"/></svg></span><div><h3>Statut</h3><p>Actif, en pause ou terminé.</p></div></header>
     <div class="row3">
       <div class="field"><label for="astatus">Statut</label><select id="astatus"><option value="active">Actif</option><option value="paused">En pause</option><option value="ended">Terminé</option></select></div>
       <div class="field"><label for="asince">Ambassadeur depuis</label><input id="asince" type="date"></div>
       <div class="field"><label for="arenew">Renouvellement</label><input id="arenew" type="date"></div>
-    </div>
-    <h3 class="sub">Codes promo</h3>
+    </div></section>
+
+    <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3>Codes promo</h3><p>Ses codes personnels et communauté.</p></div></header>
     <div class="row2">
       <div class="field"><label for="apcode">Code personnel (−25 %) *</label><input id="apcode" maxlength="30" style="text-transform:uppercase"></div>
       <div class="field"><label for="accode">Code communauté (−10 %) *</label><input id="accode" maxlength="30" style="text-transform:uppercase"></div>
     </div>
     <div class="field"><label for="anotes">Notes internes</label><textarea id="anotes" rows="3" maxlength="1000"></textarea></div>
-    <div class="sfoot"><span class="err" id="aerr" role="alert"></span><button type="button" class="btn ghost" id="acancel">Annuler</button><button class="btn fill" type="submit" id="asave">Enregistrer</button></div>
+    </section>
+<div class="sfoot"><span class="err" id="aerr" role="alert"></span><button type="button" class="btn ghost" id="acancel">Annuler</button><button class="btn fill" type="submit" id="asave">Enregistrer</button></div>
   </form>
 </div>
 <div class="drawer" id="sdrawer" hidden>

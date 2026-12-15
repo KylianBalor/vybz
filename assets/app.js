@@ -73,7 +73,7 @@ const VYBZ = (() => {
   /* un nouveau jour : les mix dont c'est la date de sortie passent en vente */
   setInterval(()=>{ if(RAWP&&dayP&&(today()!==dayP||P.some(p=>p.info.upcoming&&(p.info.release.length>10?p.info.release:p.info.release+'T00:00')<=nowS()))){ dayP=today(); P=RAWP.map(([i,d])=>normalize(i,d)).sort((a,b)=>a.i-b.i||a.name.localeCompare(b.name,'fr')); notify(); } },30000);
   setInterval(()=>{ const sg=PROMOS.filter(x=>live0(x)).map(x=>x.id).join(','); if(sg!==liveSig){ const first=!liveSig&&!sg; liveSig=sg; if(!first) notify(); } },20000);
-  const notify = () => { try{ applySales(); }catch(e){ console.error(e); } subs.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); };
+  const notify = () => { try{ applySales(); }catch(e){ console.error(e); } subs.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); try{ badge(); }catch{} };
   /* Promotions : packs, promos automatiques et codes (gérés dans l'espace admin) */
   const PACKS_SEED = [
     {id:'pack-3',name:'Small pack',kind:'auto',type:'pack',packQty:3,packPrice:47.9,scope:'price',scopeValue:'17.9',active:true},
@@ -122,7 +122,7 @@ const VYBZ = (() => {
         if(snap.empty) return;
         RAWP = snap.docs.map(d=>[d.id,d.data()]); dayP = today();
         P = RAWP.map(([i,d])=>normalize(i,d)).sort((a,b)=>a.i-b.i||a.name.localeCompare(b.name,'fr'));
-        fromDb = true; notify();
+        fromDb = true; try{ const c=read(), k=Object.keys(c).filter(s=>!P.some(p=>p.slug===s)); if(k.length){ k.forEach(s=>delete c[s]); write(c); } }catch{} notify();
       }, ()=>{});
     });
   }
@@ -281,7 +281,7 @@ const VYBZ = (() => {
     set(slug,q){ const c=read(); if(q>0) c[slug]=1; else delete c[slug]; write(c); },
     has(slug){ return !!read()[slug]; },
     clear(){ write({}); },
-    count(){ return Object.keys(read()).filter(s=>!owned.has(s)).length; },
+    count(){ return cart.lines().length; },
     lines(){ return Object.keys(read()).filter(s=>!owned.has(s)).map(s=>[bySlug(s),1]).filter(x=>x[0]&&x[0].status==='on'); },
     // Remises : packs, puis promos automatiques, puis code promo
     totals(code){
