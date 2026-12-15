@@ -30,7 +30,7 @@ window.EV = (() => {
     };
   }
   const dt = iso => new Date(iso + 'T12:00');
-  const fmtD = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => isD(iso) ? dt(iso).toLocaleDateString('fr-FR', o) : '';
+  const fmtD = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => { if (!isD(iso)) return ''; const r = dt(iso).toLocaleDateString('fr-FR', o); return o.weekday ? r.charAt(0).toUpperCase() + r.slice(1) : r; };
   const fmtLong = iso => fmtD(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   function range(dates) {
     if (!dates.length) return 'Dates à venir';

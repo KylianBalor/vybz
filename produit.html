@@ -37,9 +37,10 @@
 .pricebox small{display:block;color:var(--mute);font:600 12px Montserrat;margin-top:6px}
 .pack{font:700 13px Montserrat;color:var(--lav);padding:9px 14px;border-radius:999px;background:rgba(146,114,232,.14)}
 .pack b{color:#fff}
-.packs{display:grid;gap:6px;justify-items:end}.packs>small{font:700 11px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0}
-.packs .pack{display:flex;justify-content:space-between;gap:14px;min-width:150px;padding:7px 12px}.packs .pack i{font-style:normal;color:var(--lav)}
-@media (max-width:600px){.packs{justify-items:stretch;width:100%}.packs .pack{min-width:0}}
+.packs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 12px Montserrat;color:var(--mute)}
+.packs>small{font:700 11px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 2px 0 0}
+.packs span{display:inline-flex;gap:5px;align-items:baseline;padding:5px 10px;border-radius:999px;background:rgba(146,114,232,.14);color:#fff;font:700 12px Montserrat}
+.packs span i{font-style:normal;color:var(--lav)}.packs em{font-style:normal}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .acts .btn{min-height:58px;font-size:16px}
 .acts .buyn{grid-column:1/-1;min-height:50px}
@@ -167,7 +168,7 @@ function draw(){
       <h1>${esc(p.name)}</h1>
       ${facts.length||st.length?`<div class="pfacts">${facts.map(([d,v])=>`<span>${ic(d)}${esc(v)}</span>`).join('')}${st.length?`<span class="stl">${ic(I.sty)}<span id="stx">${esc(sh.replace(/ …$/,''))}</span>${cut?`<button type="button" class="more" id="stm" aria-expanded="false">+${st.length-sh.replace(/ …$/,'').split(' · ').length} voir plus</button>`:''}</span>`:''}</div>`:''}
       <p class="plead">${esc(lead)}</p>
-      <div class="pricebox"><div>${p.sale?`<div class="psale"><s>${eur(p.base)}</s><em>−${p.sale.pct} %</em></div>`:''}<strong>${eur(p.price)}</strong><small>TTC · fichier à télécharger${p.sale&&p.sale.end?` · offre valable jusqu'au ${VYBZ.fmtWhen(p.sale.end)}`:''}</small></div>${pk&&!own?`<div class="packs"><small>Le mix en pack</small>${pi.tiers.map(t=>`<span class="pack"><i>Pack ${t.packQty}</i><b>${eur(Math.round(t.packPrice/t.packQty*100)/100)}</b></span>`).join('')}</div>`:''}</div>
+      <div class="pricebox"><div>${p.sale?`<div class="psale"><s>${eur(p.base)}</s><em>−${p.sale.pct} %</em></div>`:''}<strong>${eur(p.price)}</strong><small>TTC · fichier à télécharger${p.sale&&p.sale.end?` · offre valable jusqu'au ${VYBZ.fmtWhen(p.sale.end)}`:''}</small></div>${pk&&!own?`<div class="packs"><small>En pack</small>${pi.tiers.map(t=>`<span><i>×${t.packQty}</i>${eur(Math.round(t.packPrice/t.packQty*100)/100)}</span>`).join('')}<em>/ mix</em></div>`:''}</div>
       ${i.soon?`<div class="acts"><button class="btn ghost" disabled>${i.upcoming?'Sortie le '+VYBZ.fmtWhen(String(i.release).slice(0,10)):'Bientôt disponible'}</button><button type="button" class="hbtn${w?' on':''}" data-wish="${esc(p.slug)}" aria-pressed="${w}" aria-label="${w?'Retirer de':'Ajouter à'} ma liste de souhaits">${heart}</button></div>`:own?`<div class="ownbox"><strong><i aria-hidden="true">✓</i>Tu possèdes déjà ce mix</strong><p>Un mix ne s'achète qu'une fois. Retrouve-le et retélécharge-le dans ton compte. Un souci ? Écris-nous.</p><div><a class="btn fill" href="compte.html#mix">Mes mix</a><a class="btn ghost" href="contact.html#rachat-${encodeURIComponent(p.slug)}">Contacter VYBZ</a></div></div>`
         :`<div class="acts"><button class="btn fill" id="addb" data-add="${esc(p.slug)}">${inCart?'Dans ton panier ✓':'Ajouter au panier'}</button><button type="button" class="hbtn${w?' on':''}" data-wish="${esc(p.slug)}" aria-pressed="${w}" aria-label="${w?'Retirer de':'Ajouter à'} ma liste de souhaits">${heart}</button><a class="btn ghost buyn" href="panier.html" data-add="${esc(p.slug)}" data-then="panier.html">Commander et payer</a></div>`}
       <ul class="trust"><li>${ic(I.dl)}Téléchargement immédiat</li><li>${ic(I.hd)}Qualité studio</li><li>${ic(I.lock)}Paiement sécurisé</li></ul>

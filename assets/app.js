@@ -290,28 +290,31 @@ const VYBZ = (() => {
       /* Offres non cumulables : un article en prix barré non cumulable n'a droit à rien d'autre ; une remise non cumulable ne se combine avec aucune autre */
       const excl=new Set(L.filter(([p])=>p.sale&&p.sale.stack===false).map(([p])=>p.slug));
       const elig=(pr,p)=>!excl.has(p.slug)&&eligible(pr,p);
-      const can=pr=>!disc.some(d=>d.id!==pr.id&&(d.solo||!pr.stack));
+      const can=pr=>!disc.some(d=>d.id!==pr.id&&(d.solo||!pr.stack)); const pk={};
       // packs : on regroupe les unités éligibles, la plus grande formule d'abord
       for(const pr of promos.filter(x=>x.kind==='auto'&&x.type==='pack'&&x.packQty>1).sort((a,b)=>b.packQty-a.packQty)){
         if(!can(pr)) continue;
-        const units=L.filter(([p])=>elig(pr,p)).flatMap(([p,q])=>Array(q).fill(p.price)).sort((a,b)=>b-a);
+        const units=L.filter(([p])=>elig(pr,p)).flatMap(([p,q])=>Array(q).fill({s:p.slug,v:p.price})).sort((a,b)=>b.v-a.v);
         const used=disc.filter(d=>d.pack&&d.scope===pr.scope+pr.scopeValue).reduce((a,d)=>a+d.units,0);
         let avail=units.slice(used); let k=0;
-        while(avail.length>=pr.packQty){ const grp=avail.splice(0,pr.packQty); const save=grp.reduce((a,b)=>a+b,0)-pr.packPrice; if(save<=0) break; k++; disc.push({id:pr.id,label:pr.name+' ('+pr.packQty+')',amount:save,pack:true,units:pr.packQty,scope:pr.scope+pr.scopeValue,solo:!pr.stack}); }
+        while(avail.length>=pr.packQty){ const grp=avail.splice(0,pr.packQty), tot=grp.reduce((a,b)=>a+b.v,0); const save=tot-pr.packPrice; if(save<=0) break; k++; grp.forEach(g=>{ pk[g.s]=Math.round((g.v-save*g.v/tot)*100)/100; }); disc.push({id:pr.id,label:pr.name+' ('+pr.packQty+')',amount:save,pack:true,units:pr.packQty,scope:pr.scope+pr.scopeValue,solo:!pr.stack}); }
       }
       rest=sub-disc.reduce((a,d)=>a+d.amount,0);
       const apply=pr=>{ const u=L.filter(([p])=>elig(pr,p)).flatMap(([p,q])=>Array(q).fill(p.price)).sort((a,b)=>b-a); const base=(pr.maxItems?u.slice(0,pr.maxItems):u).reduce((a,b)=>a+b,0); if(!base||sub<pr.minTotal) return 0;
         const amt=pr.type==='percent'?Math.min(base,rest)*pr.value/100:Math.min(pr.value,base,rest); return Math.max(0,Math.round(amt*100)/100); };
       for(const pr of promos.filter(x=>x.kind==='auto'&&x.type!=='pack'&&!isSale(x))){ if(!can(pr)) continue; const amt=apply(pr); if(amt>0){ disc.push({id:pr.id,label:pr.name,amount:amt,solo:!pr.stack}); rest-=amt; } }
-      let codeOk=null, codeMsg='';
-      if(code){ const pr=promos.find(x=>x.kind==='code'&&x.code===String(code).trim().toUpperCase());
-        if(!pr) codeMsg=/^EVT-/i.test(String(code).trim())?'Ce code s\'active quand ton billet est scanné à l\'entrée de l\'événement.':'Code invalide ou expiré.';
-        else if(pr.maxUses && pr.uses>=pr.maxUses) codeMsg='Ce code a atteint son nombre maximum d\'utilisations.';
-        else if(pr.ticketId && TKUSED.has(pr.code)) codeMsg='Ce code a déjà été utilisé.';
-        else if(!can(pr)) codeMsg=pr.stack?'Ce code n\'est pas cumulable avec la réduction déjà appliquée.':'Ce code n\'est pas cumulable avec les réductions déjà appliquées.';
-        else { const amt=apply(pr); if(amt>0){ disc.push({id:pr.id,label:'Code '+pr.code,amount:amt,code:pr.code,solo:!pr.stack}); rest-=amt; codeOk=pr.code; } else codeMsg=excl.size&&L.some(([p])=>eligible(pr,p))?'Ce code n\'est pas cumulable avec le prix barré.':sub<pr.minTotal?`Ce code demande ${eur(pr.minTotal)} d'achat minimum.`:'Ce code ne s\'applique à aucun article du panier.'; } }
+      /* jusqu'à 2 codes promo (texte séparé par des virgules ou tableau) */
+      const CL=[...new Set((Array.isArray(code)?code:String(code||'').split(',')).map(c=>String(c).trim().toUpperCase()).filter(Boolean))].slice(0,2);
+      const codes=[], msgs={};
+      for(const c of CL){ const pr=promos.find(x=>x.kind==='code'&&x.code===c); let m='';
+        if(!pr) m=/^EVT-/i.test(c)?'Ce code s\'active quand ton billet est scanné à l\'entrée de l\'événement.':'Code invalide ou expiré.';
+        else if(pr.maxUses && pr.uses>=pr.maxUses) m='Ce code a atteint son nombre maximum d\'utilisations.';
+        else if(pr.ticketId && TKUSED.has(pr.code)) m='Ce code a déjà été utilisé.';
+        else if(!can(pr)) m=pr.stack?'Ce code n\'est pas cumulable avec la réduction déjà appliquée.':'Ce code n\'est pas cumulable avec les réductions déjà appliquées.';
+        else { const amt=apply(pr); if(amt>0){ disc.push({id:pr.id,label:'Code '+pr.code,amount:amt,code:pr.code,solo:!pr.stack}); rest-=amt; codes.push(pr.code); } else m=excl.size&&L.some(([p])=>eligible(pr,p))?'Ce code n\'est pas cumulable avec le prix barré.':sub<pr.minTotal?`Ce code demande ${eur(pr.minTotal)} d'achat minimum.`:'Ce code ne s\'applique à aucun article du panier.'; }
+        if(m) msgs[c]=m; }
       const d=Math.round(disc.reduce((a,x)=>a+x.amount,0)*100)/100;
-      return {sub, disc:d, lines:disc, total:Math.max(0,Math.round((sub-d)*100)/100), code:codeOk, codeMsg};
+      return {sub, disc:d, lines:disc, total:Math.max(0,Math.round((sub-d)*100)/100), code:codes[0]||null, codes, msgs, codeMsg:Object.values(msgs)[0]||'', pk};
     }
   };
 
@@ -370,7 +373,8 @@ const VYBZ = (() => {
     /* se ferme tout seul après 5 s (en pause tant que la souris est dessus ou qu'un bouton a le focus clavier) */
     clearTimeout(m._t); m._left=5000; const arm=()=>{ clearTimeout(m._t); m._since=Date.now(); box.classList.remove('hold'); m._t=setTimeout(closeAtc,m._left); };
     const hold=()=>{ if(box.classList.contains('hold')) return; clearTimeout(m._t); m._left=Math.max(300,m._left-(Date.now()-m._since)); box.classList.add('hold'); };
-    if(!m._hov){ m._hov=1; box.addEventListener('mouseenter',()=>m._hold()); box.addEventListener('mouseleave',()=>{ if(!m.hidden) m._arm(); }); }
+    if(!m._hov){ m._hov=1; box.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse'&&Date.now()-m._open>400&&(Math.abs(e.movementX)+Math.abs(e.movementY))>0) m._hold(); }); box.addEventListener('mouseleave',()=>{ if(!m.hidden) m._arm(); }); }
+    m._open=Date.now();
     m._hold=hold; m._arm=arm; box.classList.remove('run','hold'); void box.offsetWidth; box.classList.add('run'); arm(); }
   /* Panier latéral : s'ouvre avec l'icône panier du menu */
   function cdr(){ let m=document.getElementById('cdr');

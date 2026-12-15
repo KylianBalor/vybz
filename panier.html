@@ -72,7 +72,7 @@
 .lp{font:800 20px Poppins;text-align:right}.lp s{display:block;color:var(--mute);font:600 13px Montserrat}
 .rmb{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .rmb:hover{color:#ff8a9a;border-color:rgba(255,138,154,.5);background:rgba(255,138,154,.08)}
-.pwb{margin-top:22px}.pwb h3{font-size:18px;margin:0 0 10px}
+
 .sumc{padding:clamp(22px,3vw,30px);border-radius:30px;background:linear-gradient(180deg,#171f42,#10162f) padding-box,linear-gradient(160deg,rgba(146,114,232,.8),rgba(146,114,232,.12) 40%,rgba(223,211,251,.3)) border-box;border:1.5px solid transparent;box-shadow:0 40px 90px -50px rgba(146,114,232,.7)}
 .sumc h3{font-size:22px;margin:0 0 10px}
 .sumc .t{font-size:26px}
@@ -87,6 +87,14 @@
 @media (prefers-reduced-motion:reduce){.evy{animation:none}}
 @media (max-width:520px){.cst{flex-wrap:nowrap;gap:6px}.cst li{font-size:11px;gap:5px}.cst li+li::before{width:10px;margin-right:0}.cst b{width:24px;height:24px}.line{grid-template-columns:80px minmax(0,1fr)}.lr{grid-column:1/-1;flex-direction:row;align-items:center}.lp{text-align:left}}
 
+.pwb{margin:0 0 22px}
+.pkt{display:block;font:700 11px Montserrat;font-style:normal;color:#8ef0b8;margin-top:4px}
+.ccount{margin-left:6px;font:700 11px Montserrat;padding:3px 8px;border-radius:999px;background:rgba(146,114,232,.25)}
+.cchips{display:grid;gap:8px;margin-top:12px}
+.cchip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:10px 12px;border-radius:14px;background:rgba(142,240,184,.1);border:1px solid rgba(142,240,184,.35)}
+.cchip b{font:800 14px Montserrat;letter-spacing:.04em;color:#8ef0b8}.cchip small{grid-column:1;font:600 12px Montserrat;color:#ffb3bd}
+.cchip:not(.bad) button{grid-row:1}.cchip.bad{background:rgba(255,138,154,.08);border-color:rgba(255,138,154,.35)}.cchip.bad b{color:#ffb3bd}
+.cchip button{grid-row:1/span 2;align-self:center;grid-column:2;width:30px;height:30px;border-radius:9px;border:0;background:rgba(255,255,255,.06);color:var(--mute);cursor:pointer}.cchip button:hover{color:#ff8a9a}
 </style>
 </head>
 <body>
@@ -113,7 +121,8 @@
 
 const {cart,eur,esc,cover}=VYBZ;
 const box=document.getElementById('cart');
-let code=''; try{code=sessionStorage.getItem('vybz-code')||''}catch{}
+let code='',cmsg=''; try{code=sessionStorage.getItem('vybz-code')||''}catch{}
+const CL=()=>code.split(',').map(x=>x.trim()).filter(Boolean),saveC=L=>{code=L.slice(0,2).join(',');try{sessionStorage.setItem('vybz-code',code)}catch{}};
 function draw(){
   const items=cart.lines();
   if(!items.length){box.innerHTML=`<div class="empty"><div class="evy" aria-hidden="true"></div><h2>Ton panier est vide</h2><p>Découvre nos derniers mix et trouve le rythme de ta prochaine séance.</p><a class="btn fill" href="boutique.html">Aller à la boutique</a></div>`;return}
@@ -122,28 +131,33 @@ function draw(){
   const OK=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const pw=VYBZ.packWidget(4);
   box.innerHTML=`<div class="cartw"><div>
+      ${pw?`<div class="pwb">${pw}</div>`:''}
       <div class="lh"><h2>Tes articles <span>${N}</span></h2><button type="button" class="lnk" id="clr">Vider le panier</button></div>
       <div class="lines">${items.map(([p])=>`<div class="line">
       <a class="lc" href="produit.html#${esc(p.slug)}">${cover(p,200)}</a>
       <div class="li"><h3><a href="produit.html#${esc(p.slug)}">${esc(p.name)}</a></h3><div class="lt">${[p.type,p.col].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
         ${VYBZ.owned.has(p.slug)?'<p class="ownd">Déjà acheté : tu le retrouves dans ton compte.</p>':''}<small class="ldl">${OK('<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>')}Téléchargement dès le paiement</small></div>
-      <div class="lr"><div class="lp">${p.sale?`<s>${eur(p.base)}</s>`:''}${eur(p.price)}</div><button class="rmb" data-rm="${esc(p.slug)}" aria-label="Retirer ${esc(p.name)} du panier">${TR}</button></div></div>`).join('')}</div>
-      ${pw?`<div class="pwb"><h3>Économise avec les packs</h3>${pw}</div>`:''}</div>
+      <div class="lr"><div class="lp">${t.pk[p.slug]!=null?`<s>${eur(p.price)}</s>${eur(t.pk[p.slug])}<em class="pkt">Prix pack</em>`:`${p.sale?`<s>${eur(p.base)}</s>`:''}${eur(p.price)}`}</div><button class="rmb" data-rm="${esc(p.slug)}" aria-label="Retirer ${esc(p.name)} du panier">${TR}</button></div></div>`).join('')}</div>
+</div>
     <aside class="sumc"><h3>Récapitulatif</h3>
       <div class="r"><span>Sous-total · ${N} article${N>1?'s':''}</span><strong>${eur(t.sub)}</strong></div>
       ${t.lines.map(l=>`<div class="r disc"><span>${esc(l.label)}</span><strong>−${eur(l.amount)}</strong></div>`).join('')}
       <div class="r t"><span>Total TTC</span><strong>${eur(t.total)}</strong></div>
       ${t.disc>0?`<p class="save">Tu économises ${eur(t.disc)}</p>`:''}
-      <details class="cdet"${code?' open':''}><summary>J'ai un code promo</summary>
-      <form class="code" id="cf"><label for="ci" style="position:absolute;left:-9999px">Code promo</label><input id="ci" placeholder="Code promo" value="${esc(code)}" autocomplete="off"><button class="btn ghost" type="submit">${t.code?'Modifier':'Appliquer'}</button></form>
-      <div class="cmsg ${t.code?'ok':''}" role="status">${t.code?'Code '+esc(t.code)+' appliqué.':code?esc(t.codeMsg):''}</div></details>
+      <details class="cdet"${code||cmsg?' open':''}><summary>${CL().length?`Codes promo <span class="ccount">${CL().length}/2</span>`:'J\'ai un code promo'}</summary>
+      ${CL().length?`<div class="cchips">${CL().map(c=>`<span class="cchip${t.codes.includes(c)?'':' bad'}"><b>${esc(c)}</b>${t.codes.includes(c)?'':`<small>${esc(t.msgs[c]||'')}</small>`}<button type="button" data-rmc="${esc(c)}" aria-label="Retirer le code ${esc(c)}">✕</button></span>`).join('')}</div>`:''}
+      ${CL().length<2?`<form class="code" id="cf"><label for="ci" style="position:absolute;left:-9999px">Code promo</label><input id="ci" placeholder="${CL().length?'2e code promo':'Code promo'}" autocomplete="off"><button class="btn ghost" type="submit">Appliquer</button></form>`:'<p class="small" style="margin:10px 0 0">2 codes maximum par commande.</p>'}
+      <div class="cmsg" role="status">${esc(cmsg)}</div></details>
       <button class="btn fill" id="pay" style="width:100%;margin-top:14px">Commander et payer</button>
       <a class="btn ghost" href="boutique.html" style="width:100%;margin-top:10px">Continuer mes achats</a>
       <ul class="reas"><li>${OK('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}Paiement sécurisé</li><li>${OK('<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>')}Fichiers disponibles tout de suite</li><li>${OK('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}Retrouve tes mix dans ton compte</li></ul></aside></div>`;
 }
-box.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();code=document.getElementById('ci').value.trim().toUpperCase();try{sessionStorage.setItem('vybz-code',code)}catch{};draw()});
+box.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const c=document.getElementById('ci').value.trim().toUpperCase();if(!c)return;cmsg='';
+  const L=CL();if(L.includes(c)){cmsg='Ce code est déjà appliqué.';draw();return}if(L.length>=2){cmsg='2 codes maximum par commande.';draw();return}
+  const t=cart.totals([...L,c]);if(!t.codes.includes(c)){cmsg=t.msgs[c]||'Ce code ne s\'applique pas.';draw();return}saveC([...L,c]);draw()});
 box.addEventListener('click',async e=>{const b=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
   if(r){cart.set(r.dataset.rm,0);draw()}
+  const rc=e.target.closest('[data-rmc]');if(rc){cmsg='';saveC(CL().filter(x=>x!==rc.dataset.rmc));draw();return}
   if(e.target.id==='clr'){VYBZ.confirmBox('Vider le panier ?','Tous les articles seront retirés.','Vider',()=>{cart.clear();draw()});return}
   if(e.target.id==='pay'&&!VYBZ.acct){VYBZ.needAcct('Il te faut un compte pour finaliser ta commande et retrouver tes mix.',()=>document.getElementById('pay').click());return}
   if(e.target.id==='pay'){const t=cart.totals(code);document.getElementById('coSum').textContent=`${cart.count()} article(s) · total ${eur(t.total)}`;
@@ -157,7 +171,7 @@ document.getElementById('co').addEventListener('submit',async e=>{e.preventDefau
   const [db,u]=await Promise.all([VYBZ.dbP,VYBZ.userP]);const uid=u&&await u.id();
   if(!db||!uid){err.textContent="La commande en ligne n'est pas disponible dans cette version du site.";return}
   const t=cart.totals(code);const items=cart.lines().map(([p])=>({slug:p.slug,name:p.name,price:p.price,qty:1,collection:p.col,type:p.type}));
-  const order={id:'CMD-'+Date.now().toString(36).toUpperCase(),date:new Date().toISOString(),items,sub:t.sub,discounts:t.lines.map(l=>({id:l.id,label:l.label,amount:l.amount})),code:t.code||'',total:t.total,email:mail,status:'payée (simulée)'};
+  const order={id:'CMD-'+Date.now().toString(36).toUpperCase(),date:new Date().toISOString(),items,sub:t.sub,discounts:t.lines.map(l=>({id:l.id,label:l.label,amount:l.amount})),code:t.codes.join(', '),total:t.total,email:mail,status:'payée (simulée)'};
   go.disabled=true;err.textContent='';
   try{const ref=db.doc('orders/'+uid);const snap=await ref.get();const prev=snap.exists&&Array.isArray(snap.data().orders)?snap.data().orders:[];
     await ref.set({uid,email:mail,orders:[...prev,order]});
