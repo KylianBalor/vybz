@@ -102,7 +102,7 @@ const VYBZ = (() => {
   const C = (window.claude && typeof window.claude.use === 'function') ? window.claude : null;
   const TKUSED = new Set();
   /* Charge un script une seule fois (QR code, billets) */
-  const libs = {}; const lib = src => libs[src] || (libs[src] = new Promise((ok,ko)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>{ delete libs[src]; ko(new Error('lib')); }; document.head.appendChild(s); }));
+  const APPV=((document.querySelector('script[src*="assets/app.js"]')||{}).src||'').split('?v=')[1]||''; const libs = {}; const lib = src => libs[src] || (libs[src] = new Promise((ok,ko)=>{ const s=document.createElement('script'); s.src=src+(APPV&&!src.includes('?')?'?v='+APPV:''); s.onload=ok; s.onerror=()=>{ delete libs[src]; ko(new Error('lib')); }; document.head.appendChild(s); }));
   const rawDbP = C ? C.use('db').catch(()=>null) : Promise.resolve(null);
   /* Les pages reçoivent une base dont les écoutes (onSnapshot) s'arrêtent quand on quitte la page */
   const bindAll=(o,over)=>{ const w={}, seen=new Set(Object.keys(over)); for(let p=o; p&&p!==Object.prototype; p=Object.getPrototypeOf(p)) for(const k of Object.getOwnPropertyNames(p)){ if(seen.has(k)||k==='constructor') continue; seen.add(k); let v; try{ v=o[k]; }catch{ continue; }
@@ -660,6 +660,7 @@ const VYBZ = (() => {
     try{ const r=await fetch(u.pathname+u.search,{credentials:'same-origin'}); if(!r.ok) throw new Error('http'); html=await r.text(); }catch{ location.href=u.href; return; }
     if(my!==navSeq) return;
     const doc=new DOMParser().parseFromString(html,'text/html'), nm=doc.querySelector('main'); if(!nm){ location.href=u.href; return; }
+    { const nv=((html.match(/assets\/app\.js\?v=([0-9a-z]+)/)||[])[1])||''; if(nv!==APPV){ location.href=u.href; return; } }
     leaves.splice(0).forEach(f=>{ try{ f(); }catch{} }); subs.length=0; pageGen++; closeAtc();
     const menu=document.getElementById('menu'); if(menu) menu.classList.remove('open');
     if(push) history.pushState({vybz:1},'',u.href);
