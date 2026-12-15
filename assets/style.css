@@ -468,3 +468,20 @@ main:focus{outline:none}
 select:not(.sort){-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23DFD3FB' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:14px!important;padding-right:40px!important;cursor:pointer}
 select::-ms-expand{display:none}
 select option{background:#17213C;color:#fff}
+
+/* panier latéral : packs, prix pack, codes promo (2026-12-15) */
+.cdpk{margin-bottom:6px}.cdpk>*{margin:0}
+.cdpkt{background:rgba(142,240,184,.15)!important;color:#8ef0b8!important}
+.cdcd{margin:0 0 12px}
+.cdcd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font:700 13px Montserrat;color:var(--lav)}
+.cdcd summary::-webkit-details-marker{display:none}.cdcd summary::after{content:"+";margin-left:auto;font:700 16px Poppins}.cdcd[open] summary::after{content:"−"}
+.cdcd summary span{font:700 11px Montserrat;padding:2px 8px;border-radius:999px;background:rgba(146,114,232,.25)}
+.cdcc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cdcc>span{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:2px 6px;padding:4px 4px 4px 10px;border-radius:999px;background:rgba(142,240,184,.1);border:1px solid rgba(142,240,184,.35)}
+.cdcc b{font:800 13px Montserrat;color:#8ef0b8;letter-spacing:.04em}.cdcc small{grid-column:1/-1;padding-right:8px;font:600 11px Montserrat;color:#ffb3bd}
+.cdcc>span.bad{background:rgba(255,138,154,.08);border-color:rgba(255,138,154,.35)}.cdcc>span.bad b{color:#ffb3bd}
+.cdcc button{grid-column:2;grid-row:1;width:22px;height:22px;border-radius:50%;font-size:10px;border:0;background:rgba(255,255,255,.06);color:var(--mute);cursor:pointer}
+.cdcf{display:flex;gap:6px;margin-top:10px}
+.cdcf input{flex:1;min-width:0;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font:600 14px Montserrat;text-transform:uppercase}
+.cdcf .btn{min-height:42px;padding:0 16px;font-size:13px}
+.cdcm{margin:8px 0 0;font:600 12px Montserrat;color:#ffb3bd}
