@@ -165,7 +165,8 @@ function calc(){const x=cur,q=qty(),r=VYBZ.areaPrice('learn',Array.from({length:
 function sum(){const el=document.getElementById('lsum');if(!el||!cur)return;const r=calc(),q=qty();
   el.innerHTML=`<div><span>${esc(cur.title)}${q>1?' × '+q:''}</span><span>${eur(r.base)}</span></div>${r.base>r.sub?`<div class="d"><span>Prix réduit</span><span>−${eur(r.base-r.sub)}</span></div>`:''}${r.lines.map(d=>`<div class="d"><span>${esc(d.label)}</span><span>−${eur(d.amount)}</span></div>`).join('')}<div class="t"><span>Total</span><span>${eur(r.total)}</span></div>`;
   const m=document.getElementById('lcodeM');if(m){m.textContent=CODE?(r.code?'Code '+r.code+' appliqué.':r.codeMsg):'';m.classList.toggle('ok',!!r.code)}}
-function route(){if(!live||!LE)return;const id=decodeURIComponent(location.hash.slice(1));if(id==='acheter'&&cur)return;const x=id&&vis().find(v=>v.id===id);
+function route(){try{route0()}catch(er){console.error(er);root.innerHTML=`<section class="lhd"><div class="wrap"><div class="lempty">Affichage impossible : ${esc(String(er&&er.message||er))}</div></div></section>`}}
+function route0(){if(!live||!LE)return;const id=decodeURIComponent(location.hash.slice(1));if(id==='acheter'&&cur)return;const x=id&&vis().find(v=>v.id===id);
   if(x){if(!cur||cur.id!==x.id){n=1;CODE='';scrollTo(0,0)}detail(x)}else{if(cur)scrollTo(0,0);list()}}
 root.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){kf=k.dataset.k;list();return}const lv=e.target.closest('[data-l]');if(lv){lf=+lv.dataset.l;list();return}
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -190,8 +191,9 @@ window.addEventListener('hashchange',route);
 VYBZ.onLeave(()=>{live=false;unL();window.removeEventListener('hashchange',route)});
 VYBZ.ready(()=>{if(cur)sum()});
 (async()=>{try{await VYBZ.lib('assets/learn.js')}catch{root.innerHTML='<section class="lhd"><div class="wrap"><div class="lempty">Impossible de charger les ebooks et formations.</div></div></section>';return}LE=window.LEARN;
+  L=LE.SEEDN.slice();route();
   const [d,u]=await Promise.all([VYBZ.dbP,VYBZ.userP]);db=d;try{uid=u&&await u.id()}catch{}
-  if(db)S=await LE.sold(db);
+  if(db)S=await Promise.race([LE.sold(db),new Promise(r=>setTimeout(()=>r({}),4000))]);
   if(db&&uid)db.doc('learnbuy/'+uid).get().then(s=>{BOUGHT=s.exists&&Array.isArray(s.data().items)?s.data().items:[];OWN=new Set(BOUGHT.filter(i=>i.kind==='ebook').map(i=>i.itemId));route()}).catch(()=>{});
   unL=LE.watch(db,x=>{L=x;route()})})();
 })();
