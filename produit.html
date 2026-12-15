@@ -186,9 +186,9 @@ function draw(){
   lay();
 }
 const per=()=>innerWidth<=600?2:innerWidth<=960?3:4;
-function lay(){const n=per(),max=Math.max(0,rail.children.length-n);ci=Math.min(Math.max(ci,0),max);car.style.setProperty('--n',n);const c=rail.children[0];const w=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||22):0;
-  rail.style.transform=`translate3d(${-ci*w}px,0,0)`;document.getElementById('prev').disabled=ci<=0;document.getElementById('next').disabled=ci>=max;[...rail.children].forEach((x,k)=>{x.inert=k<ci||k>=ci+n;const v=x.querySelector('.scv');if(v)x.style.setProperty('--cw',(v.offsetHeight+10)+'px')});
-  const dt=document.getElementById('cdots'),pages=max+1;dt.hidden=pages<2;if(dt.children.length!==pages)dt.innerHTML=Array.from({length:pages},(_,k)=>`<button type="button" aria-label="Aller à ${k+1}"></button>`).join('');[...dt.children].forEach((b,k)=>{b.classList.toggle('on',k===ci);b.onclick=()=>{ci=k;lay()}})}
+function lay(){const n=per(),max=Math.max(0,rail.children.length-n),pages=Math.max(1,Math.ceil(rail.children.length/n));ci=Math.min(Math.max(ci,0),pages-1);const st=Math.min(ci*n,max);car.style.setProperty('--n',n);const c=rail.children[0];const w=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||22):0;
+  rail.style.transform=`translate3d(${-st*w}px,0,0)`;document.getElementById('prev').disabled=ci<=0;document.getElementById('next').disabled=ci>=pages-1;[...rail.children].forEach((x,k)=>{x.inert=k<st||k>=st+n;const v=x.querySelector('.scv');if(v)x.style.setProperty('--cw',(v.offsetHeight+10)+'px')});
+  const dt=document.getElementById('cdots');dt.hidden=pages<2;if(dt.children.length!==pages)dt.innerHTML=Array.from({length:pages},(_,k)=>`<button type="button" aria-label="Aller à ${k+1}"></button>`).join('');[...dt.children].forEach((b,k)=>{b.classList.toggle('on',k===ci);b.onclick=()=>{ci=k;lay()}})}
 {let x0=null;car.addEventListener('pointerdown',e=>{x0=e.clientX});car.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){ci+=d<0?1:-1;lay()}})}
 document.getElementById('prev').onclick=()=>{ci--;lay()};document.getElementById('next').onclick=()=>{ci++;lay()};addEventListener('resize',lay);
 addEventListener('hashchange',()=>{ci=0;draw();scrollTo({top:0})});VYBZ.ready(draw);window.addEventListener('vybz-cart',draw);
