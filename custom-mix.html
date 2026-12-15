@@ -260,6 +260,7 @@
 @media (max-width:620px){.pay{flex-direction:column;align-items:stretch;padding:18px}.pay .btn.fill{width:100%}.checks small{display:none}.checks label{gap:10px;padding:10px 12px}.checks label>i{width:34px;height:34px}.rsteps li{font-size:12px}}
 @media (max-width:520px){.flow{gap:10px}.flow div{padding:14px 14px 16px;border-radius:18px}.flow div::before{font-size:26px;margin-bottom:8px}.flow strong{font-size:15px}.flow p{font-size:13px}.cta .btn{flex:1 1 auto;justify-content:center}.dlv{grid-template-columns:1fr}.mc{border-radius:16px;width:40vw}.stage{height:250px}.mc b{font-size:17px}.checks label>i{display:none}.pk4 em:not(.pb){display:none}}
 @media (prefers-reduced-motion:reduce){.mc{transition:none}}
+.cgvk{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:13px;color:var(--mute);line-height:1.5;cursor:pointer}.cgvk input{accent-color:var(--v);width:18px;height:18px;margin-top:1px;flex:none}.cgvk a{color:var(--lav);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -398,6 +399,7 @@
       <div class="field"><label for="ms">Tes idées (BPM, ambiance, structure...)</label><textarea id="ms" rows="3"></textarea></div>
       <div class="field" id="cmcF" hidden><label for="cmc">Code promo</label><div class="cmc"><input id="cmc" autocomplete="off" placeholder="Ex. : VYBZ10"><button type="button" class="btn ghost" id="cmcB">Appliquer</button></div><p id="cmcM"></p></div>
     </div>
+    <label class="cgvk"><input type="checkbox" id="cmCgv"> <span>J'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a>. Le mix étant créé sur mesure, il n'ouvre pas de droit de rétractation.</span></label>
     <div class="pay"><div class="sum"><div class="tot"><span>Total</span><span id="tot"></span></div><div id="sumL"></div></div>
     <button class="btn fill" type="submit">Envoyer ma demande</button></div>
     <div class="ok" id="ok" role="status"></div>
@@ -452,6 +454,7 @@ document.querySelectorAll('[data-opt]').forEach(a=>a.addEventListener('click',()
 $('rf').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');
   if(!VYBZ.acct){VYBZ.needAcct('Il te faut un compte pour commander un Custom Mix et suivre ta demande.',()=>$('rf').requestSubmit());return}
   if(plan.value==='n'&&!Object.keys(OP).some(k=>$(k).checked)){ok.textContent='Choisis une formule ou au moins une option.';return}
+  if(!$('cmCgv').checked){ok.textContent='Accepte les conditions générales de vente pour envoyer ta demande.';$('cmCgv').focus();return}
   const n=$('nm').value.trim(),m=$('em').value.trim();
   if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ok.textContent='Renseigne ton nom et une adresse e-mail valide.';return}
   const btn=$('rf').querySelector('button[type=submit]');btn.disabled=true;ok.textContent='Enregistrement...';

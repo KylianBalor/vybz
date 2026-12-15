@@ -243,6 +243,9 @@ body>footer,footer.ft{margin-top:0!important}
 .map::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(146,114,232,.55),rgba(23,33,60,.35));mix-blend-mode:color;pointer-events:none;z-index:1}
 .map .mimg{filter:grayscale(1) invert(.9) contrast(.9)}
 .map .gm,.map .pin{z-index:2}
+.map .mok{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:grid;gap:4px;text-align:center;padding:14px 22px;border-radius:18px;background:rgba(14,20,42,.82);backdrop-filter:blur(8px);border:1px solid rgba(146,114,232,.5);color:#fff;font:700 14px Montserrat;cursor:pointer;max-width:calc(100% - 40px)}
+.map .mok small{font:500 11.5px Poppins;color:var(--mute)}.map .mok:hover{border-color:var(--v);background:rgba(146,114,232,.35)}
+.map:has(.mok) .pin{top:30%}
 /* tarifs */
 .tfs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .tf{min-height:0;padding:26px 24px 22px;border-radius:28px;background:linear-gradient(180deg,#171f42,#10162f);border:1px solid rgba(146,114,232,.25);gap:4px;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -286,6 +289,9 @@ body>footer,footer.ft{margin-top:0!important}
 <script src="assets/app.js"></script>
 <script>
 {
+const MAPOK=()=>{try{return localStorage.getItem('vybz-maps')==='1'}catch{return false}};
+document.addEventListener('click',ev=>{const m=ev.target.closest('[data-mapok]');if(!m)return;ev.preventDefault();ev.stopPropagation();try{localStorage.setItem('vybz-maps','1')}catch{}const a=m.closest('.map'),q=decodeURIComponent((a.href.split('query=')[1]||''));a.querySelectorAll('svg.illu,.mimg,.pin,.mok').forEach(x=>x.remove());a.insertAdjacentHTML('afterbegin',`<iframe title="Carte Google Maps" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`)},true);
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches&&ev.target.matches('[data-mapok]')){ev.preventDefault();ev.target.click()}});
 const root=document.getElementById('ev'),esc=VYBZ.esc,eur=VYBZ.eur,EMBED=!(window.claude&&typeof window.claude.use==='function')||!!(window.claude&&window.claude.sb);
 const fmtPh=v=>{let d=String(v||'').replace(/^\s*(\+|00)\s*33\s*0?/,'0').replace(/\D/g,'');if(/^33/.test(d))d='0'+d.slice(2);return d.slice(0,10).replace(/(\d{2})(?=\d)/g,'$1 ')};
 let CPH={},EV=null,db=null,uid=null,EVS=[],SOLD={},INT={},n=1,day=0,cur=null,live=true,tick=null;
@@ -336,7 +342,7 @@ function mapIllu(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.char
 function mapHtml(e){const q=where(e);if(!q)return'';const u=encodeURIComponent(q);
   return `<div class="sect" id="lieu"><h2>Le lieu</h2><div class="lieu"><div class="lc"><span class="lpin">${ICO.pin}</span><strong>${esc(e.place||e.city)}</strong><p>${esc([e.address,e.city].filter(Boolean).join(', ')||q)}</p>
     <div class="mgo"><a href="https://www.google.com/maps/dir/?api=1&destination=${u}" target="_blank" rel="noopener">${ICO.nav} Itinéraire Google Maps</a><a href="https://www.google.com/maps/search/?api=1&query=${u}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a><a href="https://waze.com/ul?q=${u}&navigate=yes" target="_blank" rel="noopener">Waze</a></div></div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=${u}" target="_blank" rel="noopener" aria-label="Voir ${esc(q)} sur Google Maps">${EMBED?`<iframe title="Carte Google Maps : ${esc(q)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${u}&output=embed"></iframe>`:`${e.mapImg?`<img class="mimg" src="${esc(e.mapImg)}" alt="Carte Google Maps : ${esc(q)}">`:`${mapIllu(q)}<span class="pin">${I('<path d="M12 22s-8-7-8-12.5A8 8 0 0 1 20 9.5C20 15 12 22 12 22z" fill="currentColor" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="9.5" r="3" fill="#fff" stroke="none"/>',52)}</span>`}<span class="gm">Voir sur Google Maps ↗</span>`}</a></div></div>`}
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=${u}" target="_blank" rel="noopener" aria-label="Voir ${esc(q)} sur Google Maps">${EMBED&&MAPOK()?`<iframe title="Carte Google Maps : ${esc(q)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${u}&output=embed"></iframe>`:`${EMBED?`<span class="mok" role="button" tabindex="0" data-mapok>Afficher la carte interactive<small>Contenu Google Maps : Google peut déposer des cookies.</small></span>`:''}${e.mapImg?`<img class="mimg" src="${esc(e.mapImg)}" alt="Carte Google Maps : ${esc(q)}">`:`${mapIllu(q)}<span class="pin">${I('<path d="M12 22s-8-7-8-12.5A8 8 0 0 1 20 9.5C20 15 12 22 12 22z" fill="currentColor" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="9.5" r="3" fill="#fff" stroke="none"/>',52)}</span>`}<span class="gm">Voir sur Google Maps ↗</span>`}</a></div></div>`}
 /* ---------- Fiche ---------- */
 function detail(e){cur=e;const l=EV.left(e,SOLD),ended=isPast(e),open=!ended&&e.status==='on'&&e.tariffs.length&&e.dates.length,isInt=!!INT[e.id];
   const days=e.dates.filter(d=>e.plan.some(p=>p.date===d));if(day>=days.length)day=0;
