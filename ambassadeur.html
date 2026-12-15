@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace ambassadeur | VYBZ</title>
+<meta name="claude:search" content="Espace ambassadeur VYBZ : connexion par identifiant et mot de passe, codes promo personnels et communauté, codes nouvelles sorties, statistiques de ventes, avantages et rôle de l'ambassadeur. Fond sombre, accents violets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style data-pg>
+
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.gate .panel{max-width:480px;width:100%}
+.gate h2{font-size:clamp(28px,4vw,44px);line-height:1.05}
+.gate .words{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.gate .words span{font:700 12px Montserrat;letter-spacing:.14em;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--lav)}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);font:600 13px Montserrat;cursor:pointer;min-height:40px;padding:0 8px}
+.err{color:#ffb3bd;font:600 14px Montserrat;min-height:20px;margin:8px 0}
+.acc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:96px;display:grid;gap:6px}
+.side button{min-height:48px;text-align:left;padding:0 18px;border-radius:14px;border:1px solid transparent;background:none;color:var(--mute);font:700 15px Montserrat;cursor:pointer;white-space:nowrap}
+.side button[aria-selected=true]{background:var(--card);border-color:var(--line);color:var(--ink)}
+.side .out{margin-top:14px;color:var(--mute);font-weight:600;text-decoration:underline}
+.who{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.who .chip{font:700 12px Montserrat}
+.aphoto{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--v)}
+.st{font:700 12px Montserrat;padding:7px 12px;border-radius:999px}
+.st.on{background:rgba(142,240,184,.15);color:#8ef0b8}.st.soon{background:rgba(255,207,110,.15);color:#ffcf6e}.st.off{background:rgba(169,166,189,.15);color:var(--mute)}
+.warn{background:rgba(255,207,110,.1);border:1px solid rgba(255,207,110,.35);color:#ffe2a6;border-radius:16px;padding:14px 18px;margin-bottom:22px;font-size:15px}
+.bigc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.code{position:relative;overflow:hidden;border-radius:26px;padding:26px;background:linear-gradient(135deg,#9272E8,#5b3fc4 60%,#17213C);color:#fff;display:grid;gap:8px}
+.code.alt{background:linear-gradient(135deg,#17213C,#2a2f63 60%,#9272E8)}
+.code small{font:700 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.code b{font:900 clamp(30px,4vw,46px)/1 Poppins;letter-spacing:.02em;word-break:break-all}
+.code p{opacity:.9;font-size:15px}
+.code .pct{position:absolute;right:-10px;top:-24px;font:italic 900 120px/1 Poppins;opacity:.12;pointer-events:none}
+.copy{justify-self:start;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#17213C;font:700 14px Montserrat;cursor:pointer;margin-top:6px}
+.copy:hover{background:#DFD3FB}
+h2.sec{font-size:26px;margin:6px 0 16px}
+.rl{display:grid;gap:10px}
+.rrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 110px auto;gap:14px;align-items:center;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.rrow strong{font:800 18px Poppins;display:block}.rrow small{color:var(--mute);font:500 13px Montserrat}
+.rrow .copy{background:var(--v);color:#fff;margin:0}.rrow.dead{opacity:.55}.rrow.dead .copy{display:none}
+.kp4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.kpi small{display:block;color:var(--mute);font:600 12px Montserrat}.kpi strong{font:800 26px Poppins;white-space:nowrap}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px}
+.box h3{font-size:17px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hb{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;font-size:14px}
+.ht{height:10px;border-radius:6px;background:rgba(223,211,251,.08);overflow:hidden}.ht i{display:block;height:100%;background:var(--v);border-radius:6px}
+.hv{font:700 13px Montserrat;white-space:nowrap;color:var(--lav)}
+.sale{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.sale:first-child{border-top:0}.muted{color:var(--mute);font-size:14px}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.perk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.perk .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(146,114,232,.16);color:var(--lav)}
+.perk strong{display:block;font:800 18px Poppins;line-height:1.2}.perk span{color:var(--mute);font-size:14px}
+.thanks{margin-top:22px;text-align:center;font:italic 900 clamp(22px,3vw,32px) Poppins;color:var(--lav)}
+.tri{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.tri span{font:800 13px Montserrat;letter-spacing:.14em;padding:10px 16px;border-radius:999px;background:var(--v);color:#fff}
+.duty{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.duty:first-child{border-top:0}.duty .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--v);font:800 18px Poppins;color:var(--lav)}
+.duty strong{display:block;font:800 19px Poppins}.duty p{color:var(--mute);margin-top:2px}
+.cond li{margin:8px 0 8px 20px;color:var(--mute)}
+@media (max-width:900px){.gate{grid-template-columns:1fr}.acc{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:6px}.side button{flex:none}.side .out{margin:0}.bigc,.perks,.g2{grid-template-columns:1fr}.kp4{grid-template-columns:1fr 1fr}.rrow{grid-template-columns:minmax(0,1fr) auto}.rrow>span:nth-child(2),.rrow>span:nth-child(3){display:none}.sale{grid-template-columns:minmax(0,1fr) auto}.sale>span:nth-child(1),.sale>span:nth-child(3){display:none}}
+
+</style>
+</head>
+<body>
+<main>
+<section class="phead" style="padding-bottom:30px"><div class="glow"></div><div class="wrap">
+  <div class="kicker">Espace ambassadeur</div><h1 id="hi">Team <em>VYBZ</em></h1>
+  <div id="who"></div>
+</div></section>
+<section class="band" style="padding-top:40px"><div class="wrap" id="root"><p class="muted">Chargement...</p></div></section>
+</main>
+<script src="assets/app.js"></script>
+<script src="assets/dash.js"></script>
+<script>
+{
+
+const {esc,eur}=VYBZ,root=document.getElementById('root'),$=id=>document.getElementById(id);
+const SK='vybz-amb';let db=null,key=null,me=null,unsub=null,tab=['codes','stats','avantages','role'].includes(location.hash.slice(1))?location.hash.slice(1):'codes',to;
+const ss={get(){try{return sessionStorage.getItem(SK)}catch{return null}},set(v){try{v?sessionStorage.setItem(SK,v):sessionStorage.removeItem(SK)}catch{}}};
+const frD=iso=>iso?new Date(iso.length===10?iso+'T12:00':iso).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+const I={tag:'<path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',cake:'<path d="M4 21v-8h16v8M2 21h20M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.5 4 0M12 13V9M12 6.5V5"/>',
+  insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>',ticket:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M14 4v12"/>',music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'};
+const svg=k=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+function gate(msg){$('hi').innerHTML='Team <em>VYBZ</em>';$('who').innerHTML='';
+  root.innerHTML=`<div class="gate"><div><h2>Ton espace <em style="color:var(--v)">ambassadeur</em></h2><p class="lead" style="margin-top:14px">Retrouve tes codes promo, tes ventes, tes avantages et ton rôle dans la team VYBZ.</p>
+  <div class="words"><span>FITNESS</span><span>MUSIC</span><span>GOOD VYBZ</span></div></div>
+  <form class="panel" id="lf" novalidate><h3 style="font-size:22px;margin-bottom:16px">Connexion</h3>
+  <div class="field"><label for="lg">Identifiant</label><input id="lg" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+  <div class="field"><label for="pw">Mot de passe</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye">Afficher</button></div></div>
+  <p class="err" id="lerr" role="alert">${esc(msg||'')}</p>
+  <button class="btn fill" id="lb" style="width:100%">Se connecter</button>
+  <p class="muted" style="margin-top:14px">Identifiants perdus ? <a href="contact.html" style="color:var(--lav)">Contacte VYBZ</a>.</p></form></div>`;
+  $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?'Afficher':'Masquer'};
+  $('lf').onsubmit=async e=>{e.preventDefault();const l=$('lg').value.trim(),p=$('pw').value;if(!l||!p)return $('lerr').textContent='Entre ton identifiant et ton mot de passe.';
+    if(!db)return $('lerr').textContent="Connexion impossible pour l'instant : ouvre le site depuis ton lien VYBZ en étant connecté à ton compte Claude.";
+    $('lb').disabled=true;$('lb').textContent='Connexion...';$('lerr').textContent='';
+    try{const k=await VYBZ.ambKey(l,p);const s=await db.doc('ambspace/'+k).get();
+      if(!s.exists){$('lerr').textContent='Identifiant ou mot de passe incorrect.';$('lb').disabled=false;$('lb').textContent='Se connecter';return}
+      ss.set(k);open(k)}catch{$('lerr').textContent='La connexion a échoué. Réessaie dans un instant.';$('lb').disabled=false;$('lb').textContent='Se connecter'}};
+  $('lg').focus()}
+let LIVE=[],unsub2=null;const DST={p:'30',m:'ca',from:'',to:''};
+function calc(){const m=me;if(!m.id)return{C:Array.isArray(m.codes)?m.codes:[],S:m.stats||{}};
+  const map={};(Array.isArray(m.sales)?m.sales:[]).forEach(x=>{if(x&&x.id)map[x.id]=x});LIVE.forEach(x=>{if(x&&x.id&&!map[x.id])map[x.id]=x});
+  const all=Object.values(map).sort((a,b)=>String(b.date).localeCompare(String(a.date))),sales=all.filter(x=>x.role!=='perso'),perso=all.filter(x=>x.role==='perso');
+  const n=v=>+v||0,sum=(L,k)=>Math.round(L.reduce((a,x)=>a+n(x[k]),0)*100)/100;
+  const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const mm=d.toISOString().slice(0,7),L=sales.filter(x=>String(x.date).slice(0,7)===mm);return{m:mm,n:L.length,ca:sum(L,'total')}});
+  const PR=VYBZ.PROMOS.filter(p=>p.ambassadorId===m.id),base=PR.length?PR.map(p=>({id:p.id,code:p.code,name:p.name,role:p.role,start:p.start,end:p.end,maxUses:p.maxUses,live:VYBZ.live(p)})):(Array.isArray(m.codes)?m.codes:[]);
+  const C=base.map(c=>{const L=all.filter(x=>(c.id&&x.promoId===c.id)||x.code===c.code);return{...c,uses:L.length,ca:sum(L,'total'),disc:sum(L,'disc')}});
+  return{C,S:{orders:sales.length,units:sum(sales,'units'),revenue:sum(sales,'total'),discounts:sum(sales,'disc'),customers:new Set(sales.map(x=>x.c)).size,persoOrders:perso.length,persoSaved:sum(perso,'disc'),months,
+    sales,recent:sales.slice(0,12).map(x=>({date:x.date,items:x.items,total:x.total,code:x.code}))}}}
+VYBZ.ready(()=>{if(me)draw()});
+function open(k){key=k;if(unsub)unsub();if(unsub2)unsub2();LIVE=[];root.innerHTML='<p class="muted">Chargement de ton espace...</p>';
+  unsub=db.doc('ambspace/'+k).onSnapshot(s=>{if(!s.exists){logout('Ton accès a changé. Connecte-toi avec tes nouveaux identifiants.');return}const first=!me;me=s.data();draw();
+    if(first&&me.id&&!unsub2)unsub2=db.collection('ambsales').onSnapshot(q=>{LIVE=q.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.sales)?x.sales.filter(y=>y&&y.ambassadorId===me.id).map(y=>({...y,c:VYBZ.cHash(d.id)})):[]});if(me)draw()},()=>{})},()=>logout('Impossible de charger ton espace.'))}
+function logout(msg){if(unsub)unsub();if(unsub2)unsub2();unsub=unsub2=null;LIVE=[];key=null;me=null;ss.set(null);gate(msg)}
+const STA={active:['on','Ambassadeur actif'],paused:['soon','Statut en pause'],ended:['off','Statut terminé']};
+function draw(){const m=me,st=STA[m.status]||STA.active;
+  $('hi').innerHTML=`Salut <em>${esc(m.firstName||m.name||'')}</em>`;
+  $('who').innerHTML=`<div class="who">${/^\/_blob\/[\w-]+$/.test(m.photo||'')?`<img class="aphoto" src="${esc(m.photo)}" alt="Photo de ${esc(m.firstName||'')}">`:''}<b class="st ${st[0]}">${st[1]}</b>${m.instagram?`<span class="chip">${esc(m.instagram)}</span>`:''}${m.since?`<span class="muted">Ambassadeur depuis le ${esc(frD(m.since))}</span>`:''}${m.renewal?`<span class="muted">· Renouvellement le ${esc(frD(m.renewal))}</span>`:''}</div>`;
+  root.innerHTML=`<div class="acc"><nav class="side" role="tablist" aria-label="Sections">${[['codes','Mes codes promo'],['stats','Mes statistiques'],['avantages','Mes avantages'],['role','Mon rôle']].map(([t,l])=>`<button role="tab" data-tab="${t}" aria-selected="${tab===t}">${l}</button>`).join('')}<button class="out" id="out">Se déconnecter</button></nav><div id="pane"></div></div>`;
+  root.querySelector('.side').onclick=e=>{if(e.target.id==='out')return logout();const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;try{history.replaceState(null,'','#'+tab)}catch{}draw()};
+  const pane=$('pane'),{C,S}=calc();
+  const warn=m.status&&m.status!=='active'?`<div class="warn">Les avantages sont réservés aux ambassadeurs actifs. Tes codes sont suspendus pour le moment.</div>`:'';
+  const role=r=>C.find(c=>c.role===r);
+  if(tab==='codes'){const p=role('perso'),c=role('communaute'),rel=C.filter(x=>x.role==='sortie').sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+    const big=(x,cls,pct,title,txt)=>x?`<div class="code ${cls}"><span class="pct">${pct}</span><small>${title}</small><b>${esc(x.code)}</b><p>${txt}</p><p style="font-size:13px">${x.uses} utilisation${x.uses>1?'s':''}${x.live?'':' · inactif'}</p><button class="copy" data-copy="${esc(x.code)}">Copier le code</button></div>`:'';
+    pane.innerHTML=warn+`<div class="bigc">${big(p,'','−25%','Ton code personnel','−25 % sur tout le site, rien que pour toi.')}${big(c,'alt','−10%','Code de ta communauté','−10 % permanent à partager avec tes élèves et ton réseau.')}</div>
+    <h2 class="sec">Codes nouvelles sorties</h2><p class="muted" style="margin:-8px 0 14px">−15 % à chaque nouvelle sortie · valable 2 semaines · 3 utilisations max · 1 article.</p>
+    <div class="rl">${rel.length?rel.map(x=>{const exp=!x.live;return `<div class="rrow ${exp?'dead':''}"><span><strong>${esc(x.code)}</strong><small>${esc(String(x.name||'').replace(/ · .*$/,''))}</small></span><span class="muted">${exp?'Expiré':'Jusqu\'au '+esc(frD(x.end))}</span><span><strong>${x.uses} / ${x.maxUses||3}</strong><small>utilisations</small></span><button class="copy" data-copy="${esc(x.code)}">Copier</button></div>`}).join(''):'<p class="muted">Ton prochain code arrivera avec la prochaine sortie VYBZ.</p>'}</div>`}
+  if(tab==='stats'){pane.innerHTML=warn+`<div id="vdash"></div><p class="muted">Tes achats avec ton code personnel : ${S.persoOrders||0} · ${eur(+S.persoSaved||0)} économisés (non comptés dans tes ventes).</p>`;
+    const el=$('vdash');el.__vd=DST;VYBZ.dash(el,S.sales||(S.recent||[]).map((x,i)=>({...x,id:'r'+i})))}
+  if(tab==='avantages'){const P=[['tag','−25 % sur tout le site','Avec ton code personnel.'],['music','Contenu gratuit chaque mois','Mix, finaux…'],['bolt','Avant-première','Accès en avant-première aux nouvelles sorties.'],['users','−10 % pour ta communauté','Code de réduction permanent.'],
+      ['ticket','−15 % à chaque nouvelle sortie','Code exclusif valable 2 semaines, 3 utilisations max, 1 article.'],['cake','Carte cadeau de 50 €','Pour ton anniversaire'+(m.birthday?', le '+esc(frD(m.birthday).replace(/ \d{4}$/,''))+'.':'.')],['insta','Mise en avant sur le site','Avec ton lien Instagram.'],['star','Évènements VYBZ offerts','Accès gratuit aux stages et conventions.']];
+    pane.innerHTML=warn+`<h2 class="sec">Tes avantages</h2><div class="perks">${P.map(([i,t,d])=>`<div class="perk"><span class="ic">${svg(i)}</span><div><strong>${t}</strong><span>${d}</span></div></div>`).join('')}</div><p class="thanks">Merci de faire partie de l'aventure VYBZ</p>`}
+  if(tab==='role'){const D=[['Faire connaître VYBZ','Présenter régulièrement la marque à ton réseau de coachs et professionnels du fitness.'],['Partager','Relayer les nouvelles sorties, publications et actualités VYBZ sur Instagram.'],['Utiliser','Les mix VYBZ dans tes cours, et identifier VYBZ sur les réseaux.'],['Faire remonter les retours','Avis, suggestions, retours des utilisateurs.'],['Participer','Être présent, lorsque possible, aux évènements VYBZ en tant que STAFF.']];
+    pane.innerHTML=`<h2 class="sec">Ton rôle</h2><div class="tri"><span>PARTAGER</span><span>INSPIRER</span><span>REPRÉSENTER</span></div>
+    <div class="box">${D.map(([t,d],i)=>`<div class="duty"><span class="n">${i+1}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
+    <div class="box"><h3>Conditions</h3><ul class="cond"><li>Statut renouvelé tous les 6 mois selon l'implication, la participation aux évènements et la visibilité apportée${m.renewal?` (prochain point le ${esc(frD(m.renewal))})`:''}.</li><li>VYBZ se réserve le droit de modifier les conditions.</li><li>Avantages réservés aux ambassadeurs actifs.</li></ul></div>`}
+  pane.onclick=async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);VYBZ.toast('Code '+esc(b.dataset.copy)+' copié')}catch{VYBZ.toast('Copie impossible : note le code '+esc(b.dataset.copy))}};
+}
+(async()=>{
+  to=setTimeout(()=>{if(!db)gate("La connexion au site ne répond pas. Recharge la page.")},10000);
+  db=await VYBZ.dbP;clearTimeout(to);
+  const k=ss.get();if(db&&k)open(k);else gate(db?'':"Pour te connecter, ouvre le site depuis ton lien VYBZ en étant connecté à ton compte Claude.");
+})();
+
+}
+</script>
+</body>
+</html>

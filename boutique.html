@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique VYBZ</title>
+<meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection et prix, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style data-pg>
+
+.pknote{margin:12px 0 0;font:500 12px Montserrat;color:var(--mute)}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.pack{border-radius:22px;padding:22px;background:var(--card);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pack.hot{background:var(--v);border-color:var(--v)}
+.pack small{display:block;font:600 13px Montserrat;color:var(--mute)}
+.pack.hot small{color:#fff;opacity:.85}
+.pack strong{font:800 24px Poppins}
+.pack .pp{font:900 34px/1 Poppins;letter-spacing:-.03em}
+.pack .pp span{display:block;font:600 12px Montserrat;opacity:.75;text-align:right}
+.wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
+.shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:start}
+.shop .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+@media (max-width:1200px){.shop .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.shop .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.selw{position:relative;display:inline-flex}
+.selw select.sort{appearance:none;-webkit-appearance:none;padding:0 48px 0 20px;cursor:pointer}
+.selw svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--lav)}
+/* Pagination */
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:34px}
+.pager button{min-width:46px;height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Montserrat;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.pager button:hover:not(:disabled){border-color:var(--v);transform:translateY(-2px)}
+.pager button[aria-current=page]{background:var(--v);border-color:var(--v);color:#fff}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .gap{color:var(--mute);padding:0 4px}
+.pinfo{text-align:center;color:var(--mute);font:600 13px Montserrat;margin-top:12px}
+/* Sélectionné pour toi */
+.reco{position:relative;overflow:hidden;isolation:isolate;margin-top:clamp(36px,4.5vw,60px);border-radius:36px;padding:clamp(22px,3.4vw,48px);background:radial-gradient(70% 120% at 0% 0%,rgba(146,114,232,.38),transparent 60%),radial-gradient(60% 100% at 100% 100%,rgba(223,211,251,.12),transparent 60%),linear-gradient(160deg,#1b1946,#11152f);border:1px solid rgba(146,114,232,.4)}
+.reco::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 100% 0%,transparent 0 44px,rgba(223,211,251,.045) 44px 45px)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.rbadge{display:inline-flex;align-items:center;gap:8px;font:800 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,#9272E8,#6a4bd8);box-shadow:0 10px 30px -10px rgba(146,114,232,.9)}
+.rbadge svg{animation:spark 2.6s ease-in-out infinite}
+@keyframes spark{50%{transform:rotate(18deg) scale(1.15)}}
+.reco h2{font-size:clamp(32px,4.2vw,54px);line-height:1;margin-top:14px}.reco h2 em{font-style:italic;background:linear-gradient(90deg,#9272E8,#DFD3FB);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.rsub{display:flex;align-items:center;gap:10px;margin-top:12px;color:#c9c6dc;font:600 14px Montserrat}
+.rsub i{width:8px;height:8px;border-radius:50%;background:#8ef0b8;box-shadow:0 0 0 4px rgba(142,240,184,.18)}
+.rtaste{display:flex;flex-wrap:wrap;gap:8px;max-width:520px}
+.rtaste span{font:700 12px Montserrat;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(223,211,251,.16);color:var(--lav)}
+.rtaste b{color:#fff;font-weight:800}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.rc{position:relative;display:flex;flex-direction:column}.rc .card{flex:1;background:rgba(11,15,29,.55);backdrop-filter:blur(6px)}
+.why{display:flex;align-items:center;gap:6px;align-self:flex-start;margin:0 0 10px 6px;font:700 12px Montserrat;color:#e7e2fb}
+.why b{display:inline-grid;place-items:center;min-width:42px;height:24px;padding:0 8px;border-radius:999px;background:rgba(142,240,184,.15);color:#8ef0b8;font:800 11px Montserrat}
+@media (max-width:1200px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.rgrid>:nth-child(n+7){display:none}}
+@media (max-width:760px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rgrid>:nth-child(n+5){display:none}.why{font-size:11px;margin-left:2px}}
+@media (prefers-reduced-motion:reduce){.rbadge svg{animation:none}}
+.filters{position:sticky;top:96px;display:grid;gap:26px}
+.filters h4{font:700 14px Montserrat;margin:0 0 10px;color:var(--lav)}
+.filters h4.fh{cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
+.filters h4.fh svg{transition:transform .2s;flex:none;margin-left:auto}
+.filters .fsec.shut h4.fh svg{transform:rotate(-90deg)}
+.filters .fsec .fb{overflow:hidden}
+.filters .fsec.shut .fb{display:none}
+.filters .fsec.shut h4.fh{margin-bottom:0}
+
+.opt{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;color:var(--mute)}
+.opt input{accent-color:var(--v);width:18px;height:18px}
+.opt:hover{color:var(--ink)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;min-height:52px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 20px 0 50px;font:16px Poppins}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--mute)}
+select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:600 14px Montserrat}
+.count{font:600 14px Montserrat;color:var(--mute)}
+.empty{padding:60px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:24px}
+.ftoggle{display:none}
+@media (max-width:900px){.shop{grid-template-columns:1fr}.filters{position:static;display:none;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}.filters.open{display:grid}.ftoggle{display:inline-flex}.packs{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<main>
+<section class="phead"><div class="glow"></div><div class="wrap wide">
+  <div class="kicker">Boutique</div>
+  <h1>Tous les <em>mix</em></h1>
+  <p class="lead">Mix fitness, freestyle, renforcement et finaux.</p>
+  <div class="packs" id="packs"></div>
+  <p class="pknote" id="pknote">* Les packs sont appliqués automatiquement dans ton panier, uniquement sur les mix (hors finaux).</p>
+</div></section>
+<section class="band" style="padding-top:32px"><div class="wrap wide"><div class="shop">
+  <aside class="filters" id="filters" aria-label="Filtres">
+    <div class="fsec" data-k="t"><h4>Type d'article</h4><div class="fb"><div id="fType"></div></div></div>
+    <div class="fsec" data-k="c"><h4>Collection</h4><div class="fb"><div id="fCol"></div></div></div>
+    <div id="nrgBox" class="fsec" data-k="e"><h4>Énergie</h4><div class="fb"><div id="fNrg"></div></div></div>
+    <div id="tagBox" class="fsec" data-k="g"><h4>Style musical</h4><div class="fb"><div id="fTag"></div></div></div>
+    <div class="fsec" data-k="p"><h4>Prix max : <span id="pmO">18 €</span></h4><div class="fb"><input type="range" id="pm" min="2" max="18" value="18" style="width:100%;accent-color:var(--v)"></div></div>
+    <button class="btn ghost" id="reset" type="button">Réinitialiser</button>
+  </aside>
+  <div>
+    <div class="bar">
+      <label class="search" id="recherche"><span style="position:absolute;left:-9999px">Rechercher</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Rechercher un mix, une collection..."></label>
+      <label><span style="position:absolute;left:-9999px">Trier par</span>
+      <span class="selw"><select class="sort" id="sort"><option value="r">Recommandé</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="n">Nom A à Z</option><option value="na">Non achetés d'abord</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></label>
+      <button class="btn ghost ftoggle" id="ft" type="button" aria-expanded="false">Filtres</button>
+    </div>
+    <p class="count" id="count" style="margin-bottom:18px"></p>
+    <div class="grid" id="grid"></div>
+    <nav class="pager" id="pager" aria-label="Pages"></nav>
+    <p class="pinfo" id="pinfo"></p>
+  </div>
+  </div>
+  <section class="reco" id="reco" aria-labelledby="recoT">
+    <div class="rhead"><div>
+      <span class="rbadge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l1 2.6 2.6 1-2.6 1L19 22l-1-2.4-2.6-1 2.6-1z"/></svg>Sélection VYBZ</span>
+      <h2 id="recoT">Sélectionné <em>pour toi</em></h2>
+      <p class="rsub"><i aria-hidden="true"></i><span id="recoS">Généré en fonction de tes achats et de tes préférences</span></p></div>
+      <div class="rtaste" id="taste"></div></div>
+    <div class="rgrid" id="rgrid"></div>
+  </section>
+</div></section>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+
+const {card}=VYBZ;
+const st={t:new Set(),c:new Set(),g:new Set(),e:new Set(),pm:18,q:'',s:'r'};let pg=1;const PER=20;
+const uniq=f=>[...new Set(VYBZ.list().flatMap(f).filter(Boolean))];
+function opts(id,arr,set,key){const el=document.getElementById(id);
+  el.innerHTML=arr.map(v=>`<label class="opt"><input type="checkbox" value="${VYBZ.esc(v)}" ${set.has(v)?'checked':''}> ${VYBZ.esc(v)} <small style="margin-left:auto">${VYBZ.list().filter(p=>key(p).includes(v)).length}</small></label>`).join('');
+  el.onchange=e=>{e.target.checked?set.add(e.target.value):set.delete(e.target.value);pg=1;draw()}}
+function packs(){const P=VYBZ.PROMOS.filter(p=>p.kind==='auto'&&p.type==='pack'&&VYBZ.live(p)).sort((a,b)=>a.packQty-b.packQty);
+  const el=document.getElementById('packs');el.hidden=!P.length;document.getElementById('pknote').hidden=!P.length;
+  el.innerHTML=P.map((p,i)=>{const unit=p.scope==='price'?+p.scopeValue:0;return `<div class="pack ${i===1?'hot':''}"><div><small>${VYBZ.esc(p.name)}</small><strong>${p.packQty} mix*</strong></div><div class="pp">${VYBZ.eur(p.packPrice).replace(/\s?€/,'')}€${unit?`<span>au lieu de ${VYBZ.eur(Math.round(unit*p.packQty*100)/100)}</span>`:''}</div></div>`}).join('')}
+function refresh(){packs();
+  const L=VYBZ.list(),max=Math.ceil(Math.max(18,...L.map(p=>p.price))),min=Math.floor(Math.min(...L.map(p=>p.price),2));
+  opts('fType',uniq(p=>[p.type]),st.t,p=>[p.type]);opts('fCol',uniq(p=>[p.col]),st.c,p=>[p.col]);{const E=VYBZ.ENERGY.filter(v=>VYBZ.list().some(p=>p.info.energy===v));opts('fNrg',E,st.e,p=>[p.info.energy]);document.getElementById('nrgBox').hidden=!E.length}
+  opts('fTag',uniq(VYBZ.styles).sort((a,b)=>a.localeCompare(b,'fr')),st.g,VYBZ.styles);
+  document.getElementById('tagBox').hidden=!uniq(VYBZ.styles).length;
+  if(+pm.max!==max){pm.max=max;pm.value=max;st.pm=max;document.getElementById('pmO').textContent=max+' €'}pm.min=min;
+  draw()}
+const pm=document.getElementById('pm');pm.oninput=()=>{st.pm=+pm.value;pg=1;document.getElementById('pmO').textContent=pm.value+' €';draw()};
+const q=document.getElementById('q');q.oninput=()=>{st.q=q.value.trim().toLowerCase();pg=1;draw()};
+const so=document.getElementById('sort');so.onchange=()=>{st.s=so.value;pg=1;draw()};
+document.getElementById('reset').onclick=()=>{st.t.clear();st.c.clear();st.g.clear();st.e.clear();st.pm=+pm.max;pm.value=pm.max;document.getElementById('pmO').textContent=pm.max+' €';document.querySelectorAll('.filters input[type=checkbox]').forEach(i=>i.checked=false);q.value='';st.q='';pg=1;draw()};
+{const K='vybz-fshut',sh=new Set((()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch{return[]}})());
+  document.querySelectorAll('.filters .fsec').forEach(sec=>{const h=sec.querySelector('h4'),k=sec.dataset.k,b=sec.querySelector('.fb');b.id='fb-'+k;
+    h.classList.add('fh');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-controls',b.id);
+    h.insertAdjacentHTML('beforeend','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    const set=v=>{sec.classList.toggle('shut',v);h.setAttribute('aria-expanded',!v)};set(sh.has(k));
+    const tg=()=>{const v=!sec.classList.contains('shut');set(v);v?sh.add(k):sh.delete(k);try{localStorage.setItem(K,JSON.stringify([...sh]))}catch{}};
+    h.onclick=tg;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}})}
+const ft=document.getElementById('ft'),fl=document.getElementById('filters');ft.onclick=()=>ft.setAttribute('aria-expanded',fl.classList.toggle('open'));
+function draw(){
+  let l=VYBZ.list().filter(p=>(!st.t.size||st.t.has(p.type))&&(!st.c.size||st.c.has(p.col))&&(!st.e.size||st.e.has(p.info.energy))&&(!st.g.size||VYBZ.styles(p).some(t=>st.g.has(t)))&&p.price<=st.pm&&(!st.q||(p.name+' '+p.col+' '+p.type+' '+p.tags.join(' ')).toLowerCase().includes(st.q)));
+  if(st.s==='pa')l=[...l].sort((a,b)=>a.price-b.price||a.i-b.i);
+  if(st.s==='pd')l=[...l].sort((a,b)=>b.price-a.price||a.i-b.i);
+  if(st.s==='n')l=[...l].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  if(st.s==='na')l=[...l].sort((a,b)=>VYBZ.owned.has(a.slug)-VYBZ.owned.has(b.slug)||a.i-b.i);
+  const pages=Math.max(1,Math.ceil(l.length/PER));pg=Math.min(pg,pages);const from=(pg-1)*PER,view=l.slice(from,from+PER);
+  document.getElementById('count').textContent=l.length+' article'+(l.length>1?'s':'');
+  document.getElementById('grid').innerHTML=l.length?view.map(card).join(''):'<div class="empty" style="grid-column:1/-1">Aucun mix ne correspond. Essaie un autre filtre.</div>';
+  const nums=[];for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-pg)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…');
+  const ch=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  document.getElementById('pager').innerHTML=pages>1?`<button type="button" data-pg="${pg-1}" ${pg<=1?'disabled':''} aria-label="Page précédente">${ch('M15 18l-6-6 6-6')}</button>${nums.map(n=>n==='…'?'<span class="gap">…</span>':`<button type="button" data-pg="${n}" ${n===pg?'aria-current="page"':''}>${n}</button>`).join('')}<button type="button" data-pg="${pg+1}" ${pg>=pages?'disabled':''} aria-label="Page suivante">${ch('M9 6l6 6-6 6')}</button>`:'';
+  document.getElementById('pinfo').textContent=pages>1?`${from+1} à ${from+view.length} sur ${l.length} articles`:'';
+  reco();
+}
+document.getElementById('pager').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;pg=+b.dataset.pg;draw();
+  const g=document.getElementById('count');scrollTo({top:g.getBoundingClientRect().top+scrollY-110,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+/* Sélectionné pour toi : on apprend les goûts à partir des achats, de la liste de souhaits et du panier (styles, type, collection, BPM), puis on note chaque mix */
+function reco(){const L=VYBZ.list().filter(p=>p.status==='on'&&!p.info.soon),own=VYBZ.owned,wl=VYBZ.wish.list(),ct=Object.keys(VYBZ.cart.get());
+  const hist=[...[...own].map(s=>[s,3]),...wl.map(s=>[s,2]),...ct.map(s=>[s,1.5])].map(([s,w])=>[VYBZ.bySlug(s),w]).filter(x=>x[0]);
+  const W={st:{},ty:{},co:{}};let bs=0,bw=0;
+  for(const [p,w] of hist){VYBZ.styles(p).forEach(x=>W.st[x]=(W.st[x]||0)+w);W.ty[p.type]=(W.ty[p.type]||0)+w;if(p.col)W.co[p.col]=(W.co[p.col]||0)+w;if(+p.info.bpm){bs+=p.info.bpm*w;bw+=w}}
+  const bpm=bw?bs/bw:0,seen=new Set(hist.map(x=>x[0].slug));let out;
+  if(hist.length){out=L.filter(p=>!own.has(p.slug)&&!seen.has(p.slug)).map(p=>{const r=[];let sc=0;
+      const sm=VYBZ.styles(p).filter(x=>W.st[x]);if(sm.length){sc+=sm.reduce((a,x)=>a+W.st[x],0)*1.2;r.push([sm.reduce((a,x)=>a+W.st[x],0)*1.2,'Style '+sm.slice(0,2).join(' · ')])}
+      if(p.col&&W.co[p.col]){sc+=W.co[p.col]*1.6;r.push([W.co[p.col]*1.6,'Collection '+p.col])}
+      if(W.ty[p.type]){sc+=W.ty[p.type];r.push([W.ty[p.type],'Type '+p.type])}
+      if(bpm&&+p.info.bpm){const d=Math.abs(p.info.bpm-bpm);if(d<=8){sc+=2.5-d*.25;r.push([2.5-d*.25,p.info.bpm+' BPM, ton tempo'])}}
+      if(p.ext)sc+=.3;return {p,sc,r:r.sort((a,b)=>b[0]-a[0])}});
+    /* Sélection variée : chaque mix choisi pénalise ceux de la même collection, et les raisons affichées tournent */
+    const mx=Math.max(1,...out.map(x=>x.sc)),pick=[],used={},cols={};
+    while(pick.length<8&&out.length){out.forEach(x=>x.adj=x.sc*Math.pow(.72,cols[x.p.col||'-']||0));out.sort((a,b)=>b.adj-a.adj||a.p.i-b.p.i);const x=out.shift();cols[x.p.col||'-']=(cols[x.p.col||'-']||0)+1;
+      const why=(x.r.find(r=>(used[r[1]]||0)<2)||x.r[0]||[0,'Nouveauté'])[1];used[why]=(used[why]||0)+1;pick.push({p:x.p,why,m:Math.max(52,Math.min(98,Math.round(50+x.adj/mx*48)))})}
+    out=pick;
+    const top=Object.entries(W.st).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]),tc=Object.entries(W.co).sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById('taste').innerHTML=(top.length?`<span>Tes styles : <b>${top.map(VYBZ.esc).join(' · ')}</b></span>`:'')+(tc?`<span>Collection préférée : <b>${VYBZ.esc(tc[0])}</b></span>`:'')+(bpm?`<span>Tempo : <b>~${Math.round(bpm)} BPM</b></span>`:'');
+    document.getElementById('recoS').textContent='Généré en fonction de tes achats et de tes préférences';}
+  else{out=L.filter(p=>p.type!=='Final').slice(0,8).map((p,k)=>({p,why:k<4?'Dernière sortie':'Populaire',m:0}));
+    document.getElementById('taste').innerHTML='<span>Achète ou ajoute des mix à ta liste de souhaits : la sélection s\'adaptera à <b>tes goûts</b>.</span>';
+    document.getElementById('recoS').textContent='Nos dernières sorties, en attendant de mieux connaître tes goûts';}
+  document.getElementById('reco').hidden=!out.length;
+  document.getElementById('rgrid').innerHTML=out.map(x=>`<div class="rc"><span class="why">${x.m?`<b>${x.m} %</b>`:''}${VYBZ.esc(x.why)}</span>${card(x.p)}</div>`).join('');
+}
+{const m=location.hash.match(/^#style=(.+)$/);if(m)st.g.add(decodeURIComponent(m[1]))}
+{const m=location.hash.match(/^#energie=(.+)$/);if(m)st.e.add(decodeURIComponent(m[1]))}
+VYBZ.ready(refresh);
+if(location.hash==='#recherche')setTimeout(()=>q.focus(),50);
+
+}
+</script>
+</body>
+</html>
