@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Custom Mix | VYBZ</title>
 <meta name="claude:search" content="Page des mix personnalisés VYBZ : trois formules (Original, Signature, Premium) avec prix, options (Pack communication détaillé, Final pack, piste par piste) et un formulaire en 3 étapes avec choix de formule en cartes de demande avec total calculé. Fond sombre, carte centrale violette, bande lavande.">
-<link href="assets/fonts.css?v=20261215e" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215e">
+<link href="assets/fonts.css?v=20261215g" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215g">
 <style data-pg>
 /* HERO */
 .cmh{position:relative;overflow:hidden;isolation:isolate;padding:clamp(28px,3.5vw,48px) 0 0;text-align:center;border-bottom:1px solid var(--line)}
@@ -36,7 +36,15 @@
 .mc.l{transform:translate(52%,16%) rotate(-10deg);background:linear-gradient(150deg,#DFD3FB,#b9a3ff);color:#17213C;--k2:#17213C;--k3:#9272E8;z-index:1}
 .mc.c{z-index:2;background:linear-gradient(150deg,#a68bf5,#7a58e0 60%,#5b3fc4);--k2:#17213C;--k3:#DFD3FB;transform:translateY(-4%)}
 .mc.r{transform:translate(-52%,16%) rotate(10deg);background:linear-gradient(150deg,#232c5c,#121835);--k2:#9272E8;--k3:#DFD3FB;z-index:1}
-.stage:hover .mc.l{transform:translate(40%,12%) rotate(-13deg)}.stage:hover .mc.r{transform:translate(-40%,12%) rotate(13deg)}.stage:hover .mc.c{transform:translateY(-8%)}
+.mc{transition:transform .55s cubic-bezier(.2,.9,.25,1),box-shadow .45s,filter .45s;cursor:default}
+.mc::before{transition:right .6s cubic-bezier(.2,.9,.25,1),transform 1.2s cubic-bezier(.2,.9,.25,1)}
+.hz{transition:box-shadow .6s,filter .6s}.stage:hover .hz{box-shadow:0 -40px 160px -20px rgba(146,114,232,.95),inset 0 0 0 1px rgba(223,211,251,.2);filter:brightness(1.15)}
+.stage:hover .mc.l{transform:translate(34%,12%) rotate(-12deg)}.stage:hover .mc.r{transform:translate(-34%,12%) rotate(12deg)}.stage:hover .mc.c{transform:translateY(-6%)}
+.stage:hover .mc:not(:hover){filter:brightness(.78) saturate(.85)}
+.stage .mc:hover{z-index:3;box-shadow:0 50px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.22),0 0 60px -6px rgba(146,114,232,.75)}
+.stage .mc:hover::before{right:-38%;transform:rotate(140deg)}
+.stage .mc.l:hover{transform:translate(28%,2%) rotate(-5deg) scale(1.08)}.stage .mc.r:hover{transform:translate(-28%,2%) rotate(5deg) scale(1.08)}.stage .mc.c:hover{transform:translateY(-12%) scale(1.07)}
+@media (prefers-reduced-motion:reduce){.mc,.mc::before,.hz{transition:none}}
 /* ÉTAPES */
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:f}
 .flow div{position:relative;padding:20px 20px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(146,114,232,.14),rgba(146,114,232,.03));border:1px solid var(--line)}
@@ -404,8 +412,8 @@
   </form>
 </div></section>
 </main>
-<script src="assets/sb.js?v=20261215e"></script>
-<script src="assets/app.js?v=20261215e"></script>
+<script src="assets/sb.js?v=20261215g"></script>
+<script src="assets/app.js?v=20261215g"></script>
 <script>
 {
 

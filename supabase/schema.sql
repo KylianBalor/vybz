@@ -30,7 +30,7 @@ language sql stable security definer set search_path = public as $$
       when c in ('orders','applications','cmix','tickets','evint','learnbuy') then u is not null and s2 = u
       when c = 'cmixout' then (not w) and u is not null and s2 = u
       when c in ('ambsales','evsales','tkused','learnsales') then (not w) or (u is not null and s2 = u)
-      when c = 'ambassadors' then false
+      when c in ('ambassadors','compta','evcost') then false
       when c = 'roles' then (not w) and u is not null and s2 = u
       when c in ('files','learnc') then (not w) and u is not null
       else not w

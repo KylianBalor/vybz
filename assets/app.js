@@ -446,7 +446,7 @@ const VYBZ = (() => {
     if(pg&&!modOn(pg)&&main){ main.hidden=true; if(!off){ const d=document.createElement('section'); d.id='modOff'; d.className='modoff'; d.innerHTML=`<div class="wrap"><div class="mo"><span aria-hidden="true">⏸</span><h1>Bientôt de retour</h1><p>Cette partie du site est momentanément indisponible. Reviens un peu plus tard !</p><a class="btn fill" href="index.html">Retour à l'accueil</a></div></div>`; main.after(d); } }
     else if(off){ off.remove(); if(main) main.hidden=false; } }
   const setMods = d => { MODS={...(d||{})}; try{ localStorage.setItem('vybz-mods',JSON.stringify(MODS)); }catch{} applyMods(); };
-  const setRole = r => { ROLE={admin:false,amb:null,ambKey:null,partner:null,...r}; document.documentElement.classList.toggle('is-admin',!!ROLE.admin); document.documentElement.classList.toggle('is-amb',!!ROLE.amb); document.documentElement.classList.toggle('is-partner',!!ROLE.partner); applyMods(); notify(); };
+  const setRole = r => { ROLE={admin:false,amb:null,ambKey:null,partner:null,...r}; setTimeout(()=>{ try{ document.dispatchEvent(new Event('vybz:role')); }catch{} },0); document.documentElement.classList.toggle('is-admin',!!ROLE.admin); document.documentElement.classList.toggle('is-amb',!!ROLE.amb); document.documentElement.classList.toggle('is-partner',!!ROLE.partner); applyMods(); notify(); };
   let here = (location.pathname.split('/').pop() || 'index.html');
 
   function header(){

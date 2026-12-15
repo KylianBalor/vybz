@@ -342,7 +342,10 @@ main:focus{outline:none}
 .nlbox{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;margin:6px 0 16px;border-radius:18px;cursor:pointer;overflow:hidden;background:linear-gradient(120deg,rgba(146,114,232,.16),rgba(146,114,232,.04));border:1px solid rgba(146,114,232,.3);transition:border-color .2s,background .2s}
 .nlbox:hover{border-color:rgba(146,114,232,.6)}
 .nlbox:has(input:checked){border-color:var(--v);background:linear-gradient(120deg,rgba(146,114,232,.28),rgba(146,114,232,.08))}
-.nlbox input{flex:none;accent-color:var(--v);width:20px;height:20px;margin:0}
+.nlbox input{flex:none;-webkit-appearance:none;appearance:none;position:relative;width:46px;height:26px;margin:0;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(223,211,251,.28);cursor:pointer;transition:background .25s,border-color .25s}
+.nlbox input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfc6ea;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .25s}
+.nlbox input:checked{background:var(--v);border-color:var(--v)}.nlbox input:checked::after{transform:translateX(20px);background:#fff}
+.nlbox input:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
 .nlt{display:grid;gap:3px;min-width:0}.nlt b{font:700 14px Montserrat;color:var(--ink)}.nlt small{font:600 13px Montserrat;color:var(--lav)}
 .nlv{position:absolute;right:-22px;top:50%;width:74px;height:74px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--bg) 0 6%,var(--lav) 7% 26%,transparent 27%),repeating-radial-gradient(circle,#15172b 0 3px,#1d2040 3px 5px);opacity:.75;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .nlbox:hover .nlv,.nlbox:has(input:checked) .nlv{transform:translateY(-50%) rotate(60deg)}
