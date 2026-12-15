@@ -74,7 +74,11 @@
       get: async () => qSnap(apply(await getColl(path))),
       onSnapshot: (cb, err) => listen((q, par) => par === path, async () => qSnap(apply(await getColl(path))), cb, err) }; }
 
-  const db = { collection: p => collRef(p), doc: p => docRef(p) };
+  /* Tous les documents qui portent ce nom, où qu'ils soient (ex. 'profile' : un par membre). Lisible par l'admin seulement. */
+  async function getGroup(id){ const sb = await client(); let all = [], from = 0;
+    for(;;){ const { data, error } = await sb.from('docs').select('path,data').eq('id', id).order('path').range(from, from + 999); if (error) throw error; all = all.concat(data || []); if (!data || data.length < 1000) break; from += 1000; }
+    return all; }
+  const db = { collection: p => collRef(p), doc: p => docRef(p), collectionGroup: id => ({ get: async () => qSnap(await getGroup(clean(id))) }) };
 
   /* Compte : Supabase Auth (e-mail + mot de passe) */
   async function session(){ const sb = await client(); const { data } = await sb.auth.getSession(); return data && data.session; }
