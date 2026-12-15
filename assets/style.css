@@ -61,6 +61,8 @@ p{margin:0}
 .ribbon{position:absolute;left:10px;top:10px;z-index:2;font:700 11px Montserrat;background:var(--lav);color:var(--navy);padding:6px 10px;border-radius:999px}
 .card{display:flex;flex-direction:column;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:12px;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-6px);border-color:var(--v)}
+/* Zone de survol prolongée sous la carte : elle ne « tremble » plus quand la souris est sur son bord bas */
+.card{position:relative}.card::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
 .card:hover .cover img{transform:scale(1.06)}
 .card .meta{padding:14px 6px 4px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex:1}
 .card h3{font-size:17px}
@@ -378,7 +380,6 @@ main:focus{outline:none}
 @keyframes pbp{70%{box-shadow:0 0 0 9px rgba(255,107,138,0)}100%{box-shadow:0 0 0 0 rgba(255,107,138,0)}}
 .pbm{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .pbt{display:flex;width:max-content;animation:pbs var(--d,30s) linear infinite}
-.pbar:hover .pbt{animation-play-state:paused}
 .pbt span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font:italic 900 19px Poppins;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
 .pbt span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px rgba(223,211,251,.9)}
 .pbt span svg{flex:none;width:18px;height:18px;color:#DFD3FB;-webkit-text-stroke:0}
