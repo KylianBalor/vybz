@@ -39,6 +39,10 @@ language sql stable security definer set search_path = public as $$
   ) end
 $$;
 
+-- Version des règles : l'espace admin du site affiche un rappel quand la base est en retard sur le site
+create or replace function public.schema_version() returns int
+language sql immutable as $$ select 20261215 $$;
+
 drop policy if exists docs_read on public.docs;
 drop policy if exists docs_ins on public.docs;
 drop policy if exists docs_upd on public.docs;
@@ -54,6 +58,7 @@ create policy admins_read on public.admins for select using (uid = auth.uid());
 grant select, insert, update, delete on public.docs to anon, authenticated;
 grant select on public.admins to authenticated;
 grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.schema_version() to anon, authenticated;
 
 do $$ begin
   alter publication supabase_realtime add table public.docs;
