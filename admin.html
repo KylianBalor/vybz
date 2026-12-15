@@ -916,12 +916,17 @@ tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 if(['prod','promo','orders','cmix','amb','part','soc','ev','scan','mem','learn','mods'].includes(location.hash.slice(1)))show(location.hash.slice(1));
 
 /* STATISTIQUES */
-let ORD=[];
+let ORD=[],XO={cmix:[],tk:[],lb:[]};
+/* CA : boutique + Custom Mix payés + billets + ebooks & formations */
+const ALL=()=>[...ORD.map(o=>({...o,src:'shop'})),...XO.cmix,...XO.tk,...XO.lb].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+function xoCmix(docs){const P=VYBZ.CMIX.plans;XO.cmix=docs.flatMap(([uid,d])=>(Array.isArray(d.reqs)?d.reqs:[]).filter(q=>q&&q.paid).map(q=>{const a=+q.paid.amount||+q.total||0,pl=(P[q.plan]||P.n)[0];return{id:'CM-'+String(q.id).replace(/^cm-/i,'').toUpperCase(),date:q.paid.at,email:q.email||'',uid,src:'cmix',code:q.code||'',total:a,items:[{name:'Custom Mix · '+pl,qty:1,price:a,collection:'Custom Mix'}]}}))}
+function xoTk(docs){const m={};docs.forEach(([uid,d])=>(Array.isArray(d.tickets)?d.tickets:[]).forEach(t=>{if(!t||!t.id)return;const k=uid+'|'+(t.order||t.id);const o=m[k]||(m[k]={id:t.order||t.id,date:t.at||'',email:t.email||'',uid,src:'tk',code:t.code||'',total:0,items:[]});const pr=+t.price||0;o.total+=pr;const it=o.items.find(i=>i.name===(t.eventName||'Billet'));if(it){it.qty++;it.price=(it.price*(it.qty-1)+pr)/it.qty}else o.items.push({name:t.eventName||'Billet',qty:1,price:pr,collection:'Événements'})}));XO.tk=Object.values(m)}
+function xoLb(docs){XO.lb=docs.flatMap(([uid,d])=>(Array.isArray(d.items)?d.items:[]).filter(i=>i&&i.id).map(i=>({id:i.order||i.id,date:i.at||'',email:(i.people&&i.people[0]&&i.people[0].email)||'',uid,src:'lb',code:i.code||'',total:+i.price||0,items:[{name:i.title||'Ebook',qty:+i.qty||1,price:(+i.price||0)/(+i.qty||1),collection:'Ebooks & formations'}]})))}
 const day=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-function inPer(){const n=+$('per').value;if(!n)return ORD;const lim=Date.now()-n*864e5;return ORD.filter(o=>new Date(o.date).getTime()>=lim)}
+function inPer(){const A=ALL(),n=+$('per').value;if(!n)return A;const lim=Date.now()-n*864e5;return A.filter(o=>new Date(o.date).getTime()>=lim)}
 function bars(rows,fmtV){const max=Math.max(...rows.map(r=>r[1]),1);return rows.length?rows.map(([l,v,x])=>`<div class="hb"><span class="hl">${esc(l)}</span><span class="ht"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="hv">${fmtV(v,x)}</span></div>`).join(''):'<p class="hint">Pas encore de ventes sur la période.</p>'}
 function renderStats(){
-  const O=inPer(),ca=O.reduce((a,o)=>a+(+o.total||0),0),units=O.reduce((a,o)=>a+o.items.reduce((b,i)=>b+(+i.qty||0),0),0),disc=O.reduce((a,o)=>a+(o.discounts||[]).reduce((b,d)=>b+(+d.amount||0),0),0),cli=new Set(O.map(o=>o.uid)).size;
+  const O=inPer(),ca=O.reduce((a,o)=>a+(+o.total||0),0),units=O.filter(o=>o.src==='shop').reduce((a,o)=>a+o.items.reduce((b,i)=>b+(+i.qty||0),0),0),disc=O.reduce((a,o)=>a+(o.discounts||[]).reduce((b,d)=>b+(+d.amount||0),0),0),cli=new Set(O.map(o=>o.uid)).size;
   $('kpis').innerHTML=[["Chiffre d'affaires",VYBZ.eur(ca)],['Commandes',O.length],['Panier moyen',VYBZ.eur(O.length?ca/O.length:0)],['Mix vendus',units],['Remises accordées',VYBZ.eur(disc)],['Clients',cli]].map(([l,v])=>`<div class="kp"><small>${l}</small><strong>${v}</strong></div>`).join('');
   const by=(f)=>{const m={};O.forEach(o=>o.items.forEach(i=>{const k=f(i);if(!k)return;m[k]=m[k]||[0,0];m[k][0]+=+i.qty||0;m[k][1]+=(+i.price||0)*(+i.qty||0)}));return Object.entries(m)};
   $('top').innerHTML=bars(by(i=>i.name).sort((a,b)=>b[1][0]-a[1][0]).slice(0,8).map(([k,[q,r]])=>[k,q,r]),(q,r)=>`${q} · ${VYBZ.eur(r)}`);
@@ -931,14 +936,14 @@ function renderStats(){
   $('recent').innerHTML=orderTable(O.slice(0,6));
   drawChart();
 }
-function drawChart(){const svg=$('chart');if(!svg||!svg.clientWidth)return;const W=svg.clientWidth,H=svg.clientHeight,n=+$('per').value||Math.max(30,Math.ceil((Date.now()-Math.min(...ORD.map(o=>new Date(o.date).getTime()),Date.now()))/864e5)+1);
+function drawChart(){const svg=$('chart');if(!svg||!svg.clientWidth)return;const W=svg.clientWidth,H=svg.clientHeight,n=+$('per').value||Math.max(30,Math.ceil((Date.now()-Math.min(...ALL().map(o=>new Date(o.date).getTime()).filter(x=>x>0),Date.now()))/864e5)+1);
   const days=[...Array(n)].map((_,i)=>day(Date.now()-(n-1-i)*864e5)),m={};inPer().forEach(o=>{const k=day(o.date);m[k]=(m[k]||0)+(+o.total||0)});
   const v=days.map(d=>m[d]||0),max=Math.max(...v,1),pl=44,pb=24,pt=10,bw=(W-pl-8)/n;
   const ticks=[0,max/2,max];
   svg.innerHTML=ticks.map(t=>{const y=pt+(H-pb-pt)*(1-t/max);return `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(223,211,251,.12)"/><text x="${pl-6}" y="${y+4}" text-anchor="end" fill="#a9a6bd" font-size="11" font-family="Montserrat">${Math.round(t)}€</text>`}).join('')+
    v.map((x,i)=>{const h=(H-pb-pt)*x/max;return `<rect x="${pl+i*bw+bw*.15}" y="${H-pb-h}" width="${Math.max(1,bw*.7)}" height="${h}" rx="2" fill="#9272E8"><title>${days[i]} : ${VYBZ.eur(x)}</title></rect>`}).join('')+
    [0,Math.floor(n/2),n-1].map(i=>`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle" fill="#a9a6bd" font-size="11" font-family="Montserrat">${days[i].slice(8)}/${days[i].slice(5,7)}</text>`).join('')+
-   (ORD.length?'':`<text x="${(W+pl)/2}" y="${H/2}" text-anchor="middle" fill="#a9a6bd" font-size="14" font-family="Poppins">Aucune vente pour l'instant</text>`)}
+   (ALL().length?'':`<text x="${(W+pl)/2}" y="${H/2}" text-anchor="middle" fill="#a9a6bd" font-size="14" font-family="Poppins">Aucune vente pour l'instant</text>`)}
 const chartRO=new ResizeObserver(drawChart);chartRO.observe($('fig'));
 $('per').onchange=renderStats;
 
@@ -1198,6 +1203,7 @@ const t=setTimeout(()=>note("La base de données ne répond pas : la liste affic
   if(C.sb&&!canEdit) VYBZ.needAcct('Connecte-toi avec ton compte administrateur.',()=>{});
   note(!d?"Base de données indisponible : lecture seule.":canEdit?(VYBZ.fromDb?'':'Connecté.'):"Tu peux consulter le catalogue, mais seul le propriétaire peut le modifier.");
   render();renderPromos();
+  if(db&&canEdit){const sub=(c,f)=>{try{db.collection(c).onSnapshot(sn=>{f(sn.docs.map(d=>[d.id,JSON.parse(JSON.stringify(d.data()||{}))]));if(ordLoaded)renderStats()},()=>{})}catch{}};sub('cmix',xoCmix);sub('tickets',xoTk);sub('learnbuy',xoLb)}
   if(db&&canEdit)db.collection('orders').onSnapshot(snap=>{ORD=snap.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.orders)?x.orders.filter(o=>o&&Array.isArray(o.items)).map(o=>({...o,uid:d.id})):[]}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));ordLoaded=true;renderStats();renderOrders();renderPromos();renderAmb()},()=>{});
   if(db&&canEdit){db.collection('ambassadors').onSnapshot(snap=>{AMB=snap.docs.map(d=>normA(d.id,d.data())).sort((a,b)=>aName(a).localeCompare(aName(b),'fr'));ambLoaded=true;renderAmb();renderPromos()},()=>{});
     db.collection('team').onSnapshot(snap=>{TEAM={};snap.docs.forEach(d=>{TEAM[d.id]=d.data()});teamLoaded=true;syncSoon()},()=>{});
