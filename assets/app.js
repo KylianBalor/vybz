@@ -255,7 +255,10 @@ const VYBZ = (() => {
   const wishSave = () => { lsSet('vybz-wish',[...wishS]); if(wishRef) wishRef.set({slugs:[...wishS].slice(0,300),at:Date.now()}).catch(()=>{}); };
   const wish = {
     has: s => wishS.has(s)&&!owned.has(s), list: () => [...wishS].filter(s=>!owned.has(s)),
-    toggle(s){ wishS.has(s)?wishS.delete(s):wishS.add(s); wishSave(); notify(); return wishS.has(s); },
+    toggle(s){ wishS.has(s)?wishS.delete(s):wishS.add(s); wishSave(); const on=wishS.has(s);
+      /* mise à jour sur place : redessiner la page ferait clignoter toutes les covers */
+      document.querySelectorAll('[data-wish]').forEach(x=>{ if(x.dataset.wish!==s) return; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); const l=x.getAttribute('aria-label'); if(l) x.setAttribute('aria-label',l.replace(/^(Retirer de|Ajouter à)/,on?'Retirer de':'Ajouter à')); });
+      if(here==='compte.html') notify(); return on; },
     remove(arr){ let ch=false; for(const s of arr) if(wishS.delete(s)) ch=true; if(ch){ wishSave(); notify(); } } };
   const heart = p => owned.has(p.slug) ? '' : `<button type="button" class="wish${wishS.has(p.slug)?' on':''}" data-wish="${esc(p.slug)}" aria-pressed="${wishS.has(p.slug)}" aria-label="${wishS.has(p.slug)?'Retirer de':'Ajouter à'} ma liste de souhaits : ${esc(p.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`;
   /* Bouton d'ajout des cartes : « Dans ton panier » (ouvre le panier) quand le mix y est déjà */
@@ -727,8 +730,7 @@ const VYBZ = (() => {
       const co=e.target.closest('#cartBtn,[data-cdo]'); if(co&&here!=='panier.html'&&location.pathname.split('/').pop()!=='panier.html'){ e.preventDefault(); e.stopPropagation(); closeAtc(); cdr(); return; }
       const pl=e.target.closest('[data-play]'); if(pl){ e.preventDefault(); const t=trackOf(bySlug(pl.dataset.play)); if(t) player.toggle(t); return; }
       const pa=e.target.closest('[data-padd]'); if(pa&&!acct){ e.preventDefault(); needAcct('Il te faut un compte pour acheter des mix.',()=>pa.click()); return; } if(pa){ cart.add(pa.dataset.padd,1); const pp=bySlug(pa.dataset.padd); const am=document.getElementById('atc'); if(pp&&(!am||am.hidden)) toast(`${esc(pp.name)} ajouté au panier`); return; }
-      const w=e.target.closest('[data-wish]'); if(w){ e.preventDefault(); const sl=w.dataset.wish; const pop=()=>{ const t0=performance.now(), seen=new WeakSet(); /* le rebond continue même si la carte est redessinée pendant l'animation */
-          const tick=()=>{ const el=performance.now()-t0; document.querySelectorAll('[data-wish]').forEach(x=>{ if(x.dataset.wish!==sl||seen.has(x)) return; seen.add(x); x.classList.remove('pop'); x.style.setProperty('--pd',(-Math.min(el,400))+'ms'); void x.offsetWidth; x.classList.add('pop'); clearTimeout(x._pt); x._pt=setTimeout(()=>{ x.classList.remove('pop'); x.style.removeProperty('--pd'); },600); }); if(el<450) requestAnimationFrame(tick); }; tick(); };
+      const w=e.target.closest('[data-wish]'); if(w){ e.preventDefault(); const sl=w.dataset.wish; const pop=()=>document.querySelectorAll('[data-wish]').forEach(x=>{ if(x.dataset.wish!==sl) return; x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); clearTimeout(x._pt); x._pt=setTimeout(()=>x.classList.remove('pop'),600); });
         if(!acct&&!wishS.has(sl)){ needAcct('Il te faut un compte pour enregistrer tes mix préférés dans ta liste de souhaits.',()=>{ if(!wishS.has(sl)){ wish.toggle(sl); pop(); } }); return; } wish.toggle(sl); pop(); return; }
       const a=e.target.closest('[data-add]'); if(!a||a.disabled) return;
       const p=bySlug(a.dataset.add); if(!p) return; e.preventDefault();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boutique VYBZ</title>
-<meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection et prix, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
+<meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection, énergie et style, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -95,7 +95,7 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
     <div class="fsec" data-k="c"><h4>Collection</h4><div class="fb"><div id="fCol"></div></div></div>
     <div id="nrgBox" class="fsec" data-k="e"><h4>Énergie</h4><div class="fb"><div id="fNrg"></div></div></div>
     <div id="tagBox" class="fsec" data-k="g"><h4>Style musical</h4><div class="fb"><div id="fTag"></div></div></div>
-    <div class="fsec" data-k="p"><h4>Prix max : <span id="pmO">18 €</span></h4><div class="fb"><input type="range" id="pm" min="2" max="18" value="18" style="width:100%;accent-color:var(--v)"></div></div>
+    <div class="fsec" data-k="p" style="display:none"><h4>Prix max : <span id="pmO">18 €</span></h4><div class="fb"><input type="range" id="pm" min="2" max="18" value="18" style="width:100%;accent-color:var(--v)"></div></div>
     <button class="btn ghost" id="reset" type="button">Réinitialiser</button>
   </aside>
   <div>
@@ -107,7 +107,7 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
       <span class="selw"><select class="sort" id="sort"><option value="r">Recommandé</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="n">Nom A à Z</option><option value="na">Non achetés d'abord</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></label>
       <button class="btn ghost ftoggle" id="ft" type="button" aria-expanded="false">Filtres</button>
     </div>
-    <p class="count" id="count" style="margin-bottom:18px"></p>
+    <p class="count" id="count" hidden></p>
     <div class="grid" id="grid"></div>
     <nav class="pager" id="pager" aria-label="Pages"></nav>
     <p class="pinfo" id="pinfo"></p>
@@ -148,7 +148,7 @@ const pm=document.getElementById('pm');pm.oninput=()=>{st.pm=+pm.value;pg=1;docu
 const q=document.getElementById('q');q.oninput=()=>{st.q=q.value.trim().toLowerCase();pg=1;draw()};
 const so=document.getElementById('sort');so.onchange=()=>{st.s=so.value;pg=1;draw()};
 document.getElementById('reset').onclick=()=>{st.t.clear();st.c.clear();st.g.clear();st.e.clear();st.pm=+pm.max;pm.value=pm.max;document.getElementById('pmO').textContent=pm.max+' €';document.querySelectorAll('.filters input[type=checkbox]').forEach(i=>i.checked=false);q.value='';st.q='';pg=1;draw()};
-{const K='vybz-fshut',sh=new Set((()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch{return[]}})());
+{const K='vybz-fshut2',sh=new Set((()=>{try{return JSON.parse(localStorage.getItem(K))||['g']}catch{return['g']}})());
   document.querySelectorAll('.filters .fsec').forEach(sec=>{const h=sec.querySelector('h4'),k=sec.dataset.k,b=sec.querySelector('.fb');b.id='fb-'+k;
     h.classList.add('fh');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-controls',b.id);
     h.insertAdjacentHTML('beforeend','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
@@ -172,7 +172,7 @@ function draw(){
   reco();
 }
 document.getElementById('pager').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;pg=+b.dataset.pg;draw();
-  const g=document.getElementById('count');scrollTo({top:g.getBoundingClientRect().top+scrollY-110,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const g=document.getElementById('grid');scrollTo({top:g.getBoundingClientRect().top+scrollY-110,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 /* Sélectionné pour toi : on apprend les goûts à partir des achats, de la liste de souhaits et du panier (styles, type, collection, BPM), puis on note chaque mix */
 function reco(){const L=VYBZ.list().filter(p=>p.status==='on'&&!p.info.soon),own=VYBZ.owned,wl=VYBZ.wish.list(),ct=Object.keys(VYBZ.cart.get());
   const hist=[...[...own].map(s=>[s,3]),...wl.map(s=>[s,2]),...ct.map(s=>[s,1.5])].map(([s,w])=>[VYBZ.bySlug(s),w]).filter(x=>x[0]);

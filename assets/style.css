@@ -42,6 +42,8 @@ p{margin:0}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);position:relative;background:none;color:var(--ink);cursor:pointer}
 .icon-btn b{position:absolute;top:-4px;right:-4px;background:var(--v);color:#fff;font:700 11px Montserrat;min-width:20px;height:20px;padding:0 5px;border-radius:999px;display:grid;place-items:center}
 .burger{display:none}
+/* menu centré dans la barre (ordinateur) */
+@media (min-width:821px){.nav .wrap{position:relative}.nav .menu{position:absolute;left:50%;transform:translateX(-50%);margin:0}#acctBtn{margin-left:auto}}
 
 /* PAGE HEAD */
 .phead{position:relative;overflow:hidden;padding:clamp(36px,5vw,64px) 0 clamp(26px,3.5vw,44px);border-bottom:1px solid var(--line)}
@@ -452,7 +454,7 @@ main:focus{outline:none}
 #atc .atcp.hold::after{animation-play-state:paused}
 @keyframes atbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 /* Cœur : petit rebond au lieu d'un message */
-.pop svg{animation:hpop .45s cubic-bezier(.2,.9,.3,1.5) var(--pd,0ms) both}
+.pop svg{animation:hpop .45s cubic-bezier(.2,.9,.3,1.5) both}
 @keyframes hpop{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
 /* Carte : mix déjà dans le panier */
 .btn.add.incart{gap:8px;background:rgba(142,240,184,.1);color:#8ef0b8;border:1.5px solid rgba(142,240,184,.45);box-shadow:none}
