@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>À propos | VYBZ</title>
+<meta name="claude:search" content="Page À propos de VYBZ : l'histoire du coach fondateur, six engagements, la création d'un mix en 4 étapes et deux accès boutique / Custom Mix. Vinyle animé, cartes sur fond sombre, bande violette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style data-pg>
+.ahero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+.ahero h1 em{display:block}
+.vstage{position:relative;max-width:440px;width:100%;margin:0 auto;aspect-ratio:1}
+.vinyl{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.05) 30.5% 31%,transparent 31.5%),repeating-radial-gradient(circle,#1b2246 0 2px,#10162d 2px 5px);box-shadow:0 40px 110px rgba(146,114,232,.35),inset 0 0 0 1px rgba(223,211,251,.08);animation:spin 14s linear infinite}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(223,211,251,.12) 25%,transparent 32% 70%,rgba(223,211,251,.08) 75%,transparent 82%)}
+.vinyl::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#0b0f1d 0 6%,transparent 6.5%),linear-gradient(135deg,#9272E8,#5b3fc4)}
+.vlab{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;font:italic 900 clamp(20px,3vw,32px)/1 Poppins;color:#fff;letter-spacing:-.04em;transform:translateY(-18%)}
+.vchip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(11,15,29,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(223,211,251,.16);font:700 13px Montserrat;color:#fff;animation:fl 6s ease-in-out infinite}
+.vchip i{width:8px;height:8px;border-radius:50%;background:#9272E8;box-shadow:0 0 0 4px rgba(146,114,232,.25)}
+.vchip.a{top:8%;left:-4%}.vchip.b{top:46%;right:-6%;animation-delay:-2s}.vchip.c{bottom:6%;left:8%;animation-delay:-4s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fl{50%{transform:translateY(-10px)}}
+.story{background:linear-gradient(135deg,#7a58e0,#5b3fc4);color:#fff;position:relative;overflow:hidden}
+.story .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+.story .kicker{color:var(--navy)}
+.story p{font-size:18px;line-height:1.7;opacity:.95}.story p+p{margin-top:16px}
+.story .sign{margin-top:24px;font:italic 900 22px Poppins;color:var(--navy)}
+.quote{font:italic 900 clamp(44px,6.5vw,88px)/.92 Poppins;letter-spacing:-.04em}
+.quote span{color:var(--navy)}
+.fgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.fcard{position:relative;background:linear-gradient(180deg,#1a2244,#131a33);border:1px solid var(--line);border-radius:24px;padding:26px;overflow:hidden;transition:transform .3s,border-color .3s}
+.fcard:hover{transform:translateY(-4px);border-color:rgba(146,114,232,.5)}
+.fcard .n{position:absolute;right:20px;top:14px;font:italic 900 46px/1 Poppins;color:rgba(223,211,251,.07)}
+.fcard b{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(146,114,232,.18);color:var(--lav);margin-bottom:18px}
+.fcard p{color:var(--mute);margin-top:8px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;counter-reset:s}
+.step{position:relative;padding:24px 22px;border-radius:22px;background:rgba(146,114,232,.08);border:1px solid rgba(146,114,232,.22)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:900 14px Montserrat;color:#9272E8;letter-spacing:.1em;margin-bottom:14px}
+.step h3{font-size:19px}.step p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.go2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gocard{display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3vw,36px);border-radius:28px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);transition:transform .3s}
+.gocard:hover{transform:translateY(-4px)}
+.gocard.v{background:linear-gradient(135deg,#9272E8,#5b3fc4);border-color:transparent;color:#fff}
+.gocard small{font:700 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.gocard h3{font-size:clamp(24px,2.6vw,32px)}.gocard p{opacity:.8}
+.gocard span{margin-top:auto;padding-top:10px;font:700 15px Montserrat}
+@media (max-width:900px){.ahero .wrap,.story .wrap{grid-template-columns:1fr}.fgrid2,.steps{grid-template-columns:1fr 1fr}.vstage{max-width:340px}.go2{grid-template-columns:1fr}}
+@media (max-width:560px){.fgrid2,.steps{grid-template-columns:1fr}.vchip{font-size:11px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<main>
+<section class="phead ahero"><div class="glow"></div><div class="wrap">
+  <div><div class="kicker">À propos</div>
+  <h1>Des mix créés par un coach, <em>pour les coachs</em></h1>
+  <p class="lead">VYBZ crée des mix fitness et freestyle pensés pour le terrain : des enchaînements sans coupure, une énergie qui monte au bon moment et des sons qui donnent envie de se dépasser.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a href="boutique.html" class="btn fill">Découvrir les mix</a><a href="custom-mix.html" class="btn ghost">Créer mon mix</a></div></div>
+  <div class="vstage" aria-hidden="true"><div class="vinyl"></div><span class="vlab">VYBZ</span><span class="vchip a"><i></i>Fitness</span><span class="vchip b"><i></i>Freestyle</span><span class="vchip c"><i></i>Mixé &amp; masterisé</span></div>
+</div></section>
+<section class="band story"><div class="wrap">
+  <div class="quote rv">Passion.<br>Fitness.<br><span>Musique.</span></div>
+  <div class="rv"><div class="kicker">Notre histoire</div>
+  <h2 style="margin-bottom:22px">Une passion devenue projet</h2>
+  <p>Tout est parti d'un constat simple. En tant que coach, je cherchais sans cesse des mix pour mes cours : trop de coupures, des passages qui cassent le rythme, une énergie qui retombe au mauvais moment. Alors j'ai commencé à créer les miens.</p>
+  <p>Chaque mix VYBZ est construit comme une séance : un départ qui met en route, des montées qui poussent, des transitions fluides et une fin qui laisse tout le monde à fond.</p>
+  <p>Aujourd'hui, VYBZ accompagne coachs et passionnés de fitness avec une seule mission : transmettre un maximum d'énergie à travers la musique.</p>
+  <p class="sign">Kylian, fondateur de VYBZ</p></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="kicker">Nos engagements</div>
+  <h2>Pourquoi choisir VYBZ ?</h2>
+  <p class="lead" style="margin-top:14px">Des mix pensés par et pour les passionnés de fitness, avec une seule mission : faire bouger ton monde.</p>
+  <div class="fgrid2"><div class="fcard rv"><span class="n">01</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></b><h3>Transitions fluides</h3><p>Des enchaînements travaillés pour un flow continu, sans aucune coupure.</p></div><div class="fcard rv"><span class="n">02</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/></svg></b><h3>Tous les styles</h3><p>Afro, latino, house, baile funk... Des mix variés pour tous tes cours et toutes les ambiances.</p></div><div class="fcard rv"><span class="n">03</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></b><h3>Aucun temps mort</h3><p>Pas de bridge ni de passage inutile : 100 % du mix est exploitable, du début à la fin.</p></div><div class="fcard rv"><span class="n">04</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></b><h3>Spécialiste du fitness</h3><p>Conçus pour le fitness et le freestyle, adaptés aux exigences du terrain.</p></div><div class="fcard rv"><span class="n">05</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4V14H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg></b><h3>Une vraie progression</h3><p>Chaque mix fait monter l'énergie au bon moment pour emmener ton groupe jusqu'au bout.</p></div><div class="fcard rv"><span class="n">06</span><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg></b><h3>Disponible tout de suite</h3><p>Achat, téléchargement, et tu es prêt(e). Simple, rapide, efficace.</p></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="kicker">Notre méthode</div>
+  <h2>Comment naît un mix VYBZ</h2>
+  <div class="steps">
+    <div class="step rv"><h3>La sélection</h3><p>Des sons choisis pour leur énergie et leur efficacité en cours.</p></div>
+    <div class="step rv"><h3>La construction</h3><p>Le tempo et l'intensité suivent le déroulé d'une vraie séance.</p></div>
+    <div class="step rv"><h3>Le mixage</h3><p>Des transitions travaillées une à une, sans aucune coupure.</p></div>
+    <div class="step rv"><h3>Le mastering</h3><p>Un son puissant et équilibré, prêt pour ta sono.</p></div>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap go2">
+  <a class="gocard rv" href="boutique.html"><small>La boutique</small><h3>Des mix prêts à l'emploi</h3><p>Choisis ton mix, télécharge-le et lance ta séance.</p><span>Voir les mix →</span></a>
+  <a class="gocard v rv" href="custom-mix.html"><small>Custom Mix</small><h3>Un mix à ton image</h3><p>Tes morceaux, ton énergie, ta signature : on crée ton mix sur mesure.</p><span>Créer mon mix →</span></a>
+</div></section>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+
+}
+</script>
+</body>
+</html>

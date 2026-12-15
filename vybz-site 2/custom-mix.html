@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Mix | VYBZ</title>
+<meta name="claude:search" content="Page des mix personnalisés VYBZ : trois formules (Original, Signature, Premium) avec prix, options Pack communication et Final pack, et un formulaire de demande avec total calculé. Fond sombre, carte centrale violette, bande lavande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style data-pg>
+/* HERO */
+.cmh{position:relative;overflow:hidden;padding:clamp(36px,5vw,72px) 0 clamp(30px,4vw,56px);border-bottom:1px solid var(--line)}
+.cmh::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(146,114,232,.35),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(146,114,232,.15),transparent 70%);pointer-events:none}
+.cmh .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:center}
+.cmh h1{font:900 clamp(44px,6vw,84px)/.95 Poppins;letter-spacing:-.045em;margin:6px 0 0}
+.cmh h1 em{font-style:italic;color:var(--v)}
+.cmh .lead{margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.kp{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,40px);margin-top:34px}
+.kp div strong{display:block;font:900 30px/1 Poppins;letter-spacing:-.03em}.kp div small{color:var(--mute);font:600 13px Montserrat}
+.vis{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
+.vd{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,#0b0f1d 0 3.5%,#DFD3FB 4% 4.6%,#9272E8 5% 27%,rgba(255,255,255,.35) 27.5% 28%,transparent 28.5%),conic-gradient(from 30deg,transparent 0 6%,rgba(255,255,255,.14) 12%,transparent 20% 52%,rgba(255,255,255,.1) 60%,transparent 68%),repeating-radial-gradient(circle,#141a33 0 3px,#1c2445 3px 5px);box-shadow:0 40px 90px -30px rgba(146,114,232,.8),0 0 0 1px rgba(223,211,251,.1);animation:spin 14s linear infinite}
+.vl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;pointer-events:none;margin-top:-22%}.vl small{display:block;font:800 10px Montserrat;letter-spacing:.3em;opacity:.8}.vl b{font:italic 900 clamp(16px,2vw,22px) Poppins;letter-spacing:-.02em}
+.vc{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:16px;background:rgba(22,29,56,.75);backdrop-filter:blur(12px);border:1px solid rgba(223,211,251,.18);font:700 13px Montserrat;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);animation:fl 5s ease-in-out infinite}
+.vc i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--v);font-style:normal;font-size:13px}
+.vc.a{left:-4%;top:14%}.vc.b{right:-6%;top:44%;animation-delay:-1.6s}.vc.c{left:6%;bottom:6%;animation-delay:-3.2s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+/* ÉTAPES */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:f}
+.flow div{position:relative;padding:20px 20px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(146,114,232,.14),rgba(146,114,232,.03));border:1px solid var(--line)}
+.flow div::before{counter-increment:f;content:"0" counter(f);display:block;font:900 italic 34px/1 Poppins;color:transparent;-webkit-text-stroke:1.2px rgba(223,211,251,.55);margin-bottom:12px}
+.flow strong{display:block;font:800 17px Poppins}.flow p{color:var(--mute);font-size:14px;margin-top:6px}
+/* FORMULES */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;padding-top:14px}
+.plan{position:relative;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#1a2244,#131a33);border:1px solid var(--line);border-radius:30px;padding:30px 26px 26px;overflow:hidden;isolation:isolate;transition:transform .3s,border-color .3s,box-shadow .3s}
+.plan::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;z-index:-1;background:repeating-radial-gradient(circle,transparent 0 9px,rgba(223,211,251,.06) 10px 11px),radial-gradient(circle,rgba(146,114,232,.4),transparent 70%);opacity:.9}
+.plan:hover{transform:translateY(-4px);border-color:rgba(146,114,232,.5)}
+.plan.sel{border-color:var(--v);box-shadow:0 0 0 1px var(--v),0 30px 70px -30px rgba(146,114,232,.8)}
+.plan.top{background:linear-gradient(165deg,#9a7cf0,#7a58e0 55%,#5b3fc4);border-color:transparent;box-shadow:0 40px 90px -30px rgba(146,114,232,.75)}
+.plan.top::before{background:repeating-radial-gradient(circle,transparent 0 9px,rgba(255,255,255,.12) 10px 11px),radial-gradient(circle,rgba(255,255,255,.25),transparent 70%)}
+.plan.top.sel{box-shadow:0 0 0 3px #DFD3FB,0 40px 90px -30px rgba(146,114,232,.85)}
+.plan .n{font:800 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+.plan.top .n{color:#fff}
+.plan h3{font:italic 900 36px/.95 Poppins;letter-spacing:-.03em}
+.plan h3 small{display:block;font:800 12px Montserrat;font-style:normal;letter-spacing:.2em;color:var(--mute);margin-bottom:6px}
+.plan.top h3 small,.plan.top p{color:rgba(255,255,255,.85)}
+.plan p{color:var(--mute);font-size:15px}
+.plan ul{list-style:none;padding:14px 0 0;margin:2px 0;display:grid;gap:10px;border-top:1px solid var(--line)}
+.plan.top ul{border-color:rgba(255,255,255,.25)}
+.plan li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:500}
+.plan li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--v) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.plan.top li::before{background-color:var(--navy)}
+.plan .pr{display:flex;align-items:baseline;gap:4px;font:900 46px/1 Poppins;letter-spacing:-.04em;margin-top:auto;padding-top:12px}
+.plan .pr small{font:800 20px Poppins}.plan .pr span{font:600 13px Montserrat;letter-spacing:0;color:var(--mute);margin-left:8px}
+.plan.top .pr span{color:rgba(255,255,255,.75)}
+.plan .btn{width:100%;justify-content:center}
+.plan.top .btn{background:#fff;border-color:#fff;color:var(--navy)}.plan.top .btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.badge{position:absolute;top:18px;right:18px;background:#fff;color:#5b3fc4;font:800 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+/* OPTIONS */
+.opts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.op{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:26px;background:var(--card);border:1px solid var(--line);transition:border-color .25s,background .25s}
+.op.on{border-color:var(--v);background:linear-gradient(160deg,rgba(146,114,232,.22),rgba(146,114,232,.06))}
+.op .oi{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(146,114,232,.18);color:var(--lav)}
+.op h3{font:italic 900 22px/1 Poppins;letter-spacing:-.02em}
+.op p{color:var(--mute);font-size:14px}
+.op ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.op li{font:600 12px Montserrat;padding:6px 10px;border-radius:999px;background:rgba(223,211,251,.07);border:1px solid var(--line)}
+.op .ob{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px}
+.op .ob b{font:900 26px Poppins;letter-spacing:-.03em}
+.op .tg{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--v);background:transparent;color:var(--ink);font:700 14px Montserrat;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.op .tg:hover{background:rgba(146,114,232,.2)}
+.op.on .tg{background:var(--v);color:#fff}
+/* POURQUOI */
+.why{position:relative;overflow:hidden;background:linear-gradient(135deg,#DFD3FB,#cdbcf7);color:var(--navy)}
+.why .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.why .lead{color:#4a4f6a}.why .kicker{color:var(--v2)}
+.why h2{color:var(--navy)}
+.comm{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.comm div{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-radius:22px;padding:20px;box-shadow:0 20px 40px -28px rgba(23,33,60,.6);transition:transform .25s}
+.comm div:hover{transform:translateY(-3px)}
+.comm b{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--navy);color:#DFD3FB;margin-bottom:12px}
+.comm strong{font:800 16px Poppins}
+.comm p{color:#5a5f78;font-size:14px;margin-top:4px}
+/* DEMANDE */
+.req{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:start}
+.req>div:first-child{position:sticky;top:110px}
+.steps{display:grid;gap:12px;margin-top:26px}
+.steps div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:rgba(146,114,232,.07);border:1px solid var(--line)}
+.steps b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font:800 13px Montserrat}
+.steps p{font-size:14px;color:#d6d2ea}
+#rf{background:linear-gradient(180deg,#18204a,#131a35);border:1px solid rgba(146,114,232,.35);border-radius:30px;padding:clamp(22px,3vw,34px)}
+#rf h3{font:800 22px Poppins;margin-bottom:18px}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;gap:12px;align-items:center;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:border-color .2s,background .2s;font-weight:500}
+.checks label:has(input:checked){border-color:var(--v);background:rgba(146,114,232,.14)}
+.checks label span{margin-left:auto;font:700 13px Montserrat;color:var(--lav)}
+.checks input{accent-color:var(--v);width:18px;height:18px}
+.plan .pr s,.op .ob s{font:600 15px Montserrat;letter-spacing:0;color:var(--mute);text-decoration:line-through;margin-left:8px}.op .ob s{margin:0 6px 0 0;font-size:13px}
+.plan .pr .pct,.pct{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:99px;background:#9272E8;color:#fff;font:800 11px Montserrat;letter-spacing:.02em;vertical-align:middle}
+.sum p.dc b{color:#b9a3ff}.sum p s{color:var(--mute);font-weight:600;margin-right:6px}
+.cmc{display:flex;gap:8px}.cmc input{flex:1;text-transform:uppercase}.cmc .btn{padding:0 18px;white-space:nowrap}#cmcM{min-height:0;margin:6px 0 0;font:600 12px Montserrat;color:var(--mute)}#cmcM.ok2{color:#b9a3ff}
+.sum{margin-top:8px;padding:16px 18px;border-radius:18px;background:rgba(11,15,29,.5);border:1px dashed rgba(223,211,251,.2)}
+.sum p{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px;font:600 14px Montserrat;color:var(--mute)}.sum p b{color:var(--ink);font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 0;margin-top:6px;border-top:1px solid var(--line);font:800 18px Poppins}
+.tot #tot{font:900 30px Poppins;letter-spacing:-.03em}
+#rf .btn.fill{min-height:56px;font-size:16px;margin-top:14px}
+#rf .ok{margin-top:12px}
+@media (max-width:960px){.cmh .wrap,.req,.why .wrap{grid-template-columns:1fr}.vis{max-width:300px}.plans,.opts3{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.req>div:first-child{position:static}}
+@media (max-width:520px){.comm{gap:10px}.comm div{padding:14px}.comm strong{font-size:14px}.comm p{font-size:12.5px}.kp div small{line-height:1.3}.flow{gap:10px}.flow div{padding:14px 14px 16px;border-radius:18px}.flow div::before{font-size:26px;margin-bottom:8px}.flow strong{font-size:15px}.flow p{font-size:13px}.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kp div strong{font-size:24px}.kp div small{font-size:12px}.cta .btn{flex:1 1 auto;justify-content:center}.vis{max-width:270px}.vc{font-size:12px;padding:8px 11px}.vc.a{left:-6%;top:-2%}.vc.b{right:-8%}.vc.c{left:-2%;bottom:0}}
+@media (prefers-reduced-motion:reduce){.vd,.vc{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="cmh"><div class="wrap">
+  <div>
+    <div class="kicker">Mix personnalisés</div>
+    <h1>Ton mix, ta <em>signature.</em></h1>
+    <p class="lead">Des mix 100 % sur mesure, créés selon tes envies, ton univers et les besoins de tes cours.</p>
+    <div class="cta"><a href="#formules" class="btn fill">Voir les formules</a><a href="#demande" class="btn ghost">Lancer mon projet</a></div>
+    <div class="kp"><div><strong>1 h</strong><small>de mix sur mesure</small></div><div><strong>1-2 sem.</strong><small>de création</small></div><div><strong>2</strong><small>retouches incluses</small></div></div>
+  </div>
+  <div class="vis" aria-hidden="true"><div class="vd"></div><div class="vl"><small>VYBZ</small><b>CUSTOM</b></div>
+    <span class="vc a"><i>✓</i>Cover offerte</span><span class="vc b"><i>♪</i>Tes morceaux</span><span class="vc c"><i>⚡</i>Finaux personnalisés</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="flow">
+    <div><strong>Choisis ta formule</strong><p>Original, Signature ou Premium, avec ou sans options.</p></div>
+    <div><strong>Envoie tes morceaux</strong><p>Ta photo de pochette et 20 à 30 titres, directement dans ton espace VYBZ.</p></div>
+    <div><strong>On crée ton mix</strong><p>Sous 1 à 2 semaines une fois ton dossier complet.</p></div>
+    <div><strong>Tu le reçois</strong><p>Tu télécharges ton mix et ton contenu dans ton espace, avec 2 retouches possibles sous 7 jours.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="formules" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kicker">Nos formules principales</div><h2>Une énergie pour chaque séance</h2></div></div>
+  <div class="plans">
+    <div class="plan rv" data-k="o"><span class="n">01 · L'essentiel</span><h3><small>VYBZ</small>ORIGINAL</h3>
+      <p>L'essentiel pour créer ton propre mix personnalisé. Choisis tes musiques, ton ambiance et ta durée : VYBZ s'occupe de donner vie à ton mix.</p>
+      <ul><li>Jusqu'à 1 heure de mix</li><li>Cover offerte</li></ul>
+      <div class="pr">149,90<small>€</small></div><a href="#demande" class="btn ghost" data-plan="o">Je choisis Original</a></div>
+    <div class="plan top rv" data-k="s"><span class="n">02 · Le plus complet</span><h3><small>VYBZ</small>SIGNATURE</h3>
+      <p>Une expérience plus complète avec des finaux personnalisés et un mix VYBZ offert. Idéal pour un mix unique, pensé jusque dans les dernières secondes.</p>
+      <ul><li>Jusqu'à 1 heure de mix</li><li>Cover offerte</li><li>3 finaux personnalisables</li><li>1 mix de la boutique offert</li></ul>
+      <div class="pr">179,90<small>€</small></div><a href="#demande" class="btn" data-plan="s">Je choisis Signature</a></div>
+    <div class="plan rv" data-k="p"><span class="n">03 · Sans limite</span><h3><small>VYBZ</small>PREMIUM</h3>
+      <p>L'expérience ultime pour un mix entièrement personnalisé, enrichi de 5 finaux personnalisables et de 2 mix VYBZ offerts.</p>
+      <ul><li>Jusqu'à 1 heure de mix</li><li>Cover offerte</li><li>5 finaux personnalisables</li><li>2 mix de la boutique offerts</li></ul>
+      <div class="pr">199,90<small>€</small></div><a href="#demande" class="btn ghost" data-plan="p">Je choisis Premium</a></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kicker">Nos options</div><h2>Pour aller encore plus loin</h2><p class="lead" style="margin-top:10px">Disponibles seules ou avec une formule.</p></div></div>
+  <div class="opts3">
+    <div class="op rv" data-o="com"><span class="oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></span><h3>PACK COMMUNICATION</h3>
+      <p>Fais connaître ton nouveau mix avec un pack de contenus prêts à publier sur tes réseaux sociaux.</p>
+      <ul><li>Pré-écoute SoundCloud et Instagram</li><li>Reel ou post</li><li>Miniature de reel</li><li>Story « Nouveau mix » &amp; « Contenu du mix »</li></ul>
+      <div class="ob"><b>29,90 €</b><button type="button" class="tg" data-opt="com" aria-pressed="false">+ Ajouter</button></div></div>
+    <div class="op rv" data-o="fin"><span class="oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>FINAL PACK</h3>
+      <p>Besoin de plusieurs finaux pour tes cours ? Crée jusqu'à 10 finaux personnalisables, adaptés à tes situations, formats ou chorégraphies.</p>
+      <ul><li>10 finaux personnalisables</li><li>Adaptés à ton univers</li><li>Prêts à l'emploi</li></ul>
+      <div class="ob"><b>49,90 €</b><button type="button" class="tg" data-opt="fin" aria-pressed="false">+ Ajouter</button></div></div>
+    <div class="op rv" data-o="trk"><span class="oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><h3>PISTE PAR PISTE</h3>
+      <p>Reçois aussi ton mix découpé morceau par morceau, pour retrouver chaque titre facilement pendant tes cours.</p>
+      <ul><li>Une piste par morceau</li><li>En plus du mix complet</li></ul>
+      <div class="ob"><b>4,90 €</b><button type="button" class="tg" data-opt="trk" aria-pressed="false">+ Ajouter</button></div></div>
+  </div>
+</div></section>
+
+<section class="band why"><div class="wrap">
+  <div>
+    <div class="kicker">Pourquoi un mix qui te représente ?</div>
+    <h2>Bien plus qu'une playlist</h2>
+    <p class="lead" style="margin-top:18px">Un mix qui te ressemble, c'est une identité, une énergie et une connexion avec tes participants. Il te permet de créer une ambiance unique, de transmettre tes émotions et de rendre chaque séance mémorable.</p>
+    <h3 style="margin-top:28px;font-size:22px">Booste ta communication</h3>
+    <p style="color:#4a4f6a;margin-top:6px">Tout ce qu'il te faut pour annoncer et mettre en avant ton nouveau mix.</p>
+  </div>
+  <div class="comm">
+    <div><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></b><strong>Reel Instagram</strong><p>Une vidéo dynamique pour capter l'attention.</p></div>
+    <div><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></b><strong>Miniature Instagram</strong><p>Une miniature professionnelle et percutante.</p></div>
+    <div><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="4"/></svg></b><strong>Stories</strong><p>Des stories prêtes à publier pour annoncer ton mix et son contenu.</p></div>
+    <div><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4"/></svg></b><strong>Pré-écoute</strong><p>Une version courte de ton mix pour le faire découvrir.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="demande"><div class="wrap req">
+  <div>
+    <div class="kicker">Ta demande</div>
+    <h2>Lance ton projet</h2>
+    <p class="lead" style="margin-top:16px">Choisis ta formule et tes options, envoie ta demande : ton espace VYBZ s'ouvre pour déposer tes morceaux et suivre la création de ton mix.</p>
+    <div class="steps">
+      <div><b>1</b><p>Tu envoies ta photo de pochette et 20 à 30 morceaux directement dans ton espace VYBZ, rubrique Custom Mix.</p></div>
+      <div><b>2</b><p>On réalise ton mix sous 1 à 2 semaines maximum une fois ton dossier complet.</p></div>
+      <div><b>3</b><p>Tu télécharges ton mix et tout ton contenu dans ton espace, avec 2 demandes de retouches possibles sous 7 jours.</p></div>
+    </div>
+  </div>
+  <form id="rf" novalidate>
+    <h3>Ton Custom Mix</h3>
+    <div class="field"><label for="plan">Formule</label><select id="plan"><option value="o">VYBZ Original · 149,90 €</option><option value="s" selected>VYBZ Signature · 179,90 €</option><option value="p">VYBZ Premium · 199,90 €</option><option value="n">Aucune formule (options seules)</option></select></div>
+    <div class="field"><label>Options</label><div class="checks">
+      <label><input type="checkbox" id="com"> Pack communication<span>29,90 €</span></label>
+      <label><input type="checkbox" id="fin"> Final pack<span>49,90 €</span></label>
+      <label><input type="checkbox" id="trk"> Mix piste par piste<span>4,90 €</span></label></div></div>
+    <div class="row2"><div class="field"><label for="nm">Nom *</label><input id="nm" autocomplete="name" required></div>
+    <div class="field"><label for="em">E-mail *</label><input id="em" type="email" autocomplete="email" required></div></div>
+    <div class="field"><label for="mx">Nom du mix</label><input id="mx" placeholder="Ex. : POWER SUMMER"></div>
+    <div class="field"><label for="ms">Tes idées (BPM, ambiance, structure...)</label><textarea id="ms"></textarea></div>
+    <div class="field" id="cmcF" hidden><label for="cmc">Code promo</label><div class="cmc"><input id="cmc" autocomplete="off" placeholder="Ex. : VYBZ10"><button type="button" class="btn ghost" id="cmcB">Appliquer</button></div><p id="cmcM"></p></div>
+    <div class="sum"><div id="sumL"></div><div class="tot"><span>Total</span><span id="tot"></span></div></div>
+    <button class="btn fill" type="submit" style="width:100%">Envoyer ma demande</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+
+const PR={n:0,o:149.9,s:179.9,p:199.9},OP={com:29.9,fin:49.9,trk:4.9};
+const PN={o:'VYBZ Original',s:'VYBZ Signature',p:'VYBZ Premium'},ON={com:'Pack communication',fin:'Final pack',trk:'Mix piste par piste'};
+const $=id=>document.getElementById(id),plan=$('plan'),tot=$('tot');
+let CODE='';
+const items=()=>{const L=[];if(plan.value!=='n')L.push({k:plan.value,label:PN[plan.value],price:PR[plan.value]});for(const k in OP)if($(k).checked)L.push({k,label:ON[k],price:OP[k]});return L};
+const fx=n=>VYBZ.eur(n).replace(/\s?€$/,'');
+const upd=()=>{
+  /* prix barrés sur les cartes (promos qui incluent le Custom Mix) */
+  const all=VYBZ.cmixPrice([...['o','s','p'].map(k=>({k,price:PR[k]})),...Object.keys(OP).map(k=>({k,price:OP[k]}))]).items,S={};all.forEach(i=>S[i.k]=i);
+  document.querySelectorAll('.plan[data-k]').forEach(c=>{const i=S[c.dataset.k],e=c.querySelector('.pr');if(!i||!e)return;const off=i.sale?Math.round((1-i.price/i.base)*100):0;
+    e.innerHTML=fx(i.price)+'<small>€</small>'+(i.sale?`<s>${VYBZ.eur(i.base)}</s><span class="pct">−${off} %</span>`:'')});
+  document.querySelectorAll('.op[data-o]').forEach(c=>{const i=S[c.dataset.o],e=c.querySelector('.ob b');if(i&&e)e.innerHTML=(i.sale?`<s>${VYBZ.eur(i.base)}</s>`:'')+VYBZ.eur(i.price)});
+  [...plan.options].forEach(o=>{if(S[o.value])o.textContent=PN[o.value]+' · '+VYBZ.eur(S[o.value].price)});
+  for(const k in OP){const sp=$(k).parentElement.querySelector('span');if(sp)sp.textContent=VYBZ.eur(S[k].price)}
+  /* récapitulatif */
+  const r=VYBZ.cmixPrice(items(),CODE);
+  for(const k in OP){const on=$(k).checked;const c=document.querySelector(`.op[data-o="${k}"]`);if(c){c.classList.toggle('on',on);const b=c.querySelector('.tg');b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Ajouté':'+ Ajouter'}}
+  document.querySelectorAll('.plan[data-k]').forEach(c=>c.classList.toggle('sel',c.dataset.k===plan.value));
+  $('sumL').innerHTML=r.items.length?r.items.map(i=>`<p><span>${VYBZ.esc(i.label)}</span><b>${i.sale?`<s>${VYBZ.eur(i.base)}</s>`:''}${VYBZ.eur(i.price)}</b></p>`).join('')+r.lines.map(d=>`<p class="dc"><span>${VYBZ.esc(d.label)}</span><b>−${VYBZ.eur(d.amount)}</b></p>`).join(''):'<p><span>Choisis une formule ou une option</span></p>';
+  tot.textContent=VYBZ.eur(r.total);
+  $('cmcF').hidden=!r.hasCode&&!CODE;
+  if(CODE){const m=$('cmcM');m.textContent=r.code?'Code '+r.code+' appliqué.':r.codeMsg;m.className=r.code?'ok2':''}
+  return r};
+$('cmcB').onclick=()=>{CODE=$('cmc').value.trim().toUpperCase();if(!CODE)$('cmcM').textContent='';upd()};
+$('cmc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cmcB').click()}});
+VYBZ.ready(upd);
+$('rf').addEventListener('change',e=>{if(e.target.id!=='cmc')upd()});
+let chosen=false;plan.addEventListener('change',()=>chosen=true);
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{plan.value=a.dataset.plan;chosen=true;upd()}));
+/* options : ajout / retrait sur place ; une option choisie avant toute formule = commande d'options seules */
+document.querySelectorAll('[data-opt]').forEach(a=>a.addEventListener('click',()=>{const c=$(a.dataset.opt);c.checked=!c.checked;if(c.checked&&!chosen)plan.value='n';upd()}));
+$('rf').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');
+  if(!VYBZ.acct){VYBZ.needAcct('Il te faut un compte pour commander un Custom Mix et suivre ta demande.',()=>$('rf').requestSubmit());return}
+  if(plan.value==='n'&&!Object.keys(OP).some(k=>$(k).checked)){ok.textContent='Choisis une formule ou au moins une option.';return}
+  const n=$('nm').value.trim(),m=$('em').value.trim();
+  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ok.textContent='Renseigne ton nom et une adresse e-mail valide.';return}
+  const btn=$('rf').querySelector('button[type=submit]');btn.disabled=true;ok.textContent='Enregistrement...';
+  (async()=>{try{const [db,u]=await Promise.all([VYBZ.dbP,VYBZ.userP]);const id=u&&await u.id();if(!db||!id)throw new Error('db');
+    const ref=db.doc('cmix/'+id),cur=await ref.get(),reqs=cur.exists&&Array.isArray(cur.data().reqs)?[...cur.data().reqs]:[];
+    const opts=Object.keys(OP).filter(k=>$(k).checked),pr=upd(),total=pr.total;
+    const rid='cm-'+Date.now().toString(36);
+    reqs.push({id:rid,plan:plan.value,opts,name:n.slice(0,80),email:m.slice(0,120),mx:$('mx').value.trim().slice(0,80),ms:$('ms').value.trim().slice(0,2000),total,base:pr.base,promos:[...pr.items.filter(i=>i.sale).map(i=>i.sale.name+' ('+i.label+')'),...pr.lines.map(d=>d.label)].slice(0,8),code:pr.code||'',at:new Date().toISOString(),files:[],sent:false,retouches:[]});
+    await ref.set({reqs});
+    ok.innerHTML='Merci '+VYBZ.esc(n)+' ! Ta demande est enregistrée. Envoie maintenant tes morceaux et ta photo de pochette dans ton espace.';
+    btn.disabled=false;setTimeout(()=>VYBZ.go('compte.html#custom'),1400)}
+  catch{btn.disabled=false;ok.textContent="L'enregistrement a échoué. Réessaie."}})()});
+
+}
+</script>
+</body>
+</html>

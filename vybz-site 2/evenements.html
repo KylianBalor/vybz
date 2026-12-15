@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Événements | VYBZ</title>
+<meta name="claude:search" content="Page événements VYBZ : conventions et stages step & aéro avec planning des cours, tarifs, carte du lieu et achat de billets nominatifs avec QR code. Bouton je suis intéressé, compte à rebours, places restantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style data-pg>
+.evgen{display:flex!important;flex-direction:column;justify-content:flex-end;gap:6px;padding:26px;background:radial-gradient(circle at 80% 15%,rgba(223,211,251,.45),transparent 40%),linear-gradient(150deg,#9272E8,#3a2a86 55%,#17213C);color:#fff;position:relative;overflow:hidden}
+.evgen::before{content:"";position:absolute;right:-30%;top:-18%;width:90%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 6px,rgba(23,33,60,.35) 6px 7px);opacity:.7}
+.evgen b{font:700 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--lav);position:relative}
+.evgen strong{font:italic 900 clamp(28px,3.4vw,44px)/1 Poppins;position:relative;letter-spacing:-.02em}
+.evgen span{font:600 14px Montserrat;position:relative;opacity:.9}
+/* En-tête de la liste */
+.evtop{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 clamp(30px,4vw,50px)}
+.evtop::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(146,114,232,.35),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(223,211,251,.12),transparent 60%);pointer-events:none}
+.evtop .wrap{position:relative}
+.evtop h1{font-size:clamp(42px,7vw,92px);letter-spacing:-.045em;line-height:.95;margin:0}
+.evtop h1 em{font-style:italic;color:var(--v)}
+.evtop .lead{margin-top:18px}
+/* Événement à la une */
+.feat{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:34px;overflow:hidden;background:linear-gradient(135deg,#231c55,#141b35 70%);border:1px solid rgba(146,114,232,.35);color:inherit;box-shadow:0 40px 80px -40px rgba(146,114,232,.55);transition:transform .3s}
+.feat:hover{transform:translateY(-4px)}
+.feat .ph{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.feat .fb{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.feat .tag{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font:700 12px Montserrat;color:var(--navy);background:var(--lav);padding:8px 14px;border-radius:999px}
+.feat h2{font-size:clamp(32px,4.4vw,58px);line-height:1;letter-spacing:-.035em;margin:0}
+.feat .mt{display:flex;flex-wrap:wrap;gap:8px 22px;color:#cfd3e6;font:600 15px Montserrat}
+.feat .mt span{display:inline-flex;gap:8px;align-items:center}.feat .mt svg{color:var(--v)}
+.cd{display:flex;gap:10px}
+.cd div{min-width:78px;padding:12px 10px;border-radius:18px;background:rgba(8,12,28,.5);border:1px solid var(--line);text-align:center}
+.cd b{display:block;font:900 30px/1 Poppins}.cd small{font:600 11px Montserrat;color:var(--mute)}
+.feat .go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.feat .go .p{font:800 22px Poppins}.feat .go .p small{display:block;font:600 12px Montserrat;color:var(--mute)}
+/* Grille */
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.evc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.evc:hover{transform:translateY(-4px);border-color:rgba(146,114,232,.6);box-shadow:0 30px 60px -30px rgba(146,114,232,.5)}
+.evc .ph{aspect-ratio:4/5;width:100%;object-fit:cover;display:block}
+.evc .dt{position:absolute;top:14px;right:14px;width:62px;padding:8px 0;border-radius:16px;background:#fff;color:var(--navy);text-align:center;line-height:1;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.evc .dt b{display:block;font:900 24px Poppins}.evc .dt small{font:700 11px Montserrat;text-transform:uppercase}
+.evc .bd{padding:18px 20px 20px;display:grid;gap:8px}
+.evc h3{margin:0;font-size:21px;line-height:1.15}
+.evc .mt{color:var(--mute);font-size:14px}
+.evc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.evc .ft b{font:800 17px Poppins}.evc .ft small{color:var(--lav);font:700 12px Montserrat}
+.evb{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap}
+.evb i{font:700 11px Montserrat;font-style:normal;padding:6px 10px;border-radius:999px;background:rgba(10,14,30,.78);color:#fff;backdrop-filter:blur(6px)}
+.evb i.hot{background:#ff5d73}.evb i.soon{background:var(--lav);color:var(--navy)}.evb i.out{background:#555b78}
+.past .evc{opacity:.6;filter:saturate(.6)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:clamp(40px,5vw,64px) 0 20px}.sh h2{font-size:clamp(26px,3vw,36px);margin:0}
+.empty{padding:50px 20px;border:1px dashed var(--line);border-radius:28px;text-align:center;color:var(--mute)}
+/* Fiche */
+.hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,40px) 0 clamp(36px,5vw,64px)}
+.hero .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(60px) saturate(1.3);opacity:.45;transform:scale(1.1)}
+.hero .bg.gen{background:radial-gradient(50% 70% at 20% 30%,rgba(146,114,232,.7),transparent 70%),radial-gradient(40% 60% at 90% 10%,rgba(223,211,251,.3),transparent 70%);filter:none;opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,28,.3),var(--bg) 96%)}
+.hero .wrap{position:relative;z-index:1}
+.back{display:inline-flex;align-items:center;gap:6px;color:#cfd3e6;font:600 14px Montserrat;margin-bottom:22px;padding:8px 14px;border-radius:999px;background:rgba(8,12,28,.45);backdrop-filter:blur(8px)}
+.evh{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);align-items:center}
+.evh .ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px;display:block;box-shadow:0 50px 90px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.evh h1{font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.04em;margin:14px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 24px}
+.facts div{padding:14px 16px;border-radius:18px;background:rgba(8,12,28,.5);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.facts small{display:block;font:600 11px Montserrat;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.facts b{font:700 15px Montserrat;line-height:1.3}
+.facts .hot{border-color:rgba(255,93,115,.45);background:rgba(255,93,115,.12)}.facts .hot b{color:#ffb3be}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctas .btn{min-height:56px}
+.intb.on{background:rgba(146,114,232,.25)}.intb.on svg{fill:currentColor}
+.ihint{color:var(--mute);font-size:13px;margin:12px 0 0}
+.snav{position:sticky;top:72px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin-bottom:8px;background:linear-gradient(var(--bg) 70%,transparent)}
+.snav a{flex:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font:700 13px Montserrat;color:var(--mute);background:var(--bg)}
+.snav a:hover{color:var(--ink);border-color:var(--v)}
+.sect{margin-top:clamp(40px,5vw,70px);scroll-margin-top:140px}
+.sect>h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;margin:0 0 6px}.sect>.sub{color:var(--mute);margin:0 0 22px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.desc{white-space:pre-line;color:#cfd3e6;font-size:17px;line-height:1.7;margin:0}
+.gift{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:24px;background:linear-gradient(135deg,rgba(146,114,232,.3),rgba(146,114,232,.08));border:1px solid rgba(146,114,232,.45)}
+.gift .gi{flex:none;width:48px;height:48px;border-radius:16px;background:var(--lav);color:var(--navy);display:grid;place-items:center}
+.gift h3{margin:0 0 4px;font-size:18px}.gift p{margin:0;color:#cfd3e6;font-size:14px}
+/* Planning */
+.dtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.dtabs button{min-height:56px;padding:6px 20px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px Montserrat;cursor:pointer;text-align:left}
+.dtabs button small{display:block;font:600 12px Montserrat;color:var(--mute)}
+.dtabs button[aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}.dtabs button[aria-selected=true] small{color:#efe9ff}
+.tl{position:relative;display:grid;gap:12px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--v),rgba(146,114,232,.15))}
+.sl{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;padding:18px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.sl::before{content:"";position:absolute;left:-29px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--v);box-shadow:0 0 0 5px var(--bg),0 0 0 7px rgba(146,114,232,.35)}
+.sl time{font:800 22px Poppins;line-height:1}.sl time small{display:block;font:600 12px Montserrat;color:var(--mute);margin-top:5px}
+.sl strong{display:block;font-size:18px}.sl span{color:var(--mute);font-size:14px}
+.sl.pause{background:none;border-style:dashed}.sl.pause::before{background:var(--bg);box-shadow:0 0 0 2px var(--mute) inset,0 0 0 5px var(--bg)}
+.sl.pause strong{color:var(--mute);font-weight:600}
+/* Tarifs */
+.tfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tf{position:relative;padding:24px 22px;border-radius:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tf b{font:700 12px Montserrat;color:var(--lav);text-transform:uppercase;letter-spacing:.08em}.tf strong{font-size:20px}.tf .p{font:900 34px Poppins;letter-spacing:-.02em;margin-top:auto;padding-top:10px}.tf p{margin:0;color:var(--mute);font-size:14px}
+.tf.best{background:linear-gradient(160deg,#9272E8,#5b44b8);border-color:transparent;color:#fff}.tf.best b{color:#efe9ff}.tf.best p{color:#e9e2ff}
+.tf.best::after{content:"Le plus complet";position:absolute;top:-11px;right:18px;font:700 11px Montserrat;background:var(--lav);color:var(--navy);padding:5px 10px;border-radius:999px}
+/* Carte */
+.map{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);min-height:380px;background:#121a33}
+.map svg.illu,.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);color:var(--v);filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:rgba(146,114,232,.6);animation:pp 1.8s ease-out infinite}
+@keyframes pp{from{transform:scale(.6);opacity:1}to{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pin::after{animation:none}}
+.mcard{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 20px;border-radius:22px;background:rgba(10,14,30,.86);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.mcard strong{display:block;font-size:18px}.mcard span{color:var(--mute);font-size:14px}
+.mgo{display:flex;gap:8px;flex-wrap:wrap}
+.mgo a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--v);color:#fff;font:700 13px Montserrat}
+.mgo a+a{background:rgba(255,255,255,.08);color:var(--ink)}
+/* Réservation */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.book{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(18px,3vw,30px)}
+.qty{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg2)}
+.step button{width:48px;height:48px;border:0;background:none;color:var(--ink);font:700 22px Poppins;cursor:pointer}.step button:disabled{opacity:.3;cursor:not-allowed}
+.step output{min-width:40px;text-align:center;font:800 20px Poppins}
+.tk{border:1px solid var(--line);border-radius:22px;padding:18px 18px 4px;margin-bottom:14px;background:rgba(8,12,28,.35)}
+.tk h4{margin:0 0 14px;font-size:16px;display:flex;align-items:center;gap:10px}.tk h4 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--v);color:#fff;font:800 14px Poppins}
+.tk h4 span{margin-left:auto;color:var(--lav);font:700 14px Montserrat}
+.r4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.cg{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:8px 0 0}.cg input{margin-top:3px;width:18px;height:18px;accent-color:var(--v)}
+.sum{position:sticky;top:140px;padding:24px;border-radius:30px;background:linear-gradient(160deg,#2a2160,#17213C);border:1px solid rgba(146,114,232,.4)}
+.sum h3{margin:0 0 14px;font-size:19px}
+.sum ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.sum li{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#cfd3e6}.sum li b{color:var(--ink);white-space:nowrap}
+.sum .t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px}
+.sum .t span{font:600 14px Montserrat;color:var(--mute)}.sum .t b{font:900 32px Poppins}
+.sum .btn{width:100%;min-height:58px}
+.berr{color:#ff9aa8;font-size:14px;min-height:1em;margin:10px 0 0}
+.sum .note{color:var(--mute);font-size:12px;margin:10px 0 0}
+.closed{padding:34px;border-radius:26px;border:1px dashed var(--line);text-align:center;color:var(--mute)}
+@media (max-width:980px){.bk{grid-template-columns:1fr}.sum{position:static}.two{grid-template-columns:1fr}}
+@media (max-width:860px){.feat{grid-template-columns:1fr}.feat .ph{min-height:0;aspect-ratio:4/3}.evh{grid-template-columns:1fr}.evh .ph{max-width:380px}}
+@media (max-width:600px){.sl{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:16px}.sl time{font-size:18px}.r4{grid-template-columns:1fr}.cd div{min-width:0;flex:1}.mcard{left:10px;right:10px;bottom:10px}.map{min-height:440px}}
+
+.evgen.mini{justify-content:space-between}.evgen.mini i{position:relative;font:italic 900 clamp(40px,6vw,72px)/1 Poppins;color:rgba(255,255,255,.92);letter-spacing:-.03em;font-style:italic}
+.left{display:inline-flex;margin:0 0 18px;font:700 13px Montserrat;color:#ffb3be;background:rgba(255,93,115,.14);border:1px solid rgba(255,93,115,.4);padding:8px 14px;border-radius:999px}.left.out{color:var(--mute);background:none;border-color:var(--line)}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.facts b{display:block}
+.prac{padding:26px;border-radius:28px;background:var(--card);border:1px solid var(--line);display:grid;gap:18px}
+.prac h3{margin:0;font-size:20px}.prac ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.prac li{display:flex;gap:14px;align-items:flex-start}.prac li svg{flex:none;width:40px;height:40px;padding:10px;border-radius:12px;background:rgba(146,114,232,.18);color:var(--lav)}
+.prac li b{display:block;font:700 15px Montserrat}.prac li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.two h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;margin:0 0 14px}
+.lieu{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:stretch}
+.lc{padding:26px;border-radius:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.lpin svg{width:48px;height:48px;padding:12px;border-radius:16px;background:var(--v);color:#fff;margin-bottom:8px}
+.lc strong{font-size:22px}.lc p{margin:0 0 10px;color:var(--mute)}
+.lc .mgo{flex-direction:column;margin-top:auto}.lc .mgo a{justify-content:center}
+.map{display:block;min-height:360px}
+.gm{position:absolute;right:16px;bottom:16px;font:700 13px Montserrat;color:var(--ink);background:rgba(10,14,30,.85);padding:10px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+@media (max-width:860px){.lieu{grid-template-columns:1fr}}
+
+#infos .desc{max-width:80ch;margin-bottom:24px}
+.prac{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:0;background:none;border:0}
+.pi{display:flex;gap:14px;align-items:center;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.pi>svg{flex:none;width:44px;height:44px;padding:11px;border-radius:14px;background:rgba(146,114,232,.18);color:var(--lav)}
+.pi b{display:block;font:700 15px Montserrat}.pi small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.pi.gift{background:linear-gradient(135deg,rgba(146,114,232,.35),rgba(146,114,232,.1));border-color:rgba(146,114,232,.5)}.pi.gift>svg{background:var(--lav);color:var(--navy)}.pi.gift small{color:#e2dcf7}
+.sl.open{background:linear-gradient(90deg,rgba(142,240,184,.1),var(--card));border-color:rgba(142,240,184,.35)}.sl.open::before{background:#8ef0b8}
+.mimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<main>
+<div id="ev"><section class="evtop"><div class="wrap"><p class="muted">Chargement...</p></div></section></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+const root=document.getElementById('ev'),esc=VYBZ.esc,eur=VYBZ.eur,EMBED=!(window.claude&&typeof window.claude.use==='function');
+let EV=null,db=null,uid=null,EVS=[],SOLD={},INT={},n=1,day=0,cur=null,live=true,tick=null;
+const I=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO={cal:I('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',18),pin:I('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18),
+  star:I('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',18),tick:I('<path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/>',18),
+  gift:I('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',24),nav:I('<path d="m3 11 18-8-8 18-2-8z"/>',16)};
+const vis=(e,cls)=>e.poster?EV.visual(e,cls):`<div class="${cls} evgen mini" aria-hidden="true"><i>VYBZ</i><b>${esc(e.kind)}</b><span>${esc(e.styles.join(' & ')||'Step & Aéro')}</span></div>`;
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const visible=()=>EVS.filter(e=>e.status!=='hidden');
+const isPast=e=>EV.past(e)||e.status==='done';
+const leftTxt=l=>`Plus que ${l} place${l>1?'s':''}`;
+const badges=e=>{const l=EV.left(e,SOLD);return e.status==='soon'?'<i class="soon">Bientôt</i>':isPast(e)?'<i class="out">Terminé</i>':l===0?'<i class="out">Complet</i>':l<=e.lowAt?`<i class="hot">${leftTxt(l)}</i>`:''};
+const where=e=>[e.place,e.address,e.city].filter(Boolean).join(', ');
+/* ---------- Liste ---------- */
+function list(){cur=null;const V=visible(),up=V.filter(e=>!isPast(e)),old=V.filter(isPast).reverse(),f=up[0],rest=up.slice(1);
+  const card=e=>{const d=e.dates[0]?new Date(e.dates[0]+'T12:00'):null;return `<a class="evc" href="#${esc(e.id)}">${EV.visual(e,'ph')}<div class="evb">${badges(e)}</div>${d?`<div class="dt"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('fr-FR',{month:'short'}).replace('.',''))}</small></div>`:''}
+    <div class="bd"><h3>${esc(e.name)}</h3><div class="mt">${esc(EV.range(e.dates))}${e.city?' · '+esc(e.city):''}</div>
+    <div class="ft"><small>${esc(e.kind)}${e.styles.length?' · '+esc(e.styles.join(' & ')):''}</small>${e.tariffs.length?`<b>dès ${eur(EV.from(e))}</b>`:''}</div></div></a>`};
+  root.innerHTML=`<section class="evtop"><div class="wrap"><div class="kicker">Événements VYBZ</div><h1>Conventions<br>&amp; <em>stages</em></h1><p class="lead">Step, aéro et toute l'énergie VYBZ en vrai. Choisis ton événement, ton tarif, et réserve tes billets en deux minutes.</p></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+  ${f?`<a class="feat" href="#${esc(f.id)}">${vis(f,'ph')}<div class="fb"><span class="tag">${ICO.star} Prochain événement</span><h2>${esc(f.name)}</h2>
+    <div class="mt"><span>${ICO.cal}${esc(EV.range(f.dates))}</span>${f.city||f.place?`<span>${ICO.pin}${esc(f.city||f.place)}</span>`:''}</div>
+    <div class="go"><span class="btn fill">${f.status==='on'?'Réserver mes billets':'Découvrir'}</span>${f.tariffs.length?`<span class="p"><small>à partir de</small>${eur(EV.from(f))}</span>`:''}${(()=>{const l=EV.left(f,SOLD);return f.status==='on'&&l<=f.lowAt?`<span class="evb" style="position:static"><i class="${l?'hot':'out'}">${l?leftTxt(l):'Complet'}</i></span>`:''})()}</div></div></a>`
+   :'<div class="empty"><h2 style="margin:0 0 8px">Aucun événement prévu pour l\'instant</h2><p style="margin:0">Les prochaines conventions arrivent bientôt.</p></div>'}
+  ${rest.length?`<div class="sh"><h2>À venir</h2></div><div class="evgrid">${rest.map(card).join('')}</div>`:''}
+  ${old.length?`<div class="sh"><h2>Événements passés</h2></div><div class="evgrid past">${old.map(card).join('')}</div>`:''}
+  </div></section>`}
+/* ---------- Carte du lieu ---------- */
+function mapIllu(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);const r=()=>((h=Math.imul(h^(h>>>15),2246822507)>>>0)%1000)/1000;
+  const W=1200,H=600,a=(r()-.5)*24;let s='';
+  s+=`<path d="M${-100} ${200+r()*200} C ${300} ${100+r()*300}, ${700} ${300+r()*250}, ${1300} ${150+r()*300}" stroke="#203063" stroke-width="${60+r()*40}" fill="none" opacity=".9"/>`;
+  for(let i=0;i<5;i++){const x=r()*W,y=r()*H,w=80+r()*160,hh=60+r()*120;s+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" fill="#1f3b3a" opacity=".55"/>`}
+  for(let x=-200;x<W+200;x+=70+r()*70)s+=`<line x1="${x}" y1="-200" x2="${x+(r()-.5)*120}" y2="${H+200}" stroke="#2a3768" stroke-width="${r()<.2?14:6}"/>`;
+  for(let y=-100;y<H+100;y+=60+r()*70)s+=`<line x1="-200" y1="${y}" x2="${W+200}" y2="${y+(r()-.5)*120}" stroke="#2a3768" stroke-width="${r()<.2?14:6}"/>`;
+  s+=`<line x1="-200" y1="${H*.44+40}" x2="${W+200}" y2="${H*.44-60}" stroke="#4a3f8f" stroke-width="18"/><line x1="${W*.5-60}" y1="-200" x2="${W*.5+90}" y2="${H+200}" stroke="#4a3f8f" stroke-width="14"/>`;
+  return `<svg class="illu" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="#141c38"/><g transform="rotate(${a} ${W/2} ${H/2})">${s}</g><circle cx="${W/2}" cy="${H*.44}" r="120" fill="rgba(146,114,232,.12)"/></svg>`}
+function mapHtml(e){const q=where(e);if(!q)return'';const u=encodeURIComponent(q);
+  return `<div class="sect" id="lieu"><h2>Le lieu</h2><div class="lieu"><div class="lc"><span class="lpin">${ICO.pin}</span><strong>${esc(e.place||e.city)}</strong><p>${esc([e.address,e.city].filter(Boolean).join(', ')||q)}</p>
+    <div class="mgo"><a href="https://www.google.com/maps/dir/?api=1&destination=${u}" target="_blank" rel="noopener">${ICO.nav} Itinéraire Google Maps</a><a href="https://www.google.com/maps/search/?api=1&query=${u}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a><a href="https://waze.com/ul?q=${u}&navigate=yes" target="_blank" rel="noopener">Waze</a></div></div>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=${u}" target="_blank" rel="noopener" aria-label="Voir ${esc(q)} sur Google Maps">${EMBED?`<iframe title="Carte Google Maps : ${esc(q)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${u}&output=embed"></iframe>`:`${e.mapImg?`<img class="mimg" src="${esc(e.mapImg)}" alt="Carte Google Maps : ${esc(q)}">`:`${mapIllu(q)}<span class="pin">${I('<path d="M12 22s-8-7-8-12.5A8 8 0 0 1 20 9.5C20 15 12 22 12 22z" fill="currentColor" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="9.5" r="3" fill="#fff" stroke="none"/>',52)}</span>`}<span class="gm">Voir sur Google Maps ↗</span>`}</a></div></div>`}
+/* ---------- Fiche ---------- */
+function detail(e){cur=e;const l=EV.left(e,SOLD),ended=isPast(e),open=!ended&&e.status==='on'&&e.tariffs.length&&e.dates.length,isInt=!!INT[e.id];
+  const days=e.dates.filter(d=>e.plan.some(p=>p.date===d));if(day>=days.length)day=0;
+  const maxN=Math.max(0,Math.min(e.maxPer,l));if(n>maxN)n=Math.max(1,maxN);
+  const best=e.tariffs.length>1?e.tariffs.reduce((a,t)=>t.price>a.price?t:a):null;
+  const lastT=e.plan.reduce((a,p)=>(p.end||p.start)>a?(p.end||p.start):a,''),plus30=t=>{const [h,m]=t.split(':').map(Number),x=Math.min(1439,h*60+m+30);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const hours=e.plan.length?`${EV.fmtH(e.plan[0].start)} – ${EV.fmtH(plus30(lastT))}`:'';
+  root.innerHTML=`<section class="hero"><div class="bg${e.poster?'':' gen'}"${e.poster?` style="background-image:url('${esc(e.poster)}')"`:''}></div><div class="wrap">
+    <a class="back" href="#">← Tous les événements</a>
+    <div class="evh">${vis(e,'ph')}<div>
+      <div class="chips"><span class="chip">${esc(e.kind)}</span>${e.styles.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
+      <h1>${esc(e.name)}</h1>
+      <div class="facts"><div><small>Dates</small><b>${esc(EV.range(e.dates))}</b></div>
+        ${hours?`<div><small>Horaires</small><b>${esc(hours)}</b></div>`:''}
+        ${e.place||e.city?`<div><small>Lieu</small><b>${esc([e.place,e.city].filter(Boolean).join(' · '))}</b></div>`:''}
+        ${e.tariffs.length?`<div><small>À partir de</small><b>${eur(EV.from(e))}</b></div>`:''}</div>
+      ${!ended&&e.capacity&&l<=e.lowAt?`<p class="left${l?'':' out'}">${l?leftTxt(l):'Complet'}</p>`:''}
+      <div class="ctas">${open&&l>0?`<a class="btn fill" href="#book" data-go="book">${ICO.tick} Réserver mes billets</a>`:''}
+        ${!ended?`<button class="btn ghost intb${isInt?' on':''}" type="button" id="int" aria-pressed="${isInt}">${ICO.star}${isInt?'Tu es intéressé·e':'Je suis intéressé·e'}</button>`:''}</div>
+      ${!ended?'<p class="ihint">Intéressé·e ? On te prévient avant l\'événement et quand il reste peu de places.</p>':''}
+    </div></div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="sect" id="infos" style="margin-top:0"><h2>L'événement</h2><p class="desc">${esc(e.desc||`${e.kind} ${(e.styles.join(' & ')||'step & aéro').toLowerCase()} signé VYBZ : des cours, de l'énergie et toute la communauté réunie.`)}</p>
+      <div class="prac">
+        <div class="pi">${ICO.cal}<span><b>${esc(EV.range(e.dates))}</b>${hours?`<small>${esc(hours)}</small>`:''}</span></div>
+        ${where(e)?`<div class="pi">${ICO.pin}<span><b>${esc(e.place||e.city)}</b><small>${esc([e.address,e.city].filter(Boolean).join(', '))}</small></span></div>`:''}
+        <div class="pi">${ICO.tick}<span><b>Billets nominatifs</b><small>${e.maxPer} max. par commande · QR code dans ton espace</small></span></div>
+        ${e.promo.on&&e.promo.value?`<div class="pi gift">${ICO.gift}<span><b>−${e.promo.type==='percent'?e.promo.value+' %':eur(e.promo.value)} sur les mix VYBZ</b><small>Code boutique activé au scan${e.promo.days?`, valable ${e.promo.days} jour${e.promo.days>1?'s':''}`:''}</small></span></div>`:''}
+      </div></div>
+    ${days.length?`<div class="sect" id="planning"><h2>Planning</h2><p class="sub">Les cours et les pauses, heure par heure.</p>
+      ${days.length>1?`<div class="dtabs" role="tablist">${days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-selected="${i===day}">${esc(EV.fmtD(d,{weekday:'long'}))}<small>${esc(EV.fmtD(d,{day:'numeric',month:'long'}))}</small></button>`).join('')}</div>`:''}
+      <div class="tl">${e.plan.filter(p=>p.date===days[day]).map(p=>`<div class="sl${p.kind==='pause'?' pause':p.kind==='open'?' open':''}"><time>${esc(EV.fmtH(p.start))}${p.end?`<small>→ ${esc(EV.fmtH(p.end))}</small>`:''}</time><div><strong>${esc(p.title||(p.kind==='pause'?'Pause':p.kind==='open'?'Ouverture des portes':'Cours'))}</strong>${p.coach&&p.kind==='cours'?`<span>avec ${esc(p.coach)}</span>`:''}</div></div>`).join('')}</div></div>`:''}
+    ${e.tariffs.length?`<div class="sect" id="tarifs"><h2>Tarifs</h2><p class="sub">Un billet par personne, à son nom.</p><div class="tfs">${e.tariffs.map(t=>`<div class="tf${t===best?' best':''}"><b>${esc(EV.KINDS[t.kind])}</b><strong>${esc(t.label||EV.KINDS[t.kind])}</strong>${t.desc?`<p>${esc(t.desc)}</p>`:''}<span class="p">${eur(t.price)}</span></div>`).join('')}</div></div>`:''}
+    ${mapHtml(e)}
+    <div class="sect" id="book"><h2>Réserver</h2>${open?(l>0?bookHtml(e,maxN):'<div class="closed">Cet événement est complet.</div>')
+      :`<div class="closed">${ended?'Cet événement est terminé.':e.status==='soon'?'La billetterie ouvre bientôt. Clique sur « Je suis intéressé·e » pour être prévenu·e.':'La billetterie n\'est pas encore ouverte.'}</div>`}</div>
+  </div></section>`;
+  if(open&&l>0)drawTickets()}
+function bookHtml(e,maxN){return `<form class="bk" id="bf" novalidate><div class="book"><div class="qty"><span style="font:700 16px Montserrat">Nombre de billets</span><div class="step"><button type="button" id="qm" aria-label="Un billet de moins">−</button><output id="qn">${n}</output><button type="button" id="qp" aria-label="Un billet de plus">+</button></div><span class="muted" style="font-size:13px">${maxN} max. par commande</span></div>
+    <div id="tks"></div><label class="cg"><input type="checkbox" id="cgv"> J'accepte les <a href="cgv.html" style="text-decoration:underline">conditions générales de vente</a>. Les billets sont nominatifs.</label></div>
+    <aside class="sum"><h3>Ta commande</h3><ul id="sumL"></ul><div class="t"><span>Total</span><b id="tt">0,00 €</b></div><button class="btn fill" type="submit" id="pay">Payer et recevoir mes billets</button>
+    <p class="berr" id="berr" role="alert"></p><p class="note">Paiement simulé dans cette version du site. Tes billets (avec QR code) arrivent dans ton espace personnel.</p></aside></form>`}
+const keep=()=>[...root.querySelectorAll('.tk')].map(b=>Object.fromEntries([...b.querySelectorAll('[data-f]')].map(i=>[i.dataset.f,i.value])));
+function drawTickets(){const e=cur,box=document.getElementById('tks');if(!box)return;const old=keep(),a=VYBZ.acct||{};
+  box.innerHTML=Array.from({length:n},(_,i)=>{const o=old[i]||(i===0?{first:a.firstName||'',last:a.lastName||'',email:a.email||''}:{}),t=e.tariffs.find(x=>x.id===o.tariff)||e.tariffs[0],sl=EV.slots(e,t);
+    return `<div class="tk" data-i="${i}"><h4><i>${i+1}</i>Billet ${i+1}<span data-pr>${eur(t.price)}</span></h4>
+    <div class="r4"><div class="field"><label for="tt${i}">Tarif *</label><select id="tt${i}" data-f="tariff">${e.tariffs.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?' selected':''}>${esc(x.label||EV.KINDS[x.kind])} · ${eur(x.price)}</option>`).join('')}</select></div>
+    ${sl.length?`<div class="field"><label for="ts${i}">${t.kind==='day'?'Jour':t.kind==='half'?'Demi-journée':'Cours'} *</label><select id="ts${i}" data-f="slot">${sl.map(s=>`<option value="${esc(s.v)}"${s.v===o.slot?' selected':''}>${esc(s.l)}</option>`).join('')}</select></div>`:'<div></div>'}
+    <div class="field"><label for="tf${i}">Prénom *</label><input id="tf${i}" data-f="first" autocomplete="${i?'off':'given-name'}" maxlength="50" value="${esc(o.first||'')}"></div>
+    <div class="field"><label for="tl${i}">Nom *</label><input id="tl${i}" data-f="last" autocomplete="${i?'off':'family-name'}" maxlength="50" value="${esc(o.last||'')}"></div>
+    <div class="field"><label for="tp${i}">Téléphone *</label><input id="tp${i}" data-f="phone" type="tel" autocomplete="${i?'off':'tel'}" maxlength="20" value="${esc(o.phone||'')}"></div>
+    <div class="field"><label for="te${i}">E-mail *</label><input id="te${i}" data-f="email" type="email" autocomplete="${i?'off':'email'}" maxlength="120" value="${esc(o.email||'')}"></div></div></div>`}).join('');
+  box.querySelectorAll('.tk').forEach(b=>{const i=b.dataset.i;VYBZ.fmtInputs(b,{['#tf'+i]:VYBZ.fmtFirst,['#tl'+i]:VYBZ.fmtLast,['#te'+i]:VYBZ.fmtMail})});
+  const maxN=Math.max(0,Math.min(e.maxPer,EV.left(e,SOLD)));document.getElementById('qn').textContent=n;document.getElementById('qm').disabled=n<=1;document.getElementById('qp').disabled=n>=maxN;total()}
+function total(){const e=cur,T=keep(),L=T.map((o,i)=>{const t=e.tariffs.find(x=>x.id===o.tariff)||e.tariffs[0];return{t,o,i}});const sum=L.reduce((s,x)=>s+x.t.price,0);
+  const el=document.getElementById('tt');if(el)el.textContent=eur(sum);
+  const ul=document.getElementById('sumL');if(ul)ul.innerHTML=L.map(({t,o,i})=>`<li><span>${esc(o.first||'Billet '+(i+1))} · ${esc(t.label||EV.KINDS[t.kind])}</span><b>${eur(t.price)}</b></li>`).join('');
+  root.querySelectorAll('.tk').forEach(b=>{const t=e.tariffs.find(x=>x.id===b.querySelector('[data-f=tariff]').value);if(t)b.querySelector('[data-pr]').textContent=eur(t.price)})}
+const SECT=['book','infos','planning','tarifs','lieu'];
+function route(){if(!live||!EV)return;const id=decodeURIComponent(location.hash.slice(1));if(SECT.includes(id)&&cur)return;const e=id&&visible().find(x=>x.id===id);
+  if(e){if(!cur||cur.id!==e.id){n=1;day=0;scrollTo(0,0)}detail(e)}else{if(cur)scrollTo(0,0);list()}}
+root.addEventListener('click',async ev=>{const g=ev.target.closest('[data-go]');if(g){ev.preventDefault();document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth'});return}
+  const d=ev.target.closest('[data-day]');if(d){day=+d.dataset.day;const y=scrollY;detail(cur);scrollTo(0,y);return}
+  if(ev.target.closest('#qm')){n=Math.max(1,n-1);drawTickets();return}
+  if(ev.target.closest('#qp')){n++;drawTickets();return}
+  if(ev.target.closest('#int')){const e=cur;VYBZ.needAcct('Il te faut un compte pour suivre un événement.',()=>toggleInt(e))}});
+root.addEventListener('change',ev=>{if(ev.target.dataset.f==='tariff')drawTickets()});
+async function toggleInt(e){if(!db||!uid){VYBZ.toast('Indisponible dans cette version du site.');return}const ref=db.doc('evint/'+uid);
+  try{const s=await ref.get(),c=s.exists&&s.data().ev&&typeof s.data().ev==='object'?{...s.data().ev}:{};const a=VYBZ.acct||{};
+    if(c[e.id])delete c[e.id];else c[e.id]={at:new Date().toISOString(),first:a.firstName||'',last:a.lastName||'',email:a.email||''};
+    await ref.set({ev:c});INT=c;VYBZ.toast(INT[e.id]?'C\'est noté, tu seras prévenu·e pour '+esc(e.name):'Tu ne suis plus '+esc(e.name));const y=scrollY;detail(e);scrollTo(0,y)}catch{VYBZ.toast('Ça n\'a pas marché, réessaie.')}}
+root.addEventListener('submit',async ev=>{if(ev.target.id!=='bf')return;ev.preventDefault();const e=cur,err=document.getElementById('berr'),pay=document.getElementById('pay');
+  if(!VYBZ.acct){VYBZ.needAcct('Il te faut un compte pour acheter des billets et les retrouver dans ton espace.',()=>pay.click());return}
+  const T=keep();for(let i=0;i<T.length;i++){const o=T[i];if(!o.first.trim()||!o.last.trim()){err.textContent=`Billet ${i+1} : indique le prénom et le nom.`;return}
+    if(!/^[+\d][\d\s.\-]{7,}$/.test(o.phone.trim())){err.textContent=`Billet ${i+1} : numéro de téléphone invalide.`;return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email.trim())){err.textContent=`Billet ${i+1} : adresse e-mail invalide.`;return}}
+  if(!document.getElementById('cgv').checked){err.textContent='Coche la case pour accepter les conditions.';return}
+  if(!db||!uid){err.textContent='La billetterie en ligne n\'est pas disponible dans cette version du site.';return}
+  pay.disabled=true;err.textContent='';
+  try{SOLD=await EV.sold(db);if(EV.left(e,SOLD)<T.length){err.textContent='Il ne reste pas assez de places.';pay.disabled=false;return}
+    const at=new Date().toISOString(),order='BIL-'+Date.now().toString(36).toUpperCase();
+    const tks=T.map(o=>{const t=e.tariffs.find(x=>x.id===o.tariff)||e.tariffs[0];return{id:'TK-'+EV.uid8(8),order,eventId:e.id,eventName:e.name,tariffId:t.id,tariffLabel:t.label||EV.KINDS[t.kind],kind:t.kind,slot:EV.slots(e,t).length?o.slot:'',price:t.price,
+      first:VYBZ.fmtFirst(o.first.trim()),last:VYBZ.fmtLast(o.last.trim()),phone:o.phone.trim(),email:VYBZ.fmtMail(o.email),at,promoCode:e.promo.on&&e.promo.value?'EVT-'+EV.uid8(7):'',status:'payé (simulé)'}});
+    const tr=db.doc('tickets/'+uid),ts=await tr.get(),prev=ts.exists&&Array.isArray(ts.data().tickets)?ts.data().tickets:[];
+    await tr.set({tickets:[...prev,...tks]});
+    const sr=db.doc('evsales/'+uid),ss=await sr.get(),m=ss.exists&&ss.data().ev&&typeof ss.data().ev==='object'?{...ss.data().ev}:{};m[e.id]=(+m[e.id]||0)+tks.length;await sr.set({ev:m});
+    VYBZ.toast(`${tks.length} billet${tks.length>1?'s':''} réservé${tks.length>1?'s':''} !`);VYBZ.go('compte.html#billets')}
+  catch(er){err.textContent=er&&er.code==='invalid_argument'?'Ton compte n\'a pas les droits pour réserver ici.':'La réservation n\'a pas pu être enregistrée. Réessaie.';pay.disabled=false}});
+root.addEventListener('input',ev=>{if(ev.target.dataset.f)total()});
+window.addEventListener('hashchange',route);
+VYBZ.onLeave(()=>{live=false;window.removeEventListener('hashchange',route)});
+(async()=>{try{await VYBZ.lib('assets/ev.js')}catch{root.innerHTML='<section class="evtop"><div class="wrap"><div class="empty">Impossible de charger les événements.</div></div></section>';return}EV=window.EV;
+  const [d,u]=await Promise.all([VYBZ.dbP,VYBZ.userP]);db=d;try{uid=u&&await u.id()}catch{}
+  if(!db){EVS=[];route();return}
+  SOLD=await EV.sold(db);
+  if(uid)db.doc('evint/'+uid).get().then(s=>{INT=s.exists&&s.data().ev&&typeof s.data().ev==='object'?s.data().ev:{};if(cur){const y=scrollY;detail(cur);scrollTo(0,y)}}).catch(()=>{});
+  db.collection('events').onSnapshot(s=>{EVS=s.docs.map(x=>EV.norm(x.id,x.data())).sort((a,b)=>(a.dates[0]||'9').localeCompare(b.dates[0]||'9'));
+    if(cur&&document.getElementById('bf')){const nx=EVS.find(x=>x.id===cur.id);if(nx)cur=nx;return}route()},()=>{EVS=[];route()})})();
+}
+</script>
+</body>
+</html>

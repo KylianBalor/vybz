@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYBZ Studio</title>
+<meta name="claude:search" content="Site de VYBZ, studio de mix musicaux pour le fitness et le freestyle : dernières sorties, mix personnalisés, newsletter. Look sombre et énergique, violet et lavande, typographie Poppins massive, égaliseur animé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,800;0,900;1,900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style data-pg>
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:clamp(30px,4vw,56px) 0 clamp(36px,4.5vw,60px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.tag{font:600 14px/1 Montserrat,sans-serif;color:var(--lav);display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(146,114,232,.1)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px rgba(146,114,232,.3);animation:pulse 1.4s infinite}
+.big{font:italic 900 clamp(88px,15vw,196px)/.86 Poppins,sans-serif;color:var(--v);letter-spacing:-.06em;margin:22px 0 18px;text-shadow:0 18px 60px rgba(146,114,232,.35)}
+.hero h1{font-size:clamp(30px,3.6vw,46px);margin-bottom:16px}
+.hero .lead{margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.stats div{font:500 14px Montserrat;color:var(--mute)}
+.stats strong{display:block;font:800 28px/1.1 Poppins;color:var(--ink)}
+/* Espacements de l'accueil, plus serrés */
+.band{padding:clamp(26px,3.2vw,48px) 0}
+#news{margin-top:clamp(8px,2vw,24px)}
+/* Un mix créé pour toi */
+.custom{background:none;color:var(--ink)}
+.cbox{position:relative;overflow:hidden;isolation:isolate;border-radius:40px;padding:clamp(26px,4.5vw,60px);background:radial-gradient(90% 120% at 0% 0%,rgba(146,114,232,.42),transparent 55%),radial-gradient(70% 90% at 100% 100%,rgba(223,211,251,.16),transparent 60%),linear-gradient(160deg,#1d1a4a,#121735 60%,#0e1328);border:1px solid rgba(146,114,232,.35)}
+.cglow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(circle at 100% 0%,transparent 0 46px,rgba(223,211,251,.05) 46px 47px)}
+.custom .kicker{color:var(--lav)}.custom .lead{color:#c9c6dc}
+.chead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.chead h2{font-size:clamp(34px,4.6vw,58px);line-height:1}.chead h2 em{font-style:italic;background:linear-gradient(90deg,#9272E8,#DFD3FB);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.chead .lead{margin-top:14px;max-width:52ch}
+.csteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.csteps li{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(223,211,251,.12);font:600 14px Montserrat;color:#e7e2fb}
+.csteps b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--v);color:#fff;font:800 14px Poppins}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.off{position:relative;display:flex;flex-direction:column;gap:10px;color:var(--ink);border-radius:28px;padding:28px 26px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(223,211,251,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.off:hover{transform:translateY(-6px);border-color:rgba(146,114,232,.7);box-shadow:0 30px 60px -30px rgba(146,114,232,.7)}
+.off .ok2{font:700 12px Montserrat;color:var(--lav);letter-spacing:.04em}
+.off h3{font:italic 900 34px/1 Poppins;letter-spacing:-.03em;text-transform:uppercase}
+.off p{color:#b9b5cf;font-size:15px}
+.off ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:9px;font:600 14px Montserrat}
+.off li{display:flex;gap:10px;align-items:center}.off li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(146,114,232,.25);color:var(--lav);font-size:12px}
+.ofoot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(223,211,251,.12)}
+.off strong{font:900 30px Poppins;letter-spacing:-.02em}
+.off .go{font:700 14px Montserrat;color:var(--lav);display:inline-flex;gap:6px;align-items:center}.off .go i{font-style:normal;transition:transform .25s}.off:hover .go i{transform:translateX(4px)}
+.off.hot{background:linear-gradient(165deg,#9272E8,#6a4bd8 55%,#3d2f99);border-color:rgba(223,211,251,.5);box-shadow:0 40px 80px -40px rgba(146,114,232,.95);transform:translateY(-10px)}
+.off.hot:hover{transform:translateY(-16px)}
+.off.hot p{color:#efeaff}.off.hot .ok2{color:#fff}.off.hot li::before{background:#fff;color:var(--v2)}.off.hot .go{color:#fff}.off.hot .ofoot{border-color:rgba(255,255,255,.25)}
+.off .tag{position:absolute;top:-13px;right:22px;background:#fff;color:var(--v2);font:800 12px Montserrat;padding:7px 14px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+@media (max-width:900px){.chead{grid-template-columns:1fr}.offers{grid-template-columns:1fr}.off.hot,.off.hot:hover{transform:none}}
+/* Slogan */
+.slogan{position:relative;overflow:hidden;text-align:center;padding:clamp(34px,4.5vw,64px) 0}
+@keyframes slr{to{transform:translateX(-50%)}}
+.slogan .wrap{position:relative;z-index:1}
+.sleq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:46px;margin-bottom:22px}
+.sleq i{width:5px;height:var(--h);border-radius:3px;background:linear-gradient(180deg,#DFD3FB,#9272E8);opacity:.85;transform-origin:bottom;animation:sleq 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1)}
+@keyframes sleq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.slogan h2{font:italic 900 clamp(40px,7.6vw,104px)/.95 Poppins;letter-spacing:-.05em}
+.slogan h2 em{font-style:inherit;background:linear-gradient(90deg,#9272E8,#DFD3FB 60%,#9272E8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.sltags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.sltags span{font:800 12px Montserrat;letter-spacing:.16em;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1px solid rgba(146,114,232,.45);background:rgba(146,114,232,.1);color:var(--lav)}
+@media (prefers-reduced-motion:reduce){.slbg div,.sleq i{animation:none}}
+/* Ambassadeurs & partenaires */
+.comm h2 em{color:var(--v);font-style:italic}
+.hteam{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.hm{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.hm:hover{border-color:var(--v);transform:translateY(-2px)}
+.hm .av{width:52px;height:52px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#9272E8,#DFD3FB,#17213C,#9272E8);flex:none}
+.hm .av span,.hm .av img{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#17213C;font:800 17px Poppins;color:#DFD3FB;border:2px solid var(--card)}
+.hm strong{display:block;font:800 15px Poppins;line-height:1.2}.hm small{color:var(--mute);font:500 12px Montserrat}
+.hpart{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.hp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:130px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-align:center;transition:border-color .2s,transform .2s}
+.hp:hover{border-color:var(--v);transform:translateY(-3px)}
+.hp img{max-width:120px;max-height:56px;object-fit:contain}
+.hp b{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(146,114,232,.18);color:var(--lav);font:800 20px Poppins}
+.hp strong{font:700 14px Montserrat}
+/* Carrousel des sorties */
+.car{--n:4;--gap:24px;overflow:hidden;padding:12px 4px 8px;margin:-12px -4px 0;touch-action:pan-y;user-select:none}
+.ctrack{display:flex;gap:var(--gap);transition:transform .75s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.ctrack.still{transition:none}
+.ctrack>*{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));min-width:0}
+.ctrack img{-webkit-user-drag:none}
+.cdots{display:flex;justify-content:center;gap:8px;margin-top:18px;min-height:8px}
+.cdots i{width:8px;height:8px;border-radius:999px;background:rgba(223,211,251,.25);transition:width .4s,background .4s}
+.cdots i.on{width:26px;background:var(--v)}
+.arrows button{display:grid;place-items:center}
+.arrows button:disabled,.arrows button:disabled:hover{opacity:.35;cursor:default;background:var(--card);border-color:var(--line)}
+@media (max-width:600px){.car{--gap:14px}}
+/* Lecteur du hero : cadre en verre, cover teintée, barres de son, forme d'onde */
+@property --mx{syntax:'<percentage>';inherits:true;initial-value:18%}
+@property --my{syntax:'<percentage>';inherits:true;initial-value:0%}
+.stage{position:relative;isolation:isolate;transition:--mx .5s,--my .5s}
+.halo{--beat:0;position:absolute;inset:-16% -14%;z-index:-2;pointer-events:none;background:radial-gradient(closest-side,rgba(146,114,232,.62),rgba(146,114,232,.2) 58%,transparent 74%);filter:blur(28px);opacity:calc(.5 + var(--beat)*.5);transform:scale(calc(.97 + var(--beat)*.07))}
+.stage:not(.playing) .halo{transition:opacity .9s,transform .9s}
+.deck>*{position:absolute;inset:0;z-index:-1;border-radius:34px;pointer-events:none;transform:translate(calc(var(--px,0)*var(--k)),calc(var(--py,0)*var(--k))) rotate(var(--r)) translate(var(--x),var(--y));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.deck>:first-child{background:linear-gradient(160deg,rgba(146,114,232,.5),rgba(106,75,216,.14));border:1px solid rgba(223,211,251,.16);--r:-5deg;--x:-14px;--y:4px;--k:-10px}
+.deck>:last-child{background:linear-gradient(200deg,rgba(223,211,251,.15),rgba(223,211,251,.03));border:1px solid rgba(223,211,251,.1);--r:4.5deg;--x:14px;--y:8px;--k:-18px}
+.stage.playing .deck>:first-child{--r:-7.5deg;--x:-22px}
+.stage.playing .deck>:last-child{--r:7deg;--x:22px}
+/* Cartes des mix suivants : cliquables, elles passent devant */
+.deck .dk{pointer-events:auto;cursor:pointer;background:none;border:0}
+.deck .dk>.frame{position:absolute;inset:0;filter:brightness(.82);transition:filter .4s}
+.deck .dk:hover>.frame,.deck .dk:focus-visible>.frame{filter:none}
+.deck .dk .peq{display:none}
+.deck .dk:first-child{--r:-7deg;--x:-34px;--y:6px}
+.deck .dk:last-child{--r:6.5deg;--x:34px;--y:12px}
+.stage.playing .deck .dk:first-child{--r:-9deg;--x:-42px}
+.stage.playing .deck .dk:last-child{--r:8.5deg;--x:42px}
+.deck .dk:first-child:hover,.deck .dk:first-child:focus-visible{--r:-10deg;--x:-58px}
+.deck .dk:last-child:hover,.deck .dk:last-child:focus-visible{--r:9.5deg;--x:58px}
+.deck .dk:focus-visible{outline:2px solid var(--lav);outline-offset:3px;border-radius:34px}
+.frame.ghost{position:absolute;inset:0;z-index:0;pointer-events:none}
+.stage.swapping>.frame:not(.ghost){z-index:1}
+.stage.swapping>.frame,.stage.swapping .deck>*{will-change:transform}
+.stage.swapping .deck .dk{pointer-events:none}
+@media (max-width:600px){.deck .dk:first-child{--x:-22px}.deck .dk:last-child{--x:22px}.stage.playing .deck .dk:first-child{--x:-26px}.stage.playing .deck .dk:last-child{--x:26px}}
+.frame{position:relative;padding:14px 14px 12px;border-radius:34px;background:linear-gradient(165deg,#2c2463 0%,#1a1d42 42%,#10142b 100%);box-shadow:0 50px 100px -50px rgba(146,114,232,.9),0 30px 60px -30px rgba(0,0,0,.7)}
+.frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,rgba(223,211,251,.8),rgba(146,114,232,.4) 28%,rgba(146,114,232,.06) 55%,rgba(223,211,251,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.sart{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#9272E8 0%,#6a4bd8 55%,#2a2560 100%);box-shadow:0 24px 50px -24px rgba(0,0,0,.85)}
+.sart::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(160deg,#9272E8,#3a2f86 60%,#17213C);mix-blend-mode:color;opacity:.34;transition:opacity .5s}
+.sart::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 70% at 0% 0%,rgba(146,114,232,.36),transparent 60%)}
+.sart:hover::before{opacity:.14}
+/* Bandeau promo */
+.scov{position:absolute;inset:0}.scov a{display:block;height:100%}.scov .cover{height:100%;aspect-ratio:auto;border-radius:0}
+.scov .cover img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stage:hover .scov .cover img,.stage.playing .scov .cover img{transform:scale(1.035) translate(calc(var(--px,0)*-.9%),calc(var(--py,0)*-.9%))}
+.scov .cover .ribbon{display:none}
+.scov .cover:not(.isfin) .art em{display:block;top:24px;left:24px;font-size:12px}
+.scov .cover:not(.isfin) .art b{bottom:auto;top:56px;left:24px}
+.sart:has(.isfin)::before,.sart:has(.isfin)::after{display:none}
+.sheen{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.3);background:radial-gradient(55% 45% at var(--mx,18%) var(--my,0%),rgba(255,255,255,.2),transparent 70%)}
+.sbadge{position:absolute;top:18px;right:18px;z-index:5;font:700 12px/1 Montserrat,sans-serif;color:#fff;padding:9px 13px;border-radius:999px;background:rgba(11,15,29,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}
+.now{padding:16px 8px 8px}
+.glow{position:absolute;width:620px;height:620px;border-radius:50%;background:var(--v);filter:blur(160px);opacity:.22;right:-220px;top:-200px;pointer-events:none}
+
+/* CUSTOM */
+.cgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:start}
+input[type=range]{width:100%;accent-color:var(--v);height:28px}
+
+/* BRAND */
+.brand .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.poster{position:relative;aspect-ratio:5/4;border-radius:36px;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:radial-gradient(80% 80% at 50% 110%,rgba(146,114,232,.55),transparent 70%),linear-gradient(160deg,#211d55,#0f1430);border:1px solid rgba(146,114,232,.35);box-shadow:0 50px 100px -60px rgba(146,114,232,.9)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.rings{position:absolute;inset:0;z-index:0;background:repeating-radial-gradient(circle at 50% 115%,transparent 0 30px,rgba(146,114,232,.35) 31px 33px);mask:radial-gradient(circle at 50% 100%,#000 30%,transparent 80%);-webkit-mask:radial-gradient(circle at 50% 100%,#000 30%,transparent 80%)}
+.poster .word{position:relative;z-index:1;font-size:clamp(80px,11vw,150px);background:linear-gradient(180deg,#fff,#DFD3FB 45%,#9272E8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 20px 40px rgba(146,114,232,.5))}
+.pchip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(11,15,29,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(223,211,251,.22);font:700 13px Montserrat;color:#e7e2fb;white-space:nowrap}
+.pchip b{font:900 16px Poppins;color:#fff}.pchip i{width:8px;height:8px;border-radius:50%;background:#8ef0b8;box-shadow:0 0 0 4px rgba(142,240,184,.2)}
+.pchip.c1{top:9%;left:7%}.pchip.c2{top:22%;right:7%}.pchip.c3{bottom:9%;left:50%;transform:translateX(-50%)}
+.brand h2{font-size:clamp(34px,4.6vw,58px);line-height:1}.brand h2 em{display:block;font-style:italic;background:linear-gradient(90deg,#9272E8,#DFD3FB);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.brand .lead{margin:20px 0 24px}
+.pillars{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
+.pillars li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.pillars li:hover{border-color:rgba(146,114,232,.6);transform:translateX(4px)}
+.pillars span{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(146,114,232,.18);color:var(--lav)}
+.pillars strong{display:block;font:800 16px Poppins}.pillars small{color:var(--mute);font-size:14px}
+@media (max-width:600px){.pchip{font-size:11px;padding:8px 11px}.pchip b{font-size:13px}}
+
+/* NEWS */
+.ok{margin-top:12px;font:600 14px Montserrat;min-height:20px}
+
+/* HELP */
+.help{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+.hcard:hover{border-color:var(--v)}
+.hcard .ic{width:52px;height:52px;border-radius:16px;background:rgba(146,114,232,.18);color:var(--lav);display:grid;place-items:center;font:800 24px Poppins}
+.hcard p{color:var(--mute)}
+.hcard a{margin-top:auto;font:700 15px Montserrat;color:var(--lav)}
+
+
+@media (max-width:960px){.hero .wrap,.cgrid,.brand .wrap,.news{grid-template-columns:1fr}.stage{max-width:520px;margin:0 auto;width:100%}}
+@media (max-width:760px){.help{grid-template-columns:1fr}}
+@media (max-width:600px){.ctas .btn{flex:1 1 100%}.frame{padding:10px 10px 8px;border-radius:28px}.deck>*{border-radius:28px}.sart{border-radius:20px}.now{padding:14px 6px 8px}.sbadge{top:14px;right:14px}.stats{gap:20px}}
+/* Newsletter */
+.nl{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,60px);align-items:center;background:radial-gradient(120% 140% at 100% 0%,rgba(146,114,232,.45),transparent 55%),var(--card);border:1px solid rgba(146,114,232,.35);border-radius:36px;padding:clamp(28px,5vw,64px)}
+.nl h2{font-size:clamp(34px,4.6vw,58px);line-height:1;margin-top:6px}.nl h2 em{color:var(--v);font-style:italic}
+.nl .lead{margin-top:14px;max-width:46ch}
+.nlf{display:flex;align-items:center;gap:6px;margin-top:28px;max-width:520px;padding:6px;border-radius:999px;background:var(--bg);border:1px solid var(--line);transition:border-color .2s}
+.nlf:focus-within{border-color:var(--v)}
+.nlf input{flex:1;min-width:0;min-height:48px;border:0;background:none;color:var(--ink);padding:0 18px;font:16px Poppins;outline:none}
+.nlf .btn{min-height:48px;white-space:nowrap}
+.nlok{min-height:22px;margin-top:10px;font:600 14px Montserrat;color:#8ef0b8}.nlok.bad{color:#ffb3bd}
+.nlp{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font:600 13px Montserrat;color:var(--mute)}
+.nlp li::before{content:"✓";color:var(--v);margin-right:6px;font-weight:800}
+.nlv{display:grid;place-items:center}
+.gift{position:relative;width:min(280px,100%);aspect-ratio:1;border-radius:28px;transform:rotate(6deg);background:radial-gradient(circle at 72% 26%,#DFD3FB 0 17%,transparent 17.5%),repeating-radial-gradient(circle at 72% 26%,transparent 0 16px,rgba(255,255,255,.08) 17px 18px),linear-gradient(150deg,#9272E8,#5b3fc4 60%,#17213C);box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset;overflow:hidden}
+.gift .gt{position:absolute;left:20px;top:18px;font:700 11px Montserrat;color:#fff;opacity:.85}
+.gift b{position:absolute;left:20px;bottom:64px;font:italic 900 46px/.9 Poppins;color:#fff;letter-spacing:-.04em}
+.geq{position:absolute;left:20px;right:20px;bottom:18px;height:34px;display:flex;align-items:flex-end;gap:4px}
+.geq i{flex:1;height:100%;background:rgba(255,255,255,.75);border-radius:3px 3px 0 0;transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+.geq i:nth-child(3n){animation-duration:.7s}.geq i:nth-child(4n+1){animation-duration:1.3s}.geq i:nth-child(5n+2){animation-delay:-.4s}
+@media (max-width:860px){.nl{grid-template-columns:1fr}.nlv{display:none}}
+@media (max-width:480px){.nlf{flex-direction:column;align-items:stretch;border-radius:24px}.nlf input{min-height:46px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>MUSIC - FITNESS - FREESTYLE</span>
+      <div class="big">VYBZ</div>
+      <h1>Des mix qui donnent du rythme à ton mouvement.</h1>
+      <p class="lead">Des mix fitness, des finaux d'exception et des créations personnalisées pensés pour celles et ceux qui vivent le mouvement en musique.</p>
+      <div class="ctas">
+        <a href="boutique.html" class="btn fill">Découvrir les mix <span aria-hidden="true">→</span></a>
+        <a href="custom-mix.html" class="btn ghost">Créer mon mix</a>
+      </div>
+      <div class="stats">
+        <div><strong>100%</strong>personnalisé</div>
+        <div><strong>60 min</strong>de mix max</div>
+        <div><strong>HD</strong>qualité pro</div>
+      </div>
+    </div>
+    <div class="stage noext" id="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="deck" id="deck"><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+      <div class="frame">
+        <div class="sart">
+          <div class="scov" id="scov"></div>
+          <div class="peq" id="eq" aria-hidden="true"></div>
+          <div class="sheen" aria-hidden="true"></div>
+          <span class="sbadge" id="sbadge" hidden></span>
+        </div>
+        <div class="now" id="now"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band" id="sorties">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="kicker">Boutique</div>
+        <h2>Dernières sorties</h2>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <a href="boutique.html" class="btn ghost">Voir toute la boutique</a>
+        <div class="arrows">
+          <button id="prev" type="button" aria-label="Mix précédents"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button id="next" type="button" aria-label="Mix suivants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="car" id="car"><div class="ctrack" id="rail"></div></div>
+    <div class="cdots" id="cdots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band custom" id="custom">
+  <div class="wrap">
+    <div class="cbox rv">
+      <div class="cglow" aria-hidden="true"></div>
+      <div class="chead">
+        <div>
+          <div class="kicker">Mix fitness personnalisé · VYBZ ORIGINAL</div>
+          <h2>Un mix créé <em>pour toi</em></h2>
+          <p class="lead">Tu choisis tes musiques, ton ambiance et la durée de ta séance : on crée un mix 100 % unique, mixé et masterisé pour tes cours.</p>
+        </div>
+        <ol class="csteps">
+          <li><b>1</b><span>Tu choisis tes sons et ton ambiance</span></li>
+          <li><b>2</b><span>On mixe et on masterise</span></li>
+          <li><b>3</b><span>Tu reçois ton mix prêt à l'emploi</span></li>
+        </ol>
+      </div>
+      <div class="offers">
+        <a class="off" href="custom-mix.html"><span class="ok2">01 · L'essentiel</span><h3>Original</h3><p>Ton propre mix, jusqu'à 1 heure, avec la cover offerte.</p><ul><li>Jusqu'à 1 h de mix</li><li>Cover offerte</li></ul><div class="ofoot"><strong>149,90 €</strong><span class="go">Choisir <i aria-hidden="true">→</i></span></div></a>
+        <a class="off hot" href="custom-mix.html"><span class="tag">Le plus complet</span><span class="ok2">02 · Signature</span><h3>Signature</h3><p>Ton mix et des finaux personnalisés pour finir chaque séance en beauté.</p><ul><li>Jusqu'à 1 h de mix</li><li>3 finaux personnalisables</li><li>1 mix de la boutique offert</li></ul><div class="ofoot"><strong>179,90 €</strong><span class="go">Choisir <i aria-hidden="true">→</i></span></div></a>
+        <a class="off" href="custom-mix.html"><span class="ok2">03 · Sans limite</span><h3>Premium</h3><p>L'expérience complète, enrichie de 5 finaux et de 2 mix offerts.</p><ul><li>Jusqu'à 1 h de mix</li><li>5 finaux personnalisables</li><li>2 mix de la boutique offerts</li></ul><div class="ofoot"><strong>199,90 €</strong><span class="go">Choisir <i aria-hidden="true">→</i></span></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band brand" id="marque">
+  <div class="wrap">
+    <div class="poster rv">
+      <div class="rings" aria-hidden="true"></div>
+      <img src="https://static.wixstatic.com/media/6c73aa_36908be40d1442a4aaccdbcf8b22b9ad~mv2.jpg/v1/fill/w_1200,h_960,al_c,q_85/brand.jpg" alt="Univers VYBZ" onerror="this.remove()">
+      <span class="word">VYBZ</span>
+      <span class="pchip c3"><i aria-hidden="true"></i>Mixé &amp; masterisé</span>
+    </div>
+    <div class="rv">
+      <div class="kicker">La marque</div>
+      <h2>VYBZ, <em>plus qu'une marque</em></h2>
+      <p class="lead">VYBZ crée des mix pensés par et pour les coachs : des enchaînements sans coupure, une énergie qui monte au bon moment et des sons qui font vibrer chaque séance.</p>
+      <ul class="pillars">
+        <li><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><div><strong>Par des coachs</strong><small>Chaque mix est testé en cours avant sa sortie.</small></div></li>
+        <li><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg></span><div><strong>Une énergie construite</strong><small>Le tempo et l'intensité suivent ta séance.</small></div></li>
+        <li><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><div><strong>Qualité studio</strong><small>Mixé et masterisé, prêt à passer sur ta sono.</small></div></li>
+      </ul>
+      <a href="a-propos.html" class="btn fill">En savoir plus sur VYBZ <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band comm" id="communaute" hidden>
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="kicker">La communauté</div>
+        <h2>Ambassadeurs <em>&amp; partenaires</em></h2>
+        <p class="lead" style="margin-top:12px">Coachs, salles et marques qui font vivre la musique VYBZ.</p>
+      </div>
+      <a href="ambassadeurs.html" class="btn ghost">Découvrir la team <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hteam rv" id="hteam" hidden></div>
+    <div class="hpart rv" id="hpart" hidden></div>
+  </div>
+</section>
+
+<section class="wrap" id="news">
+  <div class="nl rv">
+    <div class="nlt">
+      <div class="kicker">Newsletter</div>
+      <h2>Reste dans le <em>rythme</em></h2>
+      <p class="lead">Un mix offert dès ton inscription, puis nos sorties et nos offres en avant-première.</p>
+      <form id="nf" class="nlf" novalidate>
+        <label for="mail" class="sr-only">Adresse e-mail</label>
+        <input id="mail" type="email" placeholder="ton@email.com" autocomplete="email" required>
+        <button class="btn fill" type="submit">Je m'inscris</button>
+      </form>
+      <p class="nlok" id="ok" role="status"></p>
+      <ul class="nlp"><li>Mix offert</li><li>Offres exclusives</li><li>Nouveautés en avant-première</li></ul>
+    </div>
+    <div class="nlv" aria-hidden="true">
+      <div class="gift"><span class="gt">VYBZ · OFFERT</span><b>TON<br>MIX</b><span class="geq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slogan">
+  <div class="wrap rv">
+    <div class="sleq" aria-hidden="true"><i style="--d:0.0s;--h:30%"></i><i style="--d:0.4s;--h:83%"></i><i style="--d:0.8s;--h:66%"></i><i style="--d:0.1s;--h:49%"></i><i style="--d:0.5s;--h:32%"></i><i style="--d:0.9s;--h:85%"></i><i style="--d:0.2s;--h:68%"></i><i style="--d:0.6s;--h:51%"></i><i style="--d:1.0s;--h:34%"></i><i style="--d:0.3s;--h:87%"></i><i style="--d:0.7s;--h:70%"></i><i style="--d:0.0s;--h:53%"></i><i style="--d:0.4s;--h:36%"></i><i style="--d:0.8s;--h:89%"></i><i style="--d:0.1s;--h:72%"></i><i style="--d:0.5s;--h:55%"></i><i style="--d:0.9s;--h:38%"></i><i style="--d:0.2s;--h:91%"></i><i style="--d:0.6s;--h:74%"></i><i style="--d:1.0s;--h:57%"></i><i style="--d:0.3s;--h:40%"></i><i style="--d:0.7s;--h:93%"></i><i style="--d:0.0s;--h:76%"></i><i style="--d:0.4s;--h:59%"></i><i style="--d:0.8s;--h:42%"></i><i style="--d:0.1s;--h:95%"></i><i style="--d:0.5s;--h:78%"></i><i style="--d:0.9s;--h:61%"></i></div>
+    <h2>La musique qui donne <em>le rythme.</em></h2>
+    <div class="sltags"><span>Fitness</span><span>Mix</span><span>Énergie</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="aide" style="margin-bottom:0">
+  <div class="help">
+    <div class="hcard rv">
+      <span class="ic">?</span>
+      <h3>Une question ?</h3>
+      <p>Trouvez rapidement la réponse dans notre FAQ.</p>
+      <a href="faq.html">Consulter la FAQ →</a>
+    </div>
+    <div class="hcard rv">
+      <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></span>
+      <h3>Besoin d'aide ?</h3>
+      <p>Une question sur une commande, un mix ou nos offres ? Notre équipe est là pour vous.</p>
+      <a href="contact.html">Nous contacter →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+{
+
+/* Dernières sorties : carrousel qui n'affiche que des cartes entières, défilement animé carte par carte */
+const rail=document.getElementById('rail'),car=document.getElementById('car'),dots=document.getElementById('cdots'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+let ci=0,cn=0;
+const per=()=>innerWidth<=600?1:innerWidth<=960?2:innerWidth<=1180?3:4;
+function lay(anim){const n=per(),max=Math.max(0,cn-n);ci=Math.min(Math.max(ci,0),max);car.style.setProperty('--n',n);
+  const c=rail.children[0];const w=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||24):0;
+  rail.classList.toggle('still',!anim);rail.style.transform=`translate3d(${-ci*w}px,0,0)`;
+  pv.disabled=ci<=0;nx.disabled=ci>=max;
+  dots.innerHTML=max>0?Array.from({length:max+1},(_,i)=>`<i class="${i===ci?'on':''}"></i>`).join(''):'';
+  [...rail.children].forEach((x,i)=>{const v=i>=ci&&i<ci+n;x.inert=!v;x.classList.toggle('out',!v)})}
+function go(d){const n=per(),max=Math.max(0,cn-n),to=Math.min(Math.max(ci+d,0),max);if(to===ci){car.animate([{transform:'none'},{transform:`translateX(${-d*14}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,.7,.4,1)'});return}
+  ci=to;lay(true);
+  if(!RM){const n2=per();[...rail.children].slice(ci,ci+n2).forEach((x,k)=>{const j=d>0?k:n2-1-k;x.animate([{transform:`translateX(${d*34}px)`},{transform:'none'}],{duration:620,delay:j*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}}
+VYBZ.ready(()=>{rail.innerHTML=VYBZ.list().filter(p=>p.status==='on'&&p.type!=='Final').slice(0,8).map(VYBZ.card).join('');cn=rail.children.length;lay(false)});
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
+addEventListener('resize',()=>lay(false));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+/* Glisser du doigt (ou de la souris) */
+let sx=null,sy=0,dx=0,base=0,drag=false;
+car.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;sx=e.clientX;sy=e.clientY;dx=0;drag=false;base=new DOMMatrix(getComputedStyle(rail).transform).m41});
+car.addEventListener('pointermove',e=>{if(sx===null)return;const mx=e.clientX-sx;if(!drag){if(Math.abs(mx)<8)return;if(Math.abs(e.clientY-sy)>Math.abs(mx)){sx=null;return}drag=true;try{car.setPointerCapture(e.pointerId)}catch{}rail.classList.add('still')}
+  dx=mx;const max=Math.max(0,cn-per()),edge=(ci<=0&&dx>0)||(ci>=max&&dx<0);rail.style.transform=`translate3d(${base+(edge?dx*.3:dx)}px,0,0)`});
+const end=()=>{if(sx===null)return;sx=null;if(!drag)return;const c=rail.children[0],w=c?c.getBoundingClientRect().width:300,k=Math.round(-dx/w)||(Math.abs(dx)>50?(dx<0?1:-1):0);
+  drag=false;rail.classList.remove('still');if(k)go(k);else lay(true)};
+car.addEventListener('pointerup',end);car.addEventListener('pointercancel',end);
+car.addEventListener('click',e=>{if(Math.abs(dx)>8){e.preventDefault();e.stopPropagation();dx=0}},true);
+
+const words=['MUSIC','FITNESS','FREESTYLE','MIX','ÉNERGIE','RYTHME'];
+document.getElementById('marq').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+/* Lecteur de l'accueil : automatiquement le dernier mix dont l'extrait a été envoyé. Le son passe par le lecteur du site : il continue sur les autres pages. */
+const g=id=>document.getElementById(id),stage=g('stage'),halo=stage.querySelector('.halo');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ui=null,uiKey='',L3=[],cur=0,busy=false;
+/* Les 3 dernières sorties (mêmes que le début du carrousel, sans les finaux) : une devant, les autres en cartes derrière */
+function hero(){const L=VYBZ.list().filter(p=>p.status==='on'&&p.type!=='Final');if(!L.length)return;
+  const pick=L.slice(0,3);
+  const k=pick.map(p=>[p.slug,p.name,p.img,p.rib,p.ext&&p.ext.chunks&&p.ext.chunks[0],p.ext&&p.ext.peaks&&p.ext.peaks.length].join('|')).join('~');if(k===uiKey)return;uiKey=k;
+  const was=L3[cur]&&L3[cur].slug;L3=pick;cur=Math.max(0,L3.findIndex(p=>p.slug===was));show()}
+let bui=[];
+function back(){const d=g('deck'),n=L3.length,o=[1,2].map(j=>n>j?L3[(cur+j)%n]:null);bui.forEach(u=>u.destroy());bui=[];
+  d.innerHTML=o.map((p,j)=>p?`<div class="dk" role="button" tabindex="0" data-k="${j+1}" aria-label="Passer à ${VYBZ.esc(p.name)}"><div class="frame" inert><div class="sart"><div class="scov">${VYBZ.cover(p,700)}</div><div class="sheen"></div>${p.rib?`<span class="sbadge">${VYBZ.esc(p.rib)}</span>`:''}</div><div class="now"></div></div></div>`:'<i aria-hidden="true"></i>').join('');
+  d.querySelectorAll('.dk').forEach(x=>{const p=L3[(cur+ +x.dataset.k)%n];bui.push(VYBZ.pui(x.querySelector('.now'),VYBZ.trackOf(p),{title:VYBZ.esc(p.name)}))})}
+function show(noBack){const p=L3[cur],t=VYBZ.trackOf(p);
+  g('scov').innerHTML=`<a href="produit.html#${VYBZ.esc(p.slug)}" tabindex="-1" aria-hidden="true">${VYBZ.cover(p,900)}</a>`;
+  const bd=g('sbadge');bd.textContent=p.rib||'';bd.hidden=!p.rib;
+  if(ui)ui.destroy();ui=VYBZ.pui(g('now'),t,{stage,eq:g('eq'),halo,title:`<a href="produit.html#${VYBZ.esc(p.slug)}">${VYBZ.esc(p.name)}</a>`});if(!noBack)back()}
+/* Échange : la carte cliquée passe devant, l'ancienne repart derrière */
+g('deck').addEventListener('click',e=>{const b=e.target.closest('.dk');if(!b||busy)return;swap(b)});
+g('deck').addEventListener('keydown',e=>{const b=e.target.closest('.dk');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busy)swap(b)}});
+function swap(b){
+  const j=+b.dataset.k,n=L3.length,fr=stage.querySelector(':scope>.frame:not(.ghost)'),s=VYBZ.player.state(),wasOn=s.playing&&s.track&&L3[cur].ext&&s.track.id===VYBZ.trackOf(L3[cur]).id;
+  if(RM){cur=(cur+j)%n;show();const nt=VYBZ.trackOf(L3[cur]);if(wasOn&&nt)VYBZ.player.play(nt);return}
+  const kids=[...g('deck').children],tFrom=getComputedStyle(b).transform,tr=kids.map(x=>getComputedStyle(x).transform);
+  /* copie de la carte de devant (canvas recopiés pour garder la forme d'onde) */
+  const ghost=fr.cloneNode(true);ghost.classList.add('ghost');ghost.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));ghost.setAttribute('aria-hidden','true');ghost.inert=true;
+  const c0=fr.querySelectorAll('canvas'),c1=ghost.querySelectorAll('canvas');c1.forEach((c,k)=>{try{c.getContext('2d').drawImage(c0[k],0,0)}catch{}});
+  stage.insertBefore(ghost,fr);
+  const old=cur;cur=(cur+j)%n;show(true);
+  const nt=VYBZ.trackOf(L3[cur]);if(wasOn&&nt)VYBZ.player.play(nt);
+  busy=true;stage.classList.add('swapping');
+  /* emplacement final de l'ancienne carte, et l'autre carte du paquet qui change de côté */
+  const slotI=[0,1].find(i=>L3[(cur+i+1)%n]&&L3[(cur+i+1)%n].slug===L3[old].slug)??(j-1),other=kids.find(x=>x!==b&&x.classList.contains('dk'));
+  const tTo=tr[slotI],box=fr.getBoundingClientRect(),to=kids[slotI].getBoundingClientRect(),back2=to.left+to.width/2<box.left+box.width/2?-1:1,dir=j===1?-1:1;
+  b.style.visibility='hidden';
+  if(other){const oi=kids.indexOf(other),ti=1-slotI;if(oi!==ti)other.animate([{transform:tr[oi]},{transform:tr[ti]}],{duration:640,delay:120,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})}
+  const E='cubic-bezier(.45,0,.2,1)',D=760,mid=d=>`translate(${d*58}%,-3%) rotate(${d*10}deg) scale(.97)`;
+  /* l'ancienne sort sur le côté puis passe derrière, la nouvelle sort du paquet puis passe devant ; elles se croisent à mi-course */
+  ghost.animate([{transform:'none',zIndex:3,filter:'brightness(1)'},{transform:mid(back2),zIndex:3,offset:.49},{transform:mid(back2),zIndex:0,offset:.5,filter:'brightness(.92)'},{transform:tTo,zIndex:0,filter:'brightness(.82)'}],{duration:D,easing:E,fill:'forwards'});
+  fr.animate([{transform:tFrom,zIndex:0,filter:'brightness(.82)'},{transform:mid(dir),zIndex:0,offset:.49},{transform:mid(dir),zIndex:3,offset:.5,filter:'brightness(.95)'},{transform:'none',zIndex:3,filter:'brightness(1)'}],{duration:D,easing:E});
+  halo.animate([{opacity:1},{opacity:.5,offset:.5},{opacity:1}],{duration:D,easing:'ease-in-out'});
+  setTimeout(()=>{back();ghost.remove();stage.classList.remove('swapping');busy=false},D+10)}
+VYBZ.ready(hero);
+
+/* Effet de profondeur qui suit la souris (ordinateur seulement) : la cover, le reflet et les cartes du fond se décalent légèrement */
+if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=Math.min(1,Math.max(-1,(e.clientX-r.left)/r.width*2-1)),y=Math.min(1,Math.max(-1,(e.clientY-r.top)/r.height*2-1)),st=stage.style;
+    st.setProperty('--px',x.toFixed(3));st.setProperty('--py',y.toFixed(3));st.setProperty('--mx',((x+1)*50).toFixed(1)+'%');st.setProperty('--my',((y+1)*50).toFixed(1)+'%')});
+  stage.addEventListener('pointerleave',()=>['--px','--py','--mx','--my'].forEach(k=>stage.style.removeProperty(k)))}
+
+
+/* Ambassadeurs & partenaires (depuis l'espace admin) */
+{const sec=document.getElementById('communaute'),ht=document.getElementById('hteam'),hp=document.getElementById('hpart'),esc=VYBZ.esc;let nT=0,nP=0;
+const vis=()=>{sec.hidden=!(nT||nP)};
+const blob=u=>/^\/_blob\/[\w-]+$/.test(u||'');
+/* Bandeau promo (réglé dans l'admin, onglet Promotions) */
+VYBZ.dbP.then(db=>{if(!db)return;
+  db.collection('team').onSnapshot(q=>{const L=q.docs.map(x=>x.data()).sort((a,b)=>(+a.order||0)-(+b.order||0)||String(a.firstName).localeCompare(String(b.firstName),'fr')).slice(0,10);nT=L.length;ht.hidden=!nT;
+    ht.innerHTML=L.map(a=>{const ini=((a.firstName||'')[0]||'')+((a.lastName||'')[0]||'');return `<a class="hm" href="ambassadeurs.html"><span class="av">${blob(a.photo)?`<img src="${esc(a.photo)}" alt="" loading="lazy">`:`<span>${esc(ini.toUpperCase())}</span>`}</span><span><strong>${esc([a.firstName,a.lastName].filter(Boolean).join(' '))}</strong>${a.city?`<small>${esc(a.city)}</small>`:''}</span></a>`}).join('');vis()},()=>{});
+  db.collection('partners').onSnapshot(q=>{const L=q.docs.map(x=>x.data()).filter(p=>p.name&&p.status!=='off').sort((a,b)=>(+a.order||999)-(+b.order||999)||String(a.name).localeCompare(String(b.name),'fr'));nP=L.length;hp.hidden=!nP;
+    hp.innerHTML=L.map(p=>`<a class="hp" href="ambassadeurs.html#partenaires">${blob(p.logo)?`<img src="${esc(p.logo)}" alt="" loading="lazy">`:`<b>${esc(String(p.name).slice(0,2).toUpperCase())}</b>`}<strong>${esc(p.name)}</strong></a>`).join('');vis()},()=>{})})}
+
+const nf=document.getElementById('nf'),ok=document.getElementById('ok');
+nf.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('mail').value.trim();
+  ok.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Merci ! Ton mix offert arrive dans ta boîte mail.':'Entre une adresse e-mail valide.';ok.classList.toggle('bad',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))});
+
+
+}
+</script>
+</body>
+</html>
