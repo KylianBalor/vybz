@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact | VYBZ</title>
 <meta name="claude:search" content="Page contact de VYBZ : lien vers la FAQ et formulaire nom, e-mail, sujet, message. Fond sombre, carte lavande.">
-<link href="assets/fonts.css?v=20261215c" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link href="assets/fonts.css?v=20261215d" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215d">
 <style data-pg>
 .chero{position:relative;overflow:hidden;text-align:center;padding:clamp(50px,7vw,96px) 0 clamp(30px,4vw,48px)}
 .chero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 0%,rgba(146,114,232,.38),transparent 65%);pointer-events:none}
@@ -66,7 +66,7 @@
     <h2>Envoie-nous un message</h2>
     <p class="sub">Choisis un sujet, on s'occupe du reste.</p>
     <span class="tlab" id="tl">Sujet *</span>
-    <div class="topics" role="radiogroup" aria-labelledby="tl"><label><input type="radio" name="tp" value="Commande"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Commande</span></label><label><input type="radio" name="tp" value="Mix personnalisé"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Mix personnalisé</span></label><label><input type="radio" name="tp" value="Événement"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/></svg>Événement</span></label><label><input type="radio" name="tp" value="Partenariat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11 12 7l4 4"/><path d="M4 13l4-2 4 3 4-3 4 2"/><path d="M4 13v4l8 4 8-4v-4"/></svg>Partenariat</span></label><label><input type="radio" name="tp" value="Autre"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>Autre</span></label></div>
+    <div class="topics" role="radiogroup" aria-labelledby="tl"><label><input type="radio" name="tp" value="Commande"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Commande</span></label><label data-mod="cmix"><input type="radio" name="tp" value="Mix personnalisé"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Mix personnalisé</span></label><label data-mod="events"><input type="radio" name="tp" value="Événement"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/></svg>Événement</span></label><label><input type="radio" name="tp" value="Partenariat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11 12 7l4 4"/><path d="M4 13l4-2 4 3 4-3 4 2"/><path d="M4 13v4l8 4 8-4v-4"/></svg>Partenariat</span></label><label><input type="radio" name="tp" value="Autre"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>Autre</span></label></div>
     <select id="s" required aria-hidden="true" tabindex="-1"><option value="">Choisis un sujet</option><option>Commande</option><option>Mix personnalisé</option><option>Événement</option><option>Partenariat</option><option>Autre</option></select>
     <div class="row2"><div class="field"><label for="n">Nom *</label><input id="n" autocomplete="name" required></div>
     <div class="field"><label for="e">E-mail *</label><input id="e" type="email" autocomplete="email" required></div></div>
@@ -76,8 +76,8 @@
   </form>
 </div></div></section>
 </main>
-<script src="assets/sb.js?v=20261215c"></script>
-<script src="assets/app.js?v=20261215c"></script>
+<script src="assets/sb.js?v=20261215d"></script>
+<script src="assets/app.js?v=20261215d"></script>
 <script>
 {
 

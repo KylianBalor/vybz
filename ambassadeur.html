@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Espace ambassadeur | VYBZ</title>
 <meta name="claude:search" content="Espace ambassadeur VYBZ : connexion par identifiant et mot de passe, codes promo personnels et communauté, codes nouvelles sorties, statistiques de ventes, avantages et rôle de l'ambassadeur. Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261215c" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link href="assets/fonts.css?v=20261215d" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215d">
 <style data-pg>
 
 .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -75,9 +75,9 @@ h2.sec{font-size:26px;margin:6px 0 16px}
 </div></section>
 <section class="band" style="padding-top:40px"><div class="wrap" id="root"><p class="muted">Chargement...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261215c"></script>
-<script src="assets/app.js?v=20261215c"></script>
-<script src="assets/dash.js?v=20261215c"></script>
+<script src="assets/sb.js?v=20261215d"></script>
+<script src="assets/app.js?v=20261215d"></script>
+<script src="assets/dash.js?v=20261215d"></script>
 <script>
 {
 
@@ -99,7 +99,8 @@ function gate(msg){$('hi').innerHTML='Team <em>VYBZ</em>';$('who').innerHTML='';
   <div class="field"><label for="pw">Mot de passe</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye">Afficher</button></div></div>
   <p class="err" id="lerr" role="alert">${esc(msg||'')}</p>
   <button class="btn fill" id="lb" style="width:100%">Se connecter</button>
-  <p class="muted" style="margin-top:14px">Identifiants perdus ? <a href="contact.html" style="color:var(--lav)">Contacte VYBZ</a>.</p></form></div>`;
+  <p class="muted" style="margin-top:14px">Tu es ambassadeur ? Connecte-toi simplement avec ton compte VYBZ : ton espace s'ouvre tout seul. Sinon, <a href="contact.html" style="color:var(--lav)">contacte VYBZ</a>.</p>${VYBZ.acct?'':'<button type="button" class="btn ghost" id="lacc" style="width:100%;margin-top:10px">Me connecter avec mon compte VYBZ</button>'}</form></div>`;
+  const la=$('lacc');if(la)la.onclick=()=>VYBZ.needAcct('Connecte-toi avec le compte auquel VYBZ a donné le rôle d\'ambassadeur.',()=>{});
   $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?'Afficher':'Masquer'};
   $('lf').onsubmit=async e=>{e.preventDefault();const l=$('lg').value.trim(),p=$('pw').value;if(!l||!p)return $('lerr').textContent='Entre ton identifiant et ton mot de passe.';
     if(!db)return $('lerr').textContent="Connexion impossible pour l'instant : ouvre le site depuis ton lien VYBZ en étant connecté à ton compte Claude.";
@@ -118,7 +119,7 @@ function calc(){const m=me;if(!m.id)return{C:Array.isArray(m.codes)?m.codes:[],S
   const C=base.map(c=>{const L=all.filter(x=>(c.id&&x.promoId===c.id)||x.code===c.code);return{...c,uses:L.length,ca:sum(L,'total'),disc:sum(L,'disc')}});
   return{C,S:{orders:sales.length,units:sum(sales,'units'),revenue:sum(sales,'total'),discounts:sum(sales,'disc'),customers:new Set(sales.map(x=>x.c)).size,persoOrders:perso.length,persoSaved:sum(perso,'disc'),months,
     sales,recent:sales.slice(0,12).map(x=>({date:x.date,items:x.items,total:x.total,code:x.code}))}}}
-VYBZ.ready(()=>{if(me)draw()});
+VYBZ.ready(()=>{const r=VYBZ.role;if(db&&r&&r.ambKey&&key!==r.ambKey){ss.set(r.ambKey);open(r.ambKey);return}if(me)draw()});
 function open(k){key=k;if(unsub)unsub();if(unsub2)unsub2();LIVE=[];root.innerHTML='<p class="muted">Chargement de ton espace...</p>';
   unsub=db.doc('ambspace/'+k).onSnapshot(s=>{if(!s.exists){logout('Ton accès a changé. Connecte-toi avec tes nouveaux identifiants.');return}const first=!me;me=s.data();draw();
     if(first&&me.id&&!unsub2)unsub2=db.collection('ambsales').onSnapshot(q=>{LIVE=q.docs.flatMap(d=>{const x=d.data();return Array.isArray(x.sales)?x.sales.filter(y=>y&&y.ambassadorId===me.id).map(y=>({...y,c:VYBZ.cHash(d.id)})):[]});if(me)draw()},()=>{})},()=>logout('Impossible de charger ton espace.'))}
@@ -151,7 +152,7 @@ function draw(){const m=me,st=STA[m.status]||STA.active;
 (async()=>{
   to=setTimeout(()=>{if(!db)gate("La connexion au site ne répond pas. Recharge la page.")},10000);
   db=await VYBZ.dbP;clearTimeout(to);
-  const k=ss.get();if(db&&k)open(k);else gate(db?'':"Pour te connecter, ouvre le site depuis ton lien VYBZ en étant connecté à ton compte Claude.");
+  const r=VYBZ.role,k=(r&&r.ambKey)||ss.get();if(db&&k)open(k);else gate(db?'':"Pour te connecter, ouvre le site depuis ton lien VYBZ en étant connecté à ton compte Claude.");
 })();
 
 }

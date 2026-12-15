@@ -141,7 +141,7 @@ const VYBZ = (() => {
   const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
   async function pwHash(pw,salt){ const e=new TextEncoder(); const k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']); return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(salt),iterations:150000,hash:'SHA-256'},k,256)); }
   function login(){ try{ localStorage.setItem('vybz-sess',UID); }catch{} acct=prof; loadUser(); notify(); badge(); }
-  function logout(){ try{ localStorage.removeItem('vybz-sess'); }catch{} if(SB){ SB.signOut().catch(()=>{}); UID=null; acctRef=null; authRef=null; prof=null; auth=null; } acct=null; unsub.forEach(f=>{ try{ f(); }catch{} }); unsub=[]; wishRef=null; owned.clear(); wishS.clear(); lsSet('vybz-owned',[]); lsSet('vybz-wish',[]); notify(); badge(); toast('Tu es déconnecté'); go('index.html'); }
+  function logout(){ try{ localStorage.removeItem('vybz-sess'); }catch{} try{ setRole({}); }catch{} if(SB){ SB.signOut().catch(()=>{}); UID=null; acctRef=null; authRef=null; prof=null; auth=null; } acct=null; unsub.forEach(f=>{ try{ f(); }catch{} }); unsub=[]; wishRef=null; owned.clear(); wishS.clear(); lsSet('vybz-owned',[]); lsSet('vybz-wish',[]); notify(); badge(); toast('Tu es déconnecté'); go('index.html'); }
   async function saveAcct(d){ if(!acctRef) throw new Error('hors ligne'); const v={...(prof||{}),...d}; await acctRef.set(v); prof=v; if(acct) acct=v; notify(); return v; }
   async function setAuthEmail(em){ if(SB) return; if(authRef&&auth&&em){ auth={...auth,email:String(em).trim().toLowerCase()}; await authRef.set(auth); } }
   /* Prénom : majuscule au début de chaque partie (Jean-Pierre, Marie Claire, D'Artagnan) ; nom en majuscules ; e-mail en minuscules */
@@ -217,6 +217,8 @@ const VYBZ = (() => {
   /* Compte : mix achetés (commandes) et liste de souhaits, chargés seulement quand le client est connecté */
   let UID=null, DB=null, unsub=[];
   function loadUser(){ const db=DB, uid=UID; if(!db||!uid) return; unsub.forEach(f=>{ try{ f(); }catch{} }); unsub=[];
+    let adm0=false; userP.then(u=>u&&u.canEdit()).then(v=>{ adm0=!!v; setRole({...ROLE,admin:adm0||!!ROLE.adm1}); }).catch(()=>{});
+    const offR=db.doc('roles/'+uid).onSnapshot(s=>{ const d=s.exists?s.data()||{}:{}; setRole({admin:adm0||d.admin===true,adm1:d.admin===true,amb:d.amb||null,ambKey:d.ambKey||null,partner:d.partner||null}); },()=>{}); if(typeof offR==='function') unsub.push(offR);
     const off=db.doc('orders/'+uid).onSnapshot(s=>{ const L=s.exists&&Array.isArray(s.data().orders)?s.data().orders:[]; owned.clear(); L.forEach(o=>(o&&Array.isArray(o.items)?o.items:[]).forEach(i=>i&&i.slug&&owned.add(String(i.slug)))); lsSet('vybz-owned',[...owned]); badge(); notify(); },()=>{}); if(typeof off==='function') unsub.push(off);
     wishRef=db.doc('data/users/'+uid+'/wish');
     wishRef.get().then(s=>{ const L=s.exists&&Array.isArray(s.data().slugs)?s.data().slugs.map(String):null; if(L){ const loc=[...wishS]; wishS.clear(); L.forEach(x=>wishS.add(x)); if(loc.some(x=>!wishS.has(x))){ loc.forEach(x=>wishS.add(x)); wishSave(); } lsSet('vybz-wish',[...wishS]); notify(); } else if(wishS.size) wishSave(); }).catch(()=>{}); }
@@ -431,14 +433,20 @@ const VYBZ = (() => {
   const NAV = [['index.html','Accueil'],['boutique.html','Boutique','shop'],['custom-mix.html','Custom Mix','cmix'],['evenements.html','Événements','events'],['formations.html','Formations','learn'],['contact.html','Contact']];
   /* Sections activables dans l'admin (onglet « Sections du site ») : settings/modules {shop, cmix, events, learn} */
   const MOD_PAGE = {'boutique.html':'shop','produit.html':'shop','panier.html':'shop','custom-mix.html':'cmix','evenements.html':'events','formations.html':'learn'};
-  let MODS = (()=>{ try{ return {shop:true,cmix:true,events:true,learn:true,...JSON.parse(localStorage.getItem('vybz-mods')||'{}')}; }catch{ return {shop:true,cmix:true,events:true,learn:true}; } })();
-  const modOn = k => !k || MODS[k]!==false;
+  /* Chaque section : {all, amb, adm} = visible par tout le monde, par les ambassadeurs, par les admins. La boutique est toujours active. */
+  const modV = v => v===false?{all:false,amb:false,adm:false}:(v&&typeof v==='object')?{all:v.all!==false,amb:!!v.amb,adm:!!v.adm}:{all:true,amb:true,adm:true};
+  let MODS = (()=>{ try{ return {...JSON.parse(localStorage.getItem('vybz-mods')||'{}')}; }catch{ return {}; } })();
+  /* Rôle du compte connecté : roles/<uid> {amb, ambKey, partner, admin} écrit par l'admin (onglet Membres) */
+  let ROLE={admin:false,amb:null,ambKey:null,partner:null};
+  const modOn = k => { if(!k||k==='shop') return true; const v=modV(MODS[k]); return v.all||(v.adm&&ROLE.admin)||(v.amb&&!!ROLE.amb); };
   function applyMods(){
+    if(here==='admin.html') return;
     document.querySelectorAll('[data-mod]').forEach(el=>{ el.hidden=!modOn(el.dataset.mod); });
     const pg=MOD_PAGE[here]; const main=document.querySelector('main'); const off=document.getElementById('modOff');
     if(pg&&!modOn(pg)&&main){ main.hidden=true; if(!off){ const d=document.createElement('section'); d.id='modOff'; d.className='modoff'; d.innerHTML=`<div class="wrap"><div class="mo"><span aria-hidden="true">⏸</span><h1>Bientôt de retour</h1><p>Cette partie du site est momentanément indisponible. Reviens un peu plus tard !</p><a class="btn fill" href="index.html">Retour à l'accueil</a></div></div>`; main.after(d); } }
     else if(off){ off.remove(); if(main) main.hidden=false; } }
-  const setMods = d => { MODS={shop:true,cmix:true,events:true,learn:true,...(d||{})}; try{ localStorage.setItem('vybz-mods',JSON.stringify(MODS)); }catch{} applyMods(); };
+  const setMods = d => { MODS={...(d||{})}; try{ localStorage.setItem('vybz-mods',JSON.stringify(MODS)); }catch{} applyMods(); };
+  const setRole = r => { ROLE={admin:false,amb:null,ambKey:null,partner:null,...r}; document.documentElement.classList.toggle('is-admin',!!ROLE.admin); document.documentElement.classList.toggle('is-amb',!!ROLE.amb); document.documentElement.classList.toggle('is-partner',!!ROLE.partner); applyMods(); notify(); };
   let here = (location.pathname.split('/').pop() || 'index.html');
 
   function header(){
@@ -474,8 +482,8 @@ const VYBZ = (() => {
           <div class="soc" id="fsoc">${socHtml(SOC_DEF)}</div>
         </div>
         <nav class="fcols" aria-label="Pied de page">
-          <div><h4>Les mix</h4><ul><li data-mod="shop"><a href="boutique.html">Boutique</a></li><li data-mod="learn"><a href="formations.html">Ebooks &amp; formations</a></li><li data-mod="shop"><a href="panier.html">Panier</a></li><li><a href="compte.html">Mon compte</a></li></ul></div>
-          <div><h4>VYBZ</h4><ul><li><a href="a-propos.html">À propos</a></li><li><a href="ambassadeurs.html">Ambassadeurs &amp; partenaires</a></li><li><a href="ambassadeur.html">Espace ambassadeur</a></li><li><a href="admin.html">Espace admin</a></li></ul></div>
+          <div><h4>Les mix</h4><ul><li data-mod="shop"><a href="boutique.html">Boutique</a></li><li data-mod="cmix"><a href="custom-mix.html">Custom Mix</a></li><li data-mod="events"><a href="evenements.html">Événements</a></li><li data-mod="learn"><a href="formations.html">Ebooks &amp; formations</a></li><li data-mod="shop"><a href="panier.html">Panier</a></li><li><a href="compte.html">Mon compte</a></li></ul></div>
+          <div><h4>VYBZ</h4><ul><li><a href="a-propos.html">À propos</a></li><li><a href="ambassadeurs.html">Ambassadeurs &amp; partenaires</a></li><li class="fr-amb"><a href="ambassadeur.html">Espace ambassadeur</a></li><li class="fr-par"><a href="partenaire.html">Espace partenaire</a></li><li class="fr-adm"><a href="admin.html">Espace admin</a></li></ul></div>
           <div><h4>Aide</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         </nav>
       </div>
@@ -784,5 +792,5 @@ const VYBZ = (() => {
   }
   document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',boot) : boot();
 
-  return {lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
+  return {lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, modV, get role(){return ROLE}, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
 })();

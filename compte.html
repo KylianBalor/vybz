@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon compte | VYBZ</title>
 <meta name="claude:search" content="Espace client de VYBZ : connexion, historique des achats avec téléchargement des fichiers achetés, et formulaire de profil. Fond sombre, cartes de commande, accents violets.">
-<link href="assets/fonts.css?v=20261215c" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link href="assets/fonts.css?v=20261215d" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215d">
 <style data-pg>
 /* Espace Custom Mix */
 .cmx{border:1px solid rgba(146,114,232,.3);border-radius:28px;padding:clamp(18px,2.6vw,28px);background:linear-gradient(180deg,#18204a,#121833);margin-bottom:18px}
@@ -155,8 +155,8 @@
 </div></section>
 <section class="band" style="padding-top:48px"><div class="wrap" id="root"><p class="muted">Connexion en cours...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261215c"></script>
-<script src="assets/app.js?v=20261215c"></script>
+<script src="assets/sb.js?v=20261215d"></script>
+<script src="assets/app.js?v=20261215d"></script>
 <script>
 {
 
@@ -167,8 +167,8 @@ const GONE='<span class="gtag" title="Ce mix n\'est plus vendu sur la boutique. 
 const fmtPh=v=>{let d=String(v||'').replace(/^\s*(\+|00)\s*33\s*0?/,'0').replace(/\D/g,'');if(/^33/.test(d))d='0'+d.slice(2);return d.slice(0,10).replace(/(\d{2})(?=\d)/g,'$1 ')};
 document.addEventListener('input',e=>{if(e.target.id!=='ph')return;const el=e.target,end=el.selectionStart===el.value.length;el.value=fmtPh(el.value);if(end)el.selectionStart=el.selectionEnd=el.value.length});
 const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-function shell(){root.innerHTML=`<div class="acc"><nav class="side" role="tablist"><button role="tab" data-tab="mix" aria-selected="${tab==='mix'}">Mes mix<span class="tb">${VYBZ.owned.size}</span></button><button role="tab" data-tab="souhaits" aria-selected="${tab==='souhaits'}">Liste de souhaits<span class="tb">${VYBZ.wish.list().length}</span></button><button role="tab" data-tab="custom" aria-selected="${tab==='custom'}">Custom Mix${CM.length?`<span class="tb">${CM.length}</span>`:''}</button><button role="tab" data-tab="billets" aria-selected="${tab==='billets'}">Mes billets${TK.length?`<span class="tb">${TK.length}</span>`:''}</button><button role="tab" data-tab="formations" aria-selected="${tab==='formations'}" data-mod="learn">Ebooks &amp; formations${LB.length?`<span class="tb">${LB.length}</span>`:''}</button><button role="tab" data-tab="achats" aria-selected="${tab==='achats'}">Mes commandes</button><button role="tab" data-tab="profil" aria-selected="${tab==='profil'}">Mon profil</button><a class="btn ghost" href="boutique.html" style="margin-top:10px">Retour à la boutique</a><button type="button" class="btn ghost" id="logout" style="margin-top:4px;border-color:rgba(255,138,154,.4);color:#ff8a9a">Se déconnecter</button></nav><div id="pane"></div></div>`;
-  root.querySelector('.side').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;history.replaceState(null,'','#'+tab);shell();draw()};root.querySelector('#logout').onclick=()=>VYBZ.logout();VYBZ.applyMods&&VYBZ.applyMods()}
+function shell(){root.innerHTML=`<div class="acc"><nav class="side" role="tablist"><button role="tab" data-tab="mix" aria-selected="${tab==='mix'}">Mes mix<span class="tb">${VYBZ.owned.size}</span></button><button role="tab" data-tab="souhaits" aria-selected="${tab==='souhaits'}">Liste de souhaits<span class="tb">${VYBZ.wish.list().length}</span></button><button role="tab" data-tab="custom" aria-selected="${tab==='custom'}" data-mod="cmix">Custom Mix${CM.length?`<span class="tb">${CM.length}</span>`:''}</button><button role="tab" data-tab="billets" aria-selected="${tab==='billets'}" data-mod="events">Mes billets${TK.length?`<span class="tb">${TK.length}</span>`:''}</button><button role="tab" data-tab="formations" aria-selected="${tab==='formations'}" data-mod="learn">Ebooks &amp; formations${LB.length?`<span class="tb">${LB.length}</span>`:''}</button><button role="tab" data-tab="achats" aria-selected="${tab==='achats'}">Mes commandes</button><button role="tab" data-tab="profil" aria-selected="${tab==='profil'}">Mon profil</button><div id="rlk"></div><a class="btn ghost" href="boutique.html" style="margin-top:10px">Retour à la boutique</a><button type="button" class="btn ghost" id="logout" style="margin-top:4px;border-color:rgba(255,138,154,.4);color:#ff8a9a">Se déconnecter</button></nav><div id="pane"></div></div>`;
+  root.querySelector('.side').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;history.replaceState(null,'','#'+tab);shell();draw();try{rlk()}catch{}};root.querySelector('#logout').onclick=()=>VYBZ.logout();VYBZ.applyMods&&VYBZ.applyMods()}
 /* EBOOKS & FORMATIONS : bibliothèque, lecteur d'ebook, places réservées */
 function lbDraw(pane){if(!window.LEARN){pane.innerHTML='<p class="muted">Chargement...</p>';VYBZ.lib('assets/learn.js').then(draw).catch(()=>{});return}const LE=window.LEARN;
   const E=LB.filter(i=>i.kind==='ebook'),F=LB.filter(i=>i.kind==='formation');
@@ -316,7 +316,8 @@ root.addEventListener('click',async e=>{const a=e.target.closest('[data-dl]');if
   try{me=await u.me()}catch{}
   if(me&&me.name){document.getElementById('hi').innerHTML='Salut <em>'+esc(me.name.split(' ')[0])+'</em>'}
   document.getElementById('sub').textContent='Tu es connecté avec ton compte. Retrouve ici tes achats et tes fichiers.';
-  shell();draw();VYBZ.ready(()=>draw());
+  const rlk=()=>{const el=document.getElementById('rlk');if(!el)return;const R=VYBZ.role||{};const h=[R.admin?['admin.html','Espace admin']:0,R.amb?['ambassadeur.html','Espace ambassadeur']:0,R.partner?['partenaire.html','Espace partenaire']:0].filter(Boolean).map(([u,l])=>`<a class="btn ghost" href="${u}" style="margin-top:6px;width:100%">${l}</a>`).join('');if(el.innerHTML!==h)el.innerHTML=h};
+  shell();draw();rlk();VYBZ.ready(()=>{draw();rlk()});
   db.doc('cmix/'+uid).onSnapshot(s=>{const n0=CM.length;CM=s.exists&&Array.isArray(s.data().reqs)?JSON.parse(JSON.stringify(s.data().reqs)).filter(q=>q&&q.id):[];if(n0!==CM.length)shell();const ta=document.activeElement&&document.activeElement.matches('[data-rt]');if(!ta)draw()},()=>{});
   db.doc('learnbuy/'+uid).onSnapshot(s=>{const n0=LB.length;LB=s.exists&&Array.isArray(s.data().items)?JSON.parse(JSON.stringify(s.data().items)).filter(i=>i&&i.id):[];if(n0!==LB.length)shell();draw()},()=>{});
   db.doc('tickets/'+uid).onSnapshot(async s=>{const n0=TK.length;TK=s.exists&&Array.isArray(s.data().tickets)?JSON.parse(JSON.stringify(s.data().tickets)).filter(t=>t&&t.id):[];

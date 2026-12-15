@@ -18,6 +18,7 @@ alter table public.admins enable row level security;
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.admins where uid = auth.uid())
+      or exists (select 1 from public.docs where path = 'roles/' || auth.uid()::text and (data->>'admin') = 'true')
 $$;
 
 -- Règles d'accès (mêmes règles que la preview) ; w = écriture
@@ -30,6 +31,7 @@ language sql stable security definer set search_path = public as $$
       when c = 'cmixout' then (not w) and u is not null and s2 = u
       when c in ('ambsales','evsales','tkused','learnsales') then (not w) or (u is not null and s2 = u)
       when c = 'ambassadors' then false
+      when c = 'roles' then (not w) and u is not null and s2 = u
       when c in ('files','learnc') then (not w) and u is not null
       else not w
     end

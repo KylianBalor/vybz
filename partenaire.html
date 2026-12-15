@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace partenaire | VYBZ</title>
+<meta name="claude:search" content="Espace partenaire VYBZ : fiche du partenaire telle qu'elle apparaît sur le site, statut et contact.">
+<link href="assets/fonts.css?v=20261215d" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215d">
+<style data-pg>
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pt{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;transition:.25s}
+.pt:hover{transform:translateY(-4px);border-color:rgba(146,114,232,.6)}
+.pth{display:flex;gap:16px;align-items:center}
+.plg{flex:none;width:76px;height:76px;border-radius:20px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);overflow:hidden;font:900 24px Poppins;color:var(--lav)}
+.plg img{width:100%;height:100%;object-fit:contain;padding:8px}
+.pt h3{font-size:21px;line-height:1.15}.pt .ct{color:var(--mute);font:600 13px Montserrat;margin-top:4px}
+.pt .ds{color:#c9c6dc;font-size:15px;white-space:pre-line}
+.pof{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(146,114,232,.12);border:1px solid rgba(146,114,232,.3);font:700 14px Montserrat;color:var(--lav)}
+.pof code{font:800 13px Montserrat;letter-spacing:.06em;color:#fff;background:var(--v);padding:5px 10px;border-radius:999px}
+.pln{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.pln a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:700 13px Montserrat;color:var(--lav)}
+.pln a:hover{border-color:var(--v);background:rgba(146,114,232,.12)}
+.pgate{max-width:560px;margin:0 auto;text-align:center;padding:40px 24px;border:1px dashed var(--line);border-radius:28px}
+.pgate p{color:var(--mute);margin:10px 0 20px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:22px;align-items:start}
+.pbx{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
+.pbx h3{font-size:19px;margin:0 0 12px}
+.pst{display:inline-flex;align-items:center;gap:8px;font:800 12px Montserrat;padding:7px 12px;border-radius:999px;background:rgba(142,240,184,.14);color:#8ef0b8}.pst.off{background:rgba(255,255,255,.06);color:var(--mute)}
+.pwh{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}.pwh li{display:flex;gap:10px;align-items:center;font:600 14px Montserrat;color:#cfd3e6}.pwh li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--v);flex:none}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="phead" style="padding-bottom:30px"><div class="glow"></div><div class="wrap">
+  <div class="kicker">Espace partenaire</div><h1 id="hi">Partenaire <em>VYBZ</em></h1>
+</div></section>
+<section class="band" style="padding-top:30px"><div class="wrap" id="root"><p class="muted">Chargement...</p></div></section>
+</main>
+<script src="assets/sb.js?v=20261215d"></script>
+<script src="assets/app.js?v=20261215d"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=VYBZ.esc,root=$('root');
+const ico=k=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;
+const at=(v,base)=>{v=String(v||'').trim();if(!v)return '';if(/^https?:\/\//i.test(v))return v;return base+v.replace(/^@/,'')};
+const url=(k,v)=>{v=String(v||'').trim();if(!v)return '';
+  const u=k==='site'?(/^https?:\/\//i.test(v)?v:'https://'+v):k==='instagram'?at(v,'https://instagram.com/'):k==='tiktok'?at(v,'https://www.tiktok.com/@'):k==='email'?(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'mailto:'+v:''):(/^https?:\/\//i.test(v)?v:'https://'+v);
+  return /^(https?:\/\/|mailto:)[^\s"'<>]+$/i.test(u)?u:''};
+const LBL={site:'Site web',instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',youtube:'YouTube',email:'E-mail'};
+let db=null,cur=null,un=()=>{},pid=null;
+function gate(){root.innerHTML=`<div class="pgate"><h2>Ton espace <em style="color:var(--v)">partenaire</em></h2><p>${VYBZ.acct?'Ton compte n\'a pas encore le rôle de partenaire. Contacte VYBZ pour l\'activer.':'Connecte-toi avec le compte auquel VYBZ a donné le rôle de partenaire.'}</p>${VYBZ.acct?'<a class="btn ghost" href="contact.html">Contacter VYBZ</a>':'<button class="btn fill" id="pin" type="button">Me connecter</button>'}</div>`;
+  const b=$('pin');if(b)b.onclick=()=>VYBZ.needAcct('Connecte-toi avec ton compte partenaire.',()=>{})}
+function draw(p){$('hi').innerHTML=`Salut <em>${esc(p.name||'partenaire')}</em>`;
+  const links=Object.keys(LBL).map(k=>{const u=url(k,p[k]);return u?`<a href="${esc(u)}"${k==='email'?'':' target="_blank" rel="noopener"'}>${ico(k)} ${LBL[k]}</a>`:''}).join(''),sub=[p.category,p.city].filter(Boolean).map(esc).join(' · ');
+  root.innerHTML=`<div class="pgrid"><div><p class="muted" style="margin:0 0 12px">Ta fiche telle qu'elle apparaît sur le site</p><article class="pt"><div class="pth"><span class="plg">${/^\/_blob\/[\w.-]+$/.test(p.logo||'')?`<img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}">`:esc(String(p.name||'?').slice(0,2).toUpperCase())}</span><div><h3>${esc(p.name||'')}</h3>${sub?`<p class="ct">${sub}</p>`:''}</div></div>
+    ${p.description?`<p class="ds">${esc(p.description)}</p>`:''}${p.offer||p.code?`<div class="pof">${p.offer?`<span>${esc(p.offer)}</span>`:''}${p.code?`<span>Code <code>${esc(p.code)}</code></span>`:''}</div>`:''}${links?`<div class="pln">${links}</div>`:''}</article></div>
+    <div class="pbx"><h3>Ta visibilité</h3><span class="pst${p.status==='off'?' off':''}">${p.status==='off'?'Fiche masquée':'Fiche en ligne'}</span>
+      <ul class="pwh"><li>Page Ambassadeurs &amp; partenaires</li><li>Section partenaires de l'accueil</li></ul>
+      <p class="muted" style="font-size:14px">Une info à changer (logo, offre, code, liens) ? Écris-nous, on met ta fiche à jour.</p>
+      <a class="btn fill" href="contact.html" style="margin-top:12px;width:100%">Contacter VYBZ</a><a class="btn ghost" href="ambassadeurs.html#partenaires" style="margin-top:8px;width:100%">Voir sur le site</a></div></div>`}
+function sync(){const r=VYBZ.role||{};if(!db)return;if(!r.partner){if(pid!==null||!cur){pid=null;un();gate()}return}if(r.partner===pid)return;pid=r.partner;un();
+  root.innerHTML='<p class="muted">Chargement de ta fiche...</p>';
+  const o=db.doc('partners/'+pid).onSnapshot(s=>{cur=s.exists?s.data():null;if(cur)draw(cur);else root.innerHTML='<div class="pgate"><h2>Fiche introuvable</h2><p>Ta fiche partenaire a été retirée. Contacte VYBZ.</p></div>'},()=>gate());un=typeof o==='function'?o:()=>{}}
+VYBZ.ready(sync);VYBZ.onLeave(()=>un());
+(async()=>{db=await VYBZ.dbP;if(!db){root.innerHTML='<p class="muted">Connexion au site impossible. Recharge la page.</p>';return}setTimeout(()=>{if(!cur&&!pid)gate()},2500);sync()})();
+}
+</script>
+</body>
+</html>

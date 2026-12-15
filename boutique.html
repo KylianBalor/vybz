@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boutique VYBZ</title>
 <meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection, énergie et style, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
-<link href="assets/fonts.css?v=20261215c" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link href="assets/fonts.css?v=20261215d" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261215d">
 <style data-pg>
 
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -148,7 +148,7 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
 .opt:hover{background:rgba(146,114,232,.1)}
 .opt:has(input:checked){color:#fff;background:rgba(146,114,232,.16)}
 .opt small{font:700 11px Montserrat;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mute)}
-#reset{min-height:44px}
+.frs{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(146,114,232,.14);color:var(--lav);font:700 12px Montserrat;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .2s}.frs:hover{background:rgba(146,114,232,.3);color:#fff}
 /* barre */
 .bar{padding:8px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin-bottom:22px}
 .bar .search input,.bar select.sort{min-height:46px;background:rgba(11,15,29,.6)}
@@ -179,13 +179,12 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
   <div class="pkw" id="pkw" hidden><div class="pkwh"><span class="pkwi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><div><b>Moins cher en pack</b><small id="pknote">Remise automatique dans ton panier, hors finaux.</small></div></div><div class="packs" id="packs"></div></div>
 </div></div></section>
 <section class="band" style="padding-top:32px"><div class="wrap wide"><div class="shop">
-  <aside class="filters" id="filters" aria-label="Filtres"><div class="fhd"><b>Filtres</b></div>
+  <aside class="filters" id="filters" aria-label="Filtres"><div class="fhd"><b>Filtres</b><button class="frs" id="reset" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Réinitialiser</button></div>
     <div class="fsec" data-k="t"><h4>Type d'article</h4><div class="fb"><div id="fType"></div></div></div>
     <div class="fsec" data-k="c"><h4>Collection</h4><div class="fb"><div id="fCol"></div></div></div>
     <div id="nrgBox" class="fsec" data-k="e"><h4>Énergie</h4><div class="fb"><div id="fNrg"></div></div></div>
     <div id="tagBox" class="fsec" data-k="g"><h4>Style musical</h4><div class="fb"><div id="fTag"></div></div></div>
     <div class="fsec" data-k="p" style="display:none"><h4>Prix max : <span id="pmO">18 €</span></h4><div class="fb"><input type="range" id="pm" min="2" max="18" value="18" style="width:100%;accent-color:var(--v)"></div></div>
-    <button class="btn ghost" id="reset" type="button">Réinitialiser</button>
   </aside>
   <div>
     <div class="bar">
@@ -212,8 +211,8 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
   </section>
 </div></section>
 </main>
-<script src="assets/sb.js?v=20261215c"></script>
-<script src="assets/app.js?v=20261215c"></script>
+<script src="assets/sb.js?v=20261215d"></script>
+<script src="assets/app.js?v=20261215d"></script>
 <script>
 {
 
