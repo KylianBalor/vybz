@@ -9,43 +9,65 @@
 <link href="assets/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style data-pg>
-
-.lw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
-.toc{position:sticky;top:96px;display:grid;gap:4px;max-height:calc(100vh - 120px);overflow:auto}
-.toc a{color:var(--mute);font:600 13px/1.4 Montserrat;padding:8px 12px;border-radius:10px}
-.toc a:hover{color:var(--ink);background:rgba(146,114,232,.12)}
-.doc{max-width:760px}
-.doc h2{font-size:24px;margin:44px 0 14px;padding-top:4px;color:var(--lav)}
-.doc h2:first-child{margin-top:0}
-.doc h3{font-size:17px;margin:22px 0 8px}
-.doc p{color:#cfcbe0;margin:0 0 10px}
-.doc ul{margin:0 0 14px;padding-left:20px;color:#cfcbe0;display:grid;gap:4px}
-.doc li::marker{color:var(--v)}
-.docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.docs a{font:600 13px Montserrat;padding:10px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.docs a.on,.docs a:hover{background:var(--v);border-color:var(--v);color:#fff}
-@media (max-width:900px){.lw{grid-template-columns:1fr}.toc{display:none}}
-
+/* Pages légales (design 2026-12-15) */
+.lh{position:relative;overflow:hidden;padding:clamp(40px,6vw,78px) 0 clamp(30px,4vw,48px);text-align:center;border-bottom:1px solid var(--line)}
+.lh::before{content:"";position:absolute;left:50%;top:-40%;width:min(900px,120vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(146,114,232,.28),transparent 62%);pointer-events:none}
+.lh .wrap{position:relative}
+.lhi{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--v),#5b3fd0);box-shadow:0 18px 40px -12px rgba(146,114,232,.7)}
+.lh h1{font-size:clamp(36px,5.6vw,72px);letter-spacing:-.04em;margin:8px 0 14px}
+.lmeta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.lmeta span{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(146,114,232,.12);border:1px solid rgba(146,114,232,.3);font:600 12.5px Montserrat;color:var(--lav)}
+.ldocs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1080px;margin:32px auto 0;text-align:left}
+.ldocs a{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);transition:border-color .2s,transform .2s,background .2s}
+.ldocs a:hover{border-color:rgba(146,114,232,.6);transform:translateY(-2px)}
+.ldocs a i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(146,114,232,.16);color:var(--lav)}
+.ldocs a b{display:block;font:700 14px/1.3 Montserrat}.ldocs a small{display:block;margin-top:3px;color:var(--mute);font-size:12px;line-height:1.4}
+.ldocs a.on{background:linear-gradient(135deg,rgba(146,114,232,.32),rgba(146,114,232,.1));border-color:var(--v)}.ldocs a.on i{background:var(--v);color:#fff}
+.lw{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;max-width:1180px;margin:0 auto}
+.ltoc{position:sticky;top:96px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.ltoc summary{list-style:none;font:700 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;cursor:default;display:flex;justify-content:space-between}
+.ltoc summary::-webkit-details-marker{display:none}
+.ltoc nav{display:grid;gap:2px;max-height:calc(100vh - 250px);overflow:auto;margin:0 -6px;padding:0 6px}
+.ltoc a{display:flex;gap:10px;align-items:baseline;color:var(--mute);font:600 13px/1.35 Montserrat;padding:8px 10px;border-radius:10px;transition:background .2s,color .2s}
+.ltoc a em{font-style:normal;flex:none;min-width:20px;color:rgba(146,114,232,.8);font-size:12px}
+.ltoc a:hover{color:var(--ink);background:rgba(146,114,232,.1)}.ltoc a.on{color:#fff;background:rgba(146,114,232,.22)}.ltoc a.on em{color:var(--lav)}
+.lbar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--lav));border-radius:4px}
+.ldoc{display:grid;gap:14px;min-width:0}
+.lin{padding:clamp(20px,3vw,30px);border-radius:24px;background:linear-gradient(135deg,rgba(146,114,232,.16),rgba(146,114,232,.03));border:1px solid rgba(146,114,232,.3)}
+.ls{padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--card);border:1px solid var(--line);scroll-margin-top:96px}
+.ls h2{display:flex;align-items:center;gap:14px;font-size:clamp(19px,2vw,23px);margin:0 0 16px;line-height:1.25}
+.ls h2 span{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(146,114,232,.18);color:var(--lav);font:800 15px Poppins}
+.ldoc h3{font-size:16px;margin:20px 0 8px;color:var(--lav)}
+.ldoc p{color:#cfcbe0;margin:0 0 10px;line-height:1.7}.ldoc p:last-child{margin-bottom:0}
+.ldoc ul{margin:4px 0 14px;padding:0;list-style:none;display:grid;gap:8px;color:#cfcbe0}
+.ldoc li{position:relative;padding-left:22px;line-height:1.6}.ldoc li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--v);box-shadow:0 0 0 3px rgba(146,114,232,.2)}
+.ldoc a{color:var(--lav);text-decoration:underline;text-underline-offset:3px}
+.lcta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,var(--v),#5b3fd0);color:#fff}
+.lcta div{flex:1 1 240px}.lcta b{display:block;font:800 19px Poppins}.lcta small{opacity:.85;font-size:13.5px}
+.lcta a.btn{background:#fff;color:#17213c;text-decoration:none}
+.ltop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(14,20,42,.85);backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.ltop.on{opacity:1;pointer-events:auto}
+@media (max-width:1000px){.ldocs{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.lw{grid-template-columns:1fr}.ltoc{position:static}.ltoc summary{cursor:pointer;margin:0}.ltoc[open] summary{margin-bottom:10px}.ltoc summary::after{content:"+";font-size:18px;line-height:1;color:var(--lav)}.ltoc[open] summary::after{content:"−"}.ltoc nav{max-height:none}.lbar{display:none}}
+@media (max-width:520px){.ldocs{grid-template-columns:1fr}.ldocs a small{display:none}.ldocs a{align-items:center;padding:12px 14px}.ls h2 span{width:32px;height:32px;font-size:13px;border-radius:10px}}
 </style>
 </head>
 <body>
 <main>
-<section class="phead"><div class="glow"></div><div class="wrap">
-  <div class="kicker">Informations légales</div><h1>Termes et conditions</h1>
-  <p class="lead">Dernière mise à jour : 15 décembre 2026</p>
-  <div class="docs"><a href="mentions-legales.html" class="">Mentions légales</a><a href="cgv.html" class="on">Termes et conditions</a><a href="cookies.html" class="">Politique de cookies</a><a href="confidentialite.html" class="">Politique de confidentialité</a></div>
+<section class="lh"><div class="wrap">
+  <div class="lhi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></div><div class="kicker">Informations légales</div><h1>Termes et conditions</h1>
+  <div class="lmeta"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Mise à jour le 15 décembre 2026</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min de lecture</span><span>21 sections</span></div>
+  <nav class="ldocs" aria-label="Documents légaux"><a href="mentions-legales.html"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i><span><b>Mentions légales</b><small>Qui édite et héberge le site</small></span></a><a href="cgv.html" class="on" aria-current="page"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></i><span><b>Termes et conditions</b><small>Conditions de vente, billets, remboursements</small></span></a><a href="confidentialite.html"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i><span><b>Politique de confidentialité</b><small>Tes données et tes droits</small></span></a><a href="cookies.html"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14.5" r="1.2" fill="currentColor"/><circle cx="14" cy="8.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="15.5" r=".9" fill="currentColor"/></svg></i><span><b>Politique de cookies</b><small>Ce qui est enregistré dans ton navigateur</small></span></a></nav>
 </div></section>
-<section class="band" style="padding-top:48px"><div class="wrap lw">
-  <nav class="toc" aria-label="Sommaire"><a href="#s1">1. Objet</a><a href="#s2">2. Produits et services</a><a href="#s3">3. Prix</a><a href="#s4">4. Commande</a><a href="#s5">5. Paiement</a><a href="#s6">6. Livraison des contenus numériques</a><a href="#s7">7. Prestations de mix personnalisé</a><a href="#s8">8. Modifications d'une création personnalisée</a><a href="#s9">9. Billets d'événement</a><a href="#s10">10. Droit de rétractation</a><a href="#s11">11. Garanties légales</a><a href="#s12">12. Propriété intellectuelle</a><a href="#s13">13. Responsabilité du client</a><a href="#s14">14. Responsabilité de VYBZ</a><a href="#s15">15. Service client et réclamations</a><a href="#s16">16. Médiation de la consommation</a><a href="#s17">17. Données personnelles</a><a href="#s18">18. Cookies</a><a href="#s19">19. Modification des CGV</a><a href="#s20">20. Droit applicable</a><a href="#s21">21. Contact</a></nav>
-  <article class="doc"><p>Les présentes Conditions Générales de Vente (ci-après les « CGV ») régissent les ventes réalisées sur le site www.vybz-studio.com (ci-après le « Site »), exploité par :</p>
+<section class="band" style="padding-top:40px"><div class="wrap lw">
+  <details class="ltoc"><summary>Sommaire</summary><nav aria-label="Sommaire"><a href="#s1"><em>1</em><span>Objet</span></a><a href="#s2"><em>2</em><span>Produits et services</span></a><a href="#s3"><em>3</em><span>Prix</span></a><a href="#s4"><em>4</em><span>Commande</span></a><a href="#s5"><em>5</em><span>Paiement</span></a><a href="#s6"><em>6</em><span>Livraison des contenus numériques</span></a><a href="#s7"><em>7</em><span>Prestations de mix personnalisé</span></a><a href="#s8"><em>8</em><span>Modifications d'une création personnalisée</span></a><a href="#s9"><em>9</em><span>Billets d'événement</span></a><a href="#s10"><em>10</em><span>Droit de rétractation</span></a><a href="#s11"><em>11</em><span>Garanties légales</span></a><a href="#s12"><em>12</em><span>Propriété intellectuelle</span></a><a href="#s13"><em>13</em><span>Responsabilité du client</span></a><a href="#s14"><em>14</em><span>Responsabilité de VYBZ</span></a><a href="#s15"><em>15</em><span>Service client et réclamations</span></a><a href="#s16"><em>16</em><span>Médiation de la consommation</span></a><a href="#s17"><em>17</em><span>Données personnelles</span></a><a href="#s18"><em>18</em><span>Cookies</span></a><a href="#s19"><em>19</em><span>Modification des CGV</span></a><a href="#s20"><em>20</em><span>Droit applicable</span></a><a href="#s21"><em>21</em><span>Contact</span></a></nav><div class="lbar"><i></i></div></details>
+  <article class="ldoc"><div class="lin"><p>Les présentes Conditions Générales de Vente (ci-après les « CGV ») régissent les ventes réalisées sur le site www.vybz-studio.com (ci-après le « Site »), exploité par :</p>
 <p>VYBZ</p>
 <p>Exploitant : [NOM ET PRÉNOM / DÉNOMINATION SOCIALE]</p>
 <p>Statut juridique : Micro-entreprise</p>
 <p>SIREN / SIRET : [À COMPLÉTER]</p>
 <p>E-mail : <a href="mailto:vybz.std@gmail.com">vybz.std@gmail.com</a></p>
-<p>Téléphone : 06 02 31 91 71</p>
-<h2 id="s1">1. Objet</h2>
-<p>VYBZ propose à la vente :</p>
+<p>Téléphone : 06 02 31 91 71</p></div><section class="ls" id="s1"><h2><span>1</span>Objet</h2><p>VYBZ propose à la vente :</p>
 <ul>
 <li>des mix musicaux numériques destinés notamment à la pratique du fitness, du freestyle, du renforcement et du bien-être ;</li>
 <li>des finaux et autres contenus audio numériques ;</li>
@@ -54,57 +76,39 @@
 <li>des billets pour les événements organisés par VYBZ (conventions, stages).</li>
 </ul>
 <p>Les présentes CGV s'appliquent à l'ensemble des commandes effectuées sur le Site.</p>
-<p>Toute commande implique l'acceptation pleine et entière des présentes CGV.</p>
-<h2 id="s2">2. Produits et services</h2>
-<p>Les caractéristiques essentielles de chaque produit ou service sont présentées sur sa page de vente.</p>
+<p>Toute commande implique l'acceptation pleine et entière des présentes CGV.</p></section><section class="ls" id="s2"><h2><span>2</span>Produits et services</h2><p>Les caractéristiques essentielles de chaque produit ou service sont présentées sur sa page de vente.</p>
 <p>Les mix et finaux sont fournis sous forme de fichiers numériques téléchargeables depuis l'espace client.</p>
 <p>Les billets d'événement sont nominatifs et donnent accès à l'événement choisi, pour la ou les journées correspondant au tarif sélectionné.</p>
 <p>Les prestations de mix personnalisé sont réalisées selon les éléments, choix et informations communiqués par le client dans le cadre de sa commande.</p>
-<p>VYBZ peut être amené à refuser une demande lorsque celle-ci est techniquement irréalisable, contraire à la loi ou aux droits de tiers.</p>
-<h2 id="s3">3. Prix</h2>
-<p>Les prix affichés sur le Site sont indiqués en euros.</p>
+<p>VYBZ peut être amené à refuser une demande lorsque celle-ci est techniquement irréalisable, contraire à la loi ou aux droits de tiers.</p></section><section class="ls" id="s3"><h2><span>3</span>Prix</h2><p>Les prix affichés sur le Site sont indiqués en euros.</p>
 <p>Les prix applicables sont ceux affichés au moment de la validation de la commande.</p>
 <p>Les éventuelles réductions, promotions ou codes promotionnels sont soumis aux conditions indiquées sur le Site. Deux codes promotionnels au maximum peuvent être utilisés par commande.</p>
 <p>Les remises par pack s'appliquent automatiquement aux mix de la boutique, hors finaux et hors mix personnalisés.</p>
 <p>TVA non applicable, article 293 B du Code général des impôts. Les prix indiqués sont les prix nets à payer.</p>
-<p>Les frais éventuellement applicables sont indiqués au client avant la validation définitive de la commande.</p>
-<h2 id="s4">4. Commande</h2>
-<p>La création d'un compte client est nécessaire pour ajouter des articles au panier et passer commande. Le client est responsable de la confidentialité de ses identifiants.</p>
+<p>Les frais éventuellement applicables sont indiqués au client avant la validation définitive de la commande.</p></section><section class="ls" id="s4"><h2><span>4</span>Commande</h2><p>La création d'un compte client est nécessaire pour ajouter des articles au panier et passer commande. Le client est responsable de la confidentialité de ses identifiants.</p>
 <p>Le client sélectionne le ou les produits ou services qu'il souhaite acheter et les ajoute à son panier.</p>
 <p>Avant le paiement, le client peut vérifier et modifier les éléments de sa commande.</p>
 <p>La commande devient définitive après validation du paiement.</p>
 <p>La commande est confirmée au client et reste consultable à tout moment dans son espace client.</p>
 <p>Un même mix ne peut être acheté qu'une seule fois par compte.</p>
-<p>VYBZ se réserve le droit d'annuler une commande en cas de problème technique, de fraude présumée, de paiement refusé ou de demande manifestement contraire aux présentes CGV.</p>
-<h2 id="s5">5. Paiement</h2>
-<p>Le paiement est effectué par carte bancaire, PayPal, Apple Pay ou Google Pay, selon les moyens proposés au moment de la commande.</p>
+<p>VYBZ se réserve le droit d'annuler une commande en cas de problème technique, de fraude présumée, de paiement refusé ou de demande manifestement contraire aux présentes CGV.</p></section><section class="ls" id="s5"><h2><span>5</span>Paiement</h2><p>Le paiement est effectué par carte bancaire, PayPal, Apple Pay ou Google Pay, selon les moyens proposés au moment de la commande.</p>
 <p>Le paiement doit être réalisé intégralement au moment de la commande, sauf indication contraire.</p>
-<p>Les informations bancaires sont traitées par le prestataire de paiement utilisé sur le Site et ne sont pas directement conservées par VYBZ.</p>
-<h2 id="s6">6. Livraison des contenus numériques</h2>
-<p>Les produits numériques sont généralement mis à disposition après confirmation du paiement.</p>
+<p>Les informations bancaires sont traitées par le prestataire de paiement utilisé sur le Site et ne sont pas directement conservées par VYBZ.</p></section><section class="ls" id="s6"><h2><span>6</span>Livraison des contenus numériques</h2><p>Les produits numériques sont généralement mis à disposition après confirmation du paiement.</p>
 <p>Les fichiers achetés sont téléchargeables depuis l'espace client, onglet « Mes commandes », et restent disponibles pour un nouveau téléchargement.</p>
 <p>Si un mix est retiré de la boutique après son achat, il reste accessible au client qui l'a acheté.</p>
 <p>VYBZ ne peut être tenu responsable d'un problème de téléchargement résultant d'un équipement, d'une connexion Internet ou d'un logiciel incompatible utilisé par le client.</p>
-<p>En cas de difficulté technique liée au fichier fourni, le client peut contacter VYBZ à l'adresse <a href="mailto:vybz.std@gmail.com">vybz.std@gmail.com</a>.</p>
-<h2 id="s7">7. Prestations de mix personnalisé</h2>
-<p>La commande d'un mix personnalisé (Custom Mix) nécessite un compte client.</p>
+<p>En cas de difficulté technique liée au fichier fourni, le client peut contacter VYBZ à l'adresse <a href="mailto:vybz.std@gmail.com">vybz.std@gmail.com</a>.</p></section><section class="ls" id="s7"><h2><span>7</span>Prestations de mix personnalisé</h2><p>La commande d'un mix personnalisé (Custom Mix) nécessite un compte client.</p>
 <p>Le client dépose les éléments nécessaires à la création de son mix (morceaux, photo de pochette, consignes) dans son espace client, onglet « Custom Mix », puis confirme l'envoi. Chaque fichier déposé est limité à 500 Mo.</p>
 <p>Le client garantit disposer des droits ou autorisations nécessaires concernant les éléments qu'il transmet à VYBZ et autorise VYBZ à les utiliser exclusivement dans le cadre de l'exécution de la prestation.</p>
 <p>Les caractéristiques de chaque formule et de chaque option (finaux, Pack communication, piste par piste, etc.) sont précisées sur la page Custom Mix.</p>
 <p>Le mix est réalisé dans un délai indicatif de 1 à 2 semaines à compter de la réception d'un dossier complet. Ce délai peut varier selon la complexité de la demande et le volume de commandes.</p>
-<p>Les livrables sont mis à disposition dans l'espace client, où le client peut suivre l'avancement de sa commande et les télécharger.</p>
-<h2 id="s8">8. Modifications d'une création personnalisée</h2>
-<p>Le client dispose de 2 demandes de retouches au maximum, à formuler dans les 7 jours suivant la réception de son mix, depuis son espace client.</p>
-<p>Toute demande supplémentaire dépassant le périmètre initial de la commande peut faire l'objet d'une facturation complémentaire après accord du client.</p>
-<h2 id="s9">9. Billets d'événement</h2>
-<p>Les billets sont nominatifs : le client renseigne le prénom, le nom et les coordonnées de chaque participant lors de la réservation. Le nombre de billets par commande peut être limité pour chaque événement.</p>
+<p>Les livrables sont mis à disposition dans l'espace client, où le client peut suivre l'avancement de sa commande et les télécharger.</p></section><section class="ls" id="s8"><h2><span>8</span>Modifications d'une création personnalisée</h2><p>Le client dispose de 2 demandes de retouches au maximum, à formuler dans les 7 jours suivant la réception de son mix, depuis son espace client.</p>
+<p>Toute demande supplémentaire dépassant le périmètre initial de la commande peut faire l'objet d'une facturation complémentaire après accord du client.</p></section><section class="ls" id="s9"><h2><span>9</span>Billets d'événement</h2><p>Les billets sont nominatifs : le client renseigne le prénom, le nom et les coordonnées de chaque participant lors de la réservation. Le nombre de billets par commande peut être limité pour chaque événement.</p>
 <p>Les billets sont disponibles dans l'espace client, onglet « Mes billets ». Chaque billet comporte un QR code à présenter à l'entrée de l'événement, sur téléphone ou imprimé.</p>
 <p>Les billets ne sont ni annulables, ni échangeables, ni remboursables, y compris lorsqu'ils ont été achetés pour une autre personne.</p>
 <p>Un billet peut être cédé gratuitement à une autre personne. Le client en fait la demande à VYBZ via la page Contact ; VYBZ modifie alors le nom du participant, le numéro et le QR code du billet restant inchangés.</p>
 <p>Le programme (horaires, cours, intervenants) est donné à titre indicatif et peut être adapté par VYBZ. En cas d'annulation de l'événement par VYBZ, le prix des billets concernés est remboursé.</p>
-<p>Un code promotionnel peut être offert aux participants présents à l'événement, selon les conditions indiquées sur la page de l'événement.</p>
-<h2 id="s10">10. Droit de rétractation</h2>
-<p>Conformément au Code de la consommation, le consommateur bénéficie en principe d'un délai de rétractation de quatorze jours pour les contrats conclus à distance.</p>
+<p>Un code promotionnel peut être offert aux participants présents à l'événement, selon les conditions indiquées sur la page de l'événement.</p></section><section class="ls" id="s10"><h2><span>10</span>Droit de rétractation</h2><p>Conformément au Code de la consommation, le consommateur bénéficie en principe d'un délai de rétractation de quatorze jours pour les contrats conclus à distance.</p>
 <p>Toutefois, concernant la fourniture d'un contenu numérique non fourni sur support matériel, le droit de rétractation peut être perdu lorsque l'exécution commence avant la fin du délai de rétractation après accord préalable exprès du consommateur et renoncement exprès à son droit de rétractation.</p>
 <p>Lorsqu'une commande concerne un contenu numérique immédiatement accessible, le client sera informé de cette situation et, lorsque nécessaire, invité à donner son accord exprès avant le début de l'exécution.</p>
 <p>Pour les prestations personnalisées, les modalités relatives au droit de rétractation seront précisées au moment de la commande lorsque les règles applicables le permettent.</p>
@@ -114,12 +118,8 @@
 <li>les biens ou prestations confectionnés selon les spécifications du consommateur ou nettement personnalisés, comme les mix personnalisés ;</li>
 <li>les prestations d'activités de loisirs fournies à une date ou à une période déterminée, comme les billets d'événement.</li>
 </ul>
-<p>En conséquence, aucun achat n'est remboursable (mix, finaux, mix personnalisés et billets d'événement), sous réserve des garanties légales et du cas d'annulation d'un événement par VYBZ.</p>
-<h2 id="s11">11. Garanties légales</h2>
-<p>Le consommateur bénéficie des garanties légales applicables, notamment de la garantie légale de conformité et de la garantie contre les vices cachés, dans les conditions prévues par la réglementation française.</p>
-<p>Aucune disposition des présentes CGV ne limite les droits dont bénéficie légalement le consommateur.</p>
-<h2 id="s12">12. Propriété intellectuelle</h2>
-<p>Les contenus proposés par VYBZ, notamment les mix, fichiers audio, covers, visuels, textes, éléments graphiques, logos et créations, sont protégés par les règles relatives à la propriété intellectuelle.</p>
+<p>En conséquence, aucun achat n'est remboursable (mix, finaux, mix personnalisés et billets d'événement), sous réserve des garanties légales et du cas d'annulation d'un événement par VYBZ.</p></section><section class="ls" id="s11"><h2><span>11</span>Garanties légales</h2><p>Le consommateur bénéficie des garanties légales applicables, notamment de la garantie légale de conformité et de la garantie contre les vices cachés, dans les conditions prévues par la réglementation française.</p>
+<p>Aucune disposition des présentes CGV ne limite les droits dont bénéficie légalement le consommateur.</p></section><section class="ls" id="s12"><h2><span>12</span>Propriété intellectuelle</h2><p>Les contenus proposés par VYBZ, notamment les mix, fichiers audio, covers, visuels, textes, éléments graphiques, logos et créations, sont protégés par les règles relatives à la propriété intellectuelle.</p>
 <p>L'achat d'un produit numérique ne constitue pas une cession générale des droits de propriété intellectuelle attachés au contenu.</p>
 <p>Sauf autorisation expresse de VYBZ, il est interdit de :</p>
 <ul>
@@ -129,39 +129,22 @@
 <li>partager les liens de téléchargement ;</li>
 <li>copier ou exploiter commercialement les contenus en dehors des usages autorisés.</li>
 </ul>
-<p>Les conditions particulières d'utilisation éventuellement précisées sur la fiche produit prévalent pour le produit concerné.</p>
-<h2 id="s13">13. Responsabilité du client</h2>
-<p>Le client est responsable de l'utilisation qu'il fait des contenus achetés.</p>
-<p>Il lui appartient notamment de s'assurer que l'utilisation des contenus musicaux dans le cadre de son activité professionnelle ou de ses cours respecte les autorisations, licences et obligations éventuellement applicables.</p>
-<h2 id="s14">14. Responsabilité de VYBZ</h2>
-<p>VYBZ met en œuvre les moyens nécessaires afin d'assurer le bon fonctionnement du Site et la fourniture des produits et services.</p>
-<p>VYBZ ne peut toutefois être tenu responsable des interruptions liées à des événements indépendants de sa volonté, notamment des défaillances d'hébergement, de connexion Internet, de prestataires techniques ou de paiement.</p>
-<h2 id="s15">15. Service client et réclamations</h2>
-<p>Pour toute question ou réclamation, le client peut contacter VYBZ :</p>
+<p>Les conditions particulières d'utilisation éventuellement précisées sur la fiche produit prévalent pour le produit concerné.</p></section><section class="ls" id="s13"><h2><span>13</span>Responsabilité du client</h2><p>Le client est responsable de l'utilisation qu'il fait des contenus achetés.</p>
+<p>Il lui appartient notamment de s'assurer que l'utilisation des contenus musicaux dans le cadre de son activité professionnelle ou de ses cours respecte les autorisations, licences et obligations éventuellement applicables.</p></section><section class="ls" id="s14"><h2><span>14</span>Responsabilité de VYBZ</h2><p>VYBZ met en œuvre les moyens nécessaires afin d'assurer le bon fonctionnement du Site et la fourniture des produits et services.</p>
+<p>VYBZ ne peut toutefois être tenu responsable des interruptions liées à des événements indépendants de sa volonté, notamment des défaillances d'hébergement, de connexion Internet, de prestataires techniques ou de paiement.</p></section><section class="ls" id="s15"><h2><span>15</span>Service client et réclamations</h2><p>Pour toute question ou réclamation, le client peut contacter VYBZ :</p>
 <p>E-mail : <a href="mailto:vybz.std@gmail.com">vybz.std@gmail.com</a></p>
 <p>Formulaire : page <a href="contact.html">Contact</a> du Site.</p>
-<p>VYBZ s'engage à examiner toute réclamation avec attention et à rechercher une solution amiable.</p>
-<h2 id="s16">16. Médiation de la consommation</h2>
-<p>Conformément à la réglementation applicable, le consommateur peut, après avoir adressé une réclamation préalable à VYBZ et en l'absence de résolution amiable, recourir gratuitement au médiateur de la consommation dont relève VYBZ.</p>
+<p>VYBZ s'engage à examiner toute réclamation avec attention et à rechercher une solution amiable.</p></section><section class="ls" id="s16"><h2><span>16</span>Médiation de la consommation</h2><p>Conformément à la réglementation applicable, le consommateur peut, après avoir adressé une réclamation préalable à VYBZ et en l'absence de résolution amiable, recourir gratuitement au médiateur de la consommation dont relève VYBZ.</p>
 <p>Médiateur : [NOM DU MÉDIATEUR À COMPLÉTER]</p>
 <p>Adresse : [À COMPLÉTER]</p>
 <p>Site internet : [À COMPLÉTER]</p>
-<p>Les coordonnées du médiateur doivent également être accessibles sur le Site et dans les documents commerciaux concernés.</p>
-<h2 id="s17">17. Données personnelles</h2>
-<p>Les données personnelles collectées lors des commandes, créations de compte, réservations de billets, demandes de mix personnalisé, formulaires ou inscriptions à la newsletter sont traitées conformément à la Politique de confidentialité de VYBZ.</p>
-<h2 id="s18">18. Cookies</h2>
-<p>Le Site peut utiliser des cookies et autres traceurs. Les modalités d'utilisation de ces technologies sont détaillées dans la Politique de cookies.</p>
-<h2 id="s19">19. Modification des CGV</h2>
-<p>VYBZ peut modifier les présentes CGV afin de tenir compte notamment de l'évolution de ses services ou de la réglementation.</p>
-<p>Les CGV applicables à une commande sont celles acceptées par le client au moment de cette commande.</p>
-<h2 id="s20">20. Droit applicable</h2>
-<p>Les présentes CGV sont soumises au droit français.</p>
-<p>En cas de litige, le consommateur conserve la possibilité de recourir aux mécanismes de médiation et aux juridictions compétentes conformément aux règles légales applicables.</p>
-<h2 id="s21">21. Contact</h2>
-<p>Pour toute question concernant les présentes CGV :</p>
+<p>Les coordonnées du médiateur doivent également être accessibles sur le Site et dans les documents commerciaux concernés.</p></section><section class="ls" id="s17"><h2><span>17</span>Données personnelles</h2><p>Les données personnelles collectées lors des commandes, créations de compte, réservations de billets, demandes de mix personnalisé, formulaires ou inscriptions à la newsletter sont traitées conformément à la Politique de confidentialité de VYBZ.</p></section><section class="ls" id="s18"><h2><span>18</span>Cookies</h2><p>Le Site peut utiliser des cookies et autres traceurs. Les modalités d'utilisation de ces technologies sont détaillées dans la Politique de cookies.</p></section><section class="ls" id="s19"><h2><span>19</span>Modification des CGV</h2><p>VYBZ peut modifier les présentes CGV afin de tenir compte notamment de l'évolution de ses services ou de la réglementation.</p>
+<p>Les CGV applicables à une commande sont celles acceptées par le client au moment de cette commande.</p></section><section class="ls" id="s20"><h2><span>20</span>Droit applicable</h2><p>Les présentes CGV sont soumises au droit français.</p>
+<p>En cas de litige, le consommateur conserve la possibilité de recourir aux mécanismes de médiation et aux juridictions compétentes conformément aux règles légales applicables.</p></section><section class="ls" id="s21"><h2><span>21</span>Contact</h2><p>Pour toute question concernant les présentes CGV :</p>
 <p>VYBZ</p>
-<p>E-mail : <a href="mailto:vybz.std@gmail.com">vybz.std@gmail.com</a></p></article>
+<p>E-mail : <a href="mailto:vybz.std@gmail.com">vybz.std@gmail.com</a></p></section><div class="lcta"><div><b>Une question sur ce document ?</b><small>Écris-nous, on te répond rapidement.</small></div><a class="btn" href="contact.html">Nous contacter</a></div></article>
 </div></section>
+<button type="button" class="ltop" aria-label="Revenir en haut"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 </main>
 <script src="assets/sb.js"></script>
 <script src="assets/app.js"></script>
@@ -169,6 +152,15 @@
 {
 
 }
+</script>
+<script>
+(()=>{const L=[...document.querySelectorAll('.ltoc nav a')],S=L.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean),bar=document.querySelector('.lbar i'),top=document.querySelector('.ltop'),t=document.querySelector('.ltoc');
+if(t&&matchMedia('(min-width:901px)').matches)t.open=true;
+const on=()=>{const y=scrollY+140;let k=0;S.forEach((s,i)=>{if(s.offsetTop<=y)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));
+  const d=document.querySelector('.ldoc'),r=d.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.35-r.top)/(r.height-innerHeight*.5)));if(bar)bar.style.width=(p*100).toFixed(1)+'%';top.classList.toggle('on',scrollY>700)};
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+L.forEach(a=>a.addEventListener('click',()=>{if(matchMedia('(max-width:900px)').matches)t.open=false}));
+top.onclick=()=>scrollTo({top:0,behavior:'smooth'})})();
 </script>
 </body>
 </html>
