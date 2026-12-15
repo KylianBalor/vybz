@@ -341,13 +341,52 @@ body>footer,footer{display:none}
 .mmore{margin-top:14px;text-align:center}
 @media (max-width:1100px){.mk{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:800px){.mh{grid-template-columns:minmax(0,1fr) 22px}.mh .mct,.mh .mch{grid-column:1/2}.mch{justify-content:flex-start}.md{grid-template-columns:1fr}.mk{grid-template-columns:1fr 1fr}}
+
+.par{display:flex;flex-wrap:wrap;gap:8px}.par label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font:600 13px Montserrat;cursor:pointer;transition:border-color .2s,background .2s}
+#parea.par label{min-height:0;height:auto;margin:0;line-height:1.2;width:auto}#parea.par input{min-height:0;padding:0;flex:none}
+.par input{accent-color:var(--v);width:16px;height:16px;margin:0}.par label:has(input:checked){border-color:var(--v);background:rgba(146,114,232,.18)}.par label:has(input:disabled){opacity:.55;cursor:default}
+
+/* Ebooks & formations */
+.lcv{position:relative;aspect-ratio:3/4;border-radius:8px 18px 18px 8px;overflow:hidden;color:#fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08);container-type:inline-size;isolation:isolate}
+.lcv::before{content:"";position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 70%,transparent);z-index:2}
+.lcv.lv1{background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.55),transparent 45%),linear-gradient(155deg,#DFD3FB,#9272E8 75%);color:#17213C}
+.lcv.lv2{background:radial-gradient(circle at 85% 10%,rgba(223,211,251,.45),transparent 45%),linear-gradient(155deg,#9272E8,#3a2a86 70%,#17213C)}
+.lcv.lv3{background:radial-gradient(circle at 85% 12%,rgba(255,138,61,.45),transparent 45%),linear-gradient(155deg,#2a1f63,#17213C 60%,#0b0f1d)}
+.lcvi{position:absolute;inset:0;padding:9cqw 9cqw 10cqw 12cqw;display:flex;flex-direction:column;z-index:1}
+.lcvt{font:800 4.2cqw Montserrat;letter-spacing:.18em;opacity:.85}
+.lcvn{font:900 52cqw/1 Poppins;margin:2cqw 0 0 -2cqw;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:.7cqw currentColor;opacity:.9}
+.lcv.lv1 .lcvn{-webkit-text-stroke-color:#17213C}
+.lcvl{font:800 3.8cqw Montserrat;letter-spacing:.12em;margin-top:auto;opacity:.85}
+.lcvi strong{font:900 9.4cqw/1.02 Poppins;letter-spacing:-.03em;margin-top:2.5cqw;font-style:italic}
+.lcvi small{font:600 4.4cqw/1.3 Montserrat;opacity:.8;margin-top:2cqw}
+.lcvw{position:absolute;right:9cqw;top:9cqw;width:22cqw;height:12cqw;background:repeating-linear-gradient(90deg,currentColor 0 1.4cqw,transparent 1.4cqw 3cqw);-webkit-mask:linear-gradient(180deg,transparent 0 20%,#000 20% 80%,transparent 80%),radial-gradient(circle,#000,transparent);mask:linear-gradient(0deg,#000,#000);opacity:.35;clip-path:polygon(0 60%,10% 30%,20% 70%,30% 10%,40% 55%,50% 25%,60% 80%,70% 35%,80% 60%,90% 15%,100% 50%,100% 100%,0 100%)}
+.lcv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
+.lcv.k-formation{border-radius:18px}.lcv.k-formation::before{display:none}
+.lcv.k-formation .lcvi{padding:7cqw 8cqw}.lcv.k-formation .lcvn{position:absolute;right:6cqw;bottom:-4cqw;font-size:36cqw;margin:0}.lcv.k-formation .lcvt{font-size:3.2cqw}.lcv.k-formation .lcvl{font-size:3cqw;max-width:60%}.lcv.k-formation .lcvi strong{font-size:7.4cqw;max-width:64%}.lcv.k-formation .lcvi small{font-size:3.4cqw;max-width:60%}.lcv.k-formation .lcvw{width:15cqw;height:8cqw;right:8cqw;top:7cqw}
+.ltabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}.ltabs button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Montserrat;cursor:pointer}.ltabs button[aria-pressed="true"]{background:var(--v);border-color:var(--v);color:#fff}
+.evth .lcv{width:100%;height:100%;aspect-ratio:auto;border-radius:6px 14px 14px 6px;box-shadow:none}.evth .lcv.k-formation{border-radius:14px}
+.lpv{width:100%;max-width:260px;margin:0 auto 2px}.lpv .lcv{width:100%}
+.lseed{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(146,114,232,.18),rgba(146,114,232,.04));border:1px solid rgba(146,114,232,.35);margin-bottom:16px}.lseed p{margin:0;font-size:14px}.lseed .btn{width:auto}
+.lrow{display:grid;gap:10px;padding:14px;border-radius:18px;background:rgba(8,12,28,.35);border:1px solid var(--line);margin-bottom:10px}
+.lrow .lrh{display:flex;gap:8px;align-items:center}.lrow .lrh b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(146,114,232,.2);color:var(--lav);font:800 13px Poppins}
+.lrow input,.lrow textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:10px 14px;font:15px Poppins}.lrow textarea{resize:vertical;min-height:70px;line-height:1.55}.lrow input:focus,.lrow textarea:focus{outline:2px solid var(--v);outline-offset:1px;border-color:transparent}.lrow .lrh input{flex:1;min-height:44px}.lrow .field{margin:0}.lrow textarea{width:100%}
+.lrow .ic{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;padding:0}.lrow .ic:hover{color:var(--ink);border-color:var(--lav)}.lrow .ic:disabled{opacity:.3;cursor:default}
+.lchi{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lchi img{width:120px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#0b0f1d}.lchi .btn{width:auto;min-height:38px;padding:0 14px;font-size:12px}.lchi .rm{background:none;border:0;color:var(--mute);font:600 12px Montserrat;text-decoration:underline;cursor:pointer}
+.ldt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 38px;gap:10px;align-items:end;margin-bottom:10px}.ldt .field{margin:0}.ldt .field label{font-size:12px;color:var(--mute)}.ldt .ic{flex:none;width:38px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mod{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,opacity .2s}
+.mod.on{border-color:rgba(146,114,232,.55);background:linear-gradient(150deg,rgba(146,114,232,.16),var(--card) 60%)}
+.mod .mi{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:rgba(146,114,232,.18);color:var(--lav)}.mod:not(.on) .mi{background:rgba(255,255,255,.06);color:var(--mute)}
+.mod h3{margin:0;font-size:19px}.mod p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
+.mod .sw{margin:auto 0 0;padding-top:6px}.mod .mst{font:700 12px Montserrat;letter-spacing:.06em;text-transform:uppercase}.mod.on .mst{color:var(--lav)}.mod:not(.on) .mst{color:var(--mute)}
+@media (max-width:760px){.ldt{grid-template-columns:1fr 1fr}.ldt .field:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <main>
 <div class="adm">
 <aside class="aside"><div class="abrand"><small>VYBZ</small><strong>Espace admin</strong></div>
-  <nav class="tabs" role="tablist" aria-label="Sections de l'admin"><p class="ng">Ventes</p><button role="tab" data-tab="stats" aria-selected="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tableau de bord</span></button><button role="tab" data-tab="orders" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Commandes</span></button><p class="ng">Catalogue</p><button role="tab" data-tab="prod" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span>Mix &amp; finaux</span></button><button role="tab" data-tab="promo" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Promotions</span></button><p class="ng">Clients</p><button role="tab" data-tab="mem" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Membres</span></button><button role="tab" data-tab="cmix" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Custom Mix<span class="tbn" id="cmN" hidden></span></span></button><p class="ng">Événements</p><button role="tab" data-tab="ev" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Événements</span></button><button role="tab" data-tab="scan" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Scanner les billets</span></button><p class="ng">Communauté</p><button role="tab" data-tab="amb" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Ambassadeurs</span></button><button role="tab" data-tab="part" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5 5 0 0 1 6.1-.8L21 6M3 6l7.5 7.5"/></svg><span>Partenaires</span></button><button role="tab" data-tab="soc" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Réseaux sociaux</span></button></nav>
+  <nav class="tabs" role="tablist" aria-label="Sections de l'admin"><p class="ng">Ventes</p><button role="tab" data-tab="stats" aria-selected="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tableau de bord</span></button><button role="tab" data-tab="orders" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Commandes</span></button><p class="ng">Catalogue</p><button role="tab" data-tab="prod" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span>Mix &amp; finaux</span></button><button role="tab" data-tab="promo" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Promotions</span></button><p class="ng">Clients</p><button role="tab" data-tab="mem" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Membres</span></button><button role="tab" data-tab="cmix" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Custom Mix<span class="tbn" id="cmN" hidden></span></span></button><p class="ng">Événements</p><button role="tab" data-tab="ev" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Événements</span></button><button role="tab" data-tab="scan" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Scanner les billets</span></button><p class="ng">Contenus</p><button role="tab" data-tab="learn" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h5"/></svg><span>Ebooks &amp; formations</span></button><p class="ng">Communauté</p><button role="tab" data-tab="amb" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Ambassadeurs</span></button><button role="tab" data-tab="part" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5 5 0 0 1 6.1-.8L21 6M3 6l7.5 7.5"/></svg><span>Partenaires</span></button><button role="tab" data-tab="soc" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Réseaux sociaux</span></button><p class="ng">Réglages</p><button role="tab" data-tab="mods" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><span>Sections du site</span></button></nav>
   <div class="afoot"><p class="note" id="note" role="status"></p><a href="index.html" class="aback">← Retour au site</a></div></aside>
 <div class="amain">
 <section class="band pane" id="p-stats" style="padding-top:36px"><div class="wrap">
@@ -443,6 +482,19 @@ body>footer,footer{display:none}
   <div id="mList"></div>
 </div></section>
 
+<section class="band pane" id="p-learn" hidden style="padding-top:36px"><div class="wrap">
+  <div class="phd"><div><h2>Ebooks &amp; formations</h2><p>Les ebooks payants et les formations (dates, lieu, niveau) de la page Ebooks &amp; formations.</p></div><div class="mact"><button class="btn ghost" id="newEb" type="button">+ Nouvel ebook</button><button class="btn fill" id="newFo" type="button">+ Nouvelle formation</button></div></div>
+  <div id="lSeed" hidden></div>
+  <div class="ltabs" id="lTabs" role="group" aria-label="Filtrer"><button type="button" data-lk="" aria-pressed="true">Tout</button><button type="button" data-lk="ebook" aria-pressed="false">Ebooks</button><button type="button" data-lk="formation" aria-pressed="false">Formations</button></div>
+  <div id="lList"><p class="hint">Chargement...</p></div>
+  <div id="lBuy" hidden></div>
+</div></section>
+<section class="band pane" id="p-mods" hidden style="padding-top:36px"><div class="wrap">
+  <div class="phd"><div><h2>Sections du site</h2><p>Active ou désactive une partie du site. Une section désactivée disparaît du menu, du pied de page et de l'espace membre ; sa page affiche « Bientôt de retour ».</p></div></div>
+  <div class="mods" id="modList"></div>
+  <p class="hint" style="margin-top:16px">Les achats déjà faits restent accessibles aux clients dans leur espace (mix, billets, ebooks). L'admin garde tous ses onglets.</p>
+  <p class="err" id="modErr" role="alert"></p>
+</div></section>
 <section class="band pane" id="p-scan" hidden style="padding-top:36px"><div class="wrap">
   <div class="phd"><div><h2>Scanner les billets</h2><p>Scanne le QR code d'un billet, valide la présence : le code promo boutique du billet s'active.</p></div></div>
   <div class="scg">
@@ -544,8 +596,9 @@ body>footer,footer{display:none}
     </div>
     </section>
 <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><h3>Conditions</h3><p>Sur quels articles et à quelles dates.</p></div></header>
-<div class="row2">
-      <div class="field"><label for="pscope">S'applique à</label><select id="pscope"><option value="all">Tout le catalogue</option><option value="collection">Une collection</option><option value="type">Un type d'article</option><option value="product">Des produits précis</option><option value="price">Les articles à un prix donné</option><option value="cmix">Custom Mix uniquement</option></select></div>
+<div class="field"><label>Sections concernées *</label><div class="par" id="parea"><label><input type="checkbox" value="shop"><span>Boutique</span></label><label><input type="checkbox" value="cmix"><span>Custom Mix</span></label><label><input type="checkbox" value="events"><span>Événements</span></label><label><input type="checkbox" value="learn"><span>Ebooks &amp; formations</span></label></div><p class="hint" id="pareaH" style="margin:6px 0 0"></p></div>
+<div class="row2" id="pscF">
+      <div class="field"><label for="pscope">Articles de la boutique</label><select id="pscope"><option value="all">Tout le catalogue</option><option value="collection">Une collection</option><option value="type">Un type d'article</option><option value="product">Des produits précis</option><option value="price">Les articles à un prix donné</option></select></div>
       <div class="field" id="psvF" hidden><label for="psv" id="psvL">Valeur</label><input id="psv" list="dlScope" maxlength="200"></div>
     </div>
     <div class="row3">
@@ -554,9 +607,8 @@ body>footer,footer{display:none}
       <div class="field"><label for="pend">Fin (date et heure)</label><input id="pend" type="datetime-local"></div>
     </div>
     </section>
-<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><div><h3>Options</h3><p>Cumul, Custom Mix et packs.</p></div></header>
+<section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><div><h3>Options</h3><p>Cumul et packs.</p></div></header>
 <div style="margin:4px 0 12px"><button type="button" class="tgl" id="pstack" aria-pressed="true"><i aria-hidden="true"></i><span>Cumulable avec les autres offres</span></button><p class="hint" style="margin:6px 0 0" id="pstackH"></p></div>
-    <div id="pcmF" style="margin:4px 0 12px"><button type="button" class="tgl" id="pcm" aria-pressed="false"><i aria-hidden="true"></i><span>Inclure le Custom Mix et ses options</span></button><p class="hint" style="margin:6px 0 0">Si activé, la réduction s'applique aussi aux formules et options Custom Mix.</p></div>
     <div id="ppF" style="margin:4px 0 12px"><button type="button" class="tgl" id="ppause" aria-pressed="false"><i aria-hidden="true"></i><span>Mettre les packs en pause pendant cette promo</span></button><p class="hint" style="margin:6px 0 0">Les packs se désactivent tout seuls au début de la promo et reviennent à sa fin.</p></div>
     </section>
 <p class="hint" id="pprev"></p>
@@ -676,6 +728,41 @@ body>footer,footer{display:none}
           <div class="field"><label for="ePVal" id="ePValL">Valeur (%)</label><input id="ePVal" type="number" min="0" step="0.01"></div>
           <div class="field"><label for="ePDays">Valable (jours après le scan)</label><input id="ePDays" type="number" min="0" step="1" placeholder="0 = sans limite"></div></div></section>
 </div>
+    </div>
+  </form>
+</div>
+<div class="drawer" id="ldr" hidden>
+  <form class="sheet" id="lF" novalidate>
+    <div class="shead"><h2 id="lT" style="font-size:26px">Nouvel ebook</h2><div style="display:flex;gap:10px;align-items:center"><button class="btn fill" id="lSave" type="submit">Enregistrer</button><button type="button" class="icon-btn" id="lX" aria-label="Fermer">✕</button></div></div>
+    <p class="err" id="lErr" role="alert"></p>
+    <div class="evsg">
+      <div class="side"><div id="lPv" class="lpv"></div><label class="btn ghost up" id="lUp"><input type="file" id="lFile" accept="image/*" hidden>Importer une couverture</label><button type="button" class="rm" id="lRm" hidden>Retirer la couverture</button><p class="hint">Format portrait conseillé (3:4). Sans image, une couverture VYBZ est générée selon le niveau.</p></div>
+      <div>
+        <section class="esec"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span><div><h3>L'essentiel</h3><p>Ce qui s'affiche sur la carte et en haut de la fiche.</p></div></header>
+          <div class="row2"><div class="field"><label for="lKind">Type</label><select id="lKind"><option value="ebook">Ebook</option><option value="formation">Formation</option></select></div>
+            <div class="field"><label for="lStatus">Statut</label><select id="lStatus"><option value="on">En vente</option><option value="soon">Bientôt (sans achat)</option><option value="hidden">Masqué</option><option value="done">Terminé</option></select></div></div>
+          <div class="field"><label for="lTitle">Titre *</label><input id="lTitle" maxlength="120" placeholder="Ex. : Les bases d'Ableton Live 12"></div>
+          <div class="field"><label for="lSub">Sous-titre</label><input id="lSub" maxlength="160"></div>
+          <div class="row3"><div class="field"><label for="lLevel">Niveau</label><select id="lLevel"><option value="1">Niveau 1 · Débutant</option><option value="2">Niveau 2 · Intermédiaire</option><option value="3">Niveau 3 · Avancé</option></select></div>
+            <div class="field"><label for="lPrice">Prix (€) *</label><input id="lPrice" type="number" min="0" step="0.01"></div>
+            <div class="field"><label for="lOrder">Ordre d'affichage</label><input id="lOrder" type="number" step="1" placeholder="1 = en premier"></div></div>
+          <div class="field"><label for="lDesc">Description</label><textarea id="lDesc" rows="5" maxlength="6000"></textarea></div>
+          <div class="field"><label for="lPts">Ce que tu vas apprendre <small class="hint">(une ligne par point)</small></label><textarea id="lPts" rows="4" maxlength="2000"></textarea></div></section>
+        <section class="esec" data-for="ebook"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg></span><div><h3>Contenu de l'ebook</h3><p>Les chapitres, lus par le client dans son espace après l'achat. Le 1er chapitre sert d'extrait gratuit.</p></div></header>
+          <div class="field" style="max-width:220px"><label for="lPages">Nombre de pages</label><input id="lPages" type="number" min="0" step="1"></div>
+          <div id="lCh"></div><button type="button" class="btn ghost" id="lChAdd" style="margin-bottom:16px">+ Ajouter un chapitre</button></section>
+        <section class="esec" data-for="formation"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Dates et lieu</h3><p>Une ligne par séance.</p></div></header>
+          <div id="lDates"></div><button type="button" class="btn ghost" id="lDateAdd" style="margin-bottom:16px">+ Ajouter une date</button>
+          <div class="row3"><div class="field"><label for="lFmt">Format</label><select id="lFmt"><option value="onsite">En présentiel</option><option value="online">En ligne</option></select></div>
+            <div class="field"><label for="lDur">Durée</label><input id="lDur" maxlength="60" placeholder="Ex. : 2 jours · 12 h"></div>
+            <div class="field"><label for="lTrainer">Formateur</label><input id="lTrainer" maxlength="120"></div></div>
+          <div class="row3" id="lWhere"><div class="field"><label for="lPlace">Lieu</label><input id="lPlace" maxlength="120" placeholder="Studio, salle..."></div><div class="field"><label for="lCity">Ville</label><input id="lCity" maxlength="80"></div><div class="field"><label for="lAddr">Adresse</label><input id="lAddr" maxlength="200"></div></div></section>
+        <section class="esec" data-for="formation"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><div><h3>Programme</h3><p>Les étapes de la formation et les prérequis.</p></div></header>
+          <div id="lProg"></div><button type="button" class="btn ghost" id="lProgAdd" style="margin-bottom:16px">+ Ajouter une étape</button>
+          <div class="field"><label for="lPre">Prérequis</label><textarea id="lPre" rows="2" maxlength="400" placeholder="Ex. : un ordinateur avec Ableton Live 12 installé"></textarea></div></section>
+        <section class="esec" data-for="formation"><header><span class="en"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><div><h3>Places</h3><p>Limites de réservation.</p></div></header>
+          <div class="row2"><div class="field"><label for="lCap">Places au total</label><input id="lCap" type="number" min="0" step="1" placeholder="0 = illimité"></div><div class="field"><label for="lMax">Max. par commande</label><input id="lMax" type="number" min="1" step="1" value="4"></div></div></section>
+      </div>
     </div>
   </form>
 </div>
@@ -820,7 +907,7 @@ const tabs=document.querySelectorAll('[data-tab]');
 function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);try{history.replaceState(null,'','#'+t)}catch{}if(scrollY>200)scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);if(b.dataset.then)setTimeout(()=>{const x=document.getElementById(b.dataset.then);if(x&&!x.hidden)x.click()},50)});
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
-if(['prod','promo','orders','cmix','amb','part','soc','ev','scan'].includes(location.hash.slice(1)))show(location.hash.slice(1));
+if(['prod','promo','orders','cmix','amb','part','soc','ev','scan','mem','learn','mods'].includes(location.hash.slice(1)))show(location.hash.slice(1));
 
 /* STATISTIQUES */
 let ORD=[];
@@ -861,7 +948,9 @@ $('csv').onclick=async()=>{const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';c
 let pEdit=null;
 const PT={percent:'Pourcentage',amount:'Montant fixe',pack:'Pack'};
 const SC={cmix:'Custom Mix uniquement',all:'Tout le catalogue',collection:'Collection',type:'Type',product:'Produits',price:'Articles à'};
-const pdesc=p=>(p.type==='pack'?`${p.packQty} articles pour ${VYBZ.eur(p.packPrice)}`:p.type==='percent'?`−${p.value} %`:`−${VYBZ.eur(p.value)}`)+' · '+(p.scope==='cmix'?'Custom Mix uniquement':p.scope==='all'?'tout le catalogue':p.scope==='price'?`articles à ${VYBZ.eur(+p.scopeValue)}`:`${SC[p.scope].toLowerCase()} : ${p.scopeValue}`)+(p.minTotal?` · dès ${VYBZ.eur(p.minTotal)}`:'');
+const pdesc=p=>{const A=(p.areas&&p.areas.length?p.areas:['shop']),v=p.type==='pack'?`${p.packQty} articles pour ${VYBZ.eur(p.packPrice)}`:p.type==='percent'?`−${p.value} %`:`−${VYBZ.eur(p.value)}`;
+  const shop=p.scope==='all'||p.scope==='cmix'?'toute la boutique':p.scope==='price'?`boutique : articles à ${VYBZ.eur(+p.scopeValue)}`:`boutique : ${(SC[p.scope]||'').toLowerCase()} ${p.scopeValue}`;
+  return v+' · '+A.map(a=>a==='shop'?shop:VYBZ.AREAS[a]).join(', ')+(p.minTotal?` · dès ${VYBZ.eur(p.minTotal)}`:'')};
 function renderPromos(){
   const L=VYBZ.PROMOS.filter(p=>!p.ambassadorId&&!p.role&&!p.ticketId),uses={};ORD.forEach(o=>(o.discounts||[]).forEach(d=>{uses[d.id]=uses[d.id]||[0,0];uses[d.id][0]++;uses[d.id][1]+=+d.amount||0}));
   $('newPromo').hidden=!canEdit;
@@ -872,26 +961,29 @@ function renderPromos(){
     <div class="pcs"><div><strong>${u[0]}</strong><small>utilisations</small></div><div><strong>${VYBZ.eur(u[1])}</strong><small>remises</small></div></div>
     ${canEdit?`<div class="act"><button data-pe="${esc(p.id)}">Modifier</button><button data-pt="${esc(p.id)}">${p.active?'Désactiver':'Activer'}</button><button data-px="${esc(p.id)}" class="del">Supprimer</button></div>`:''}</div>`}).join('')}</div>`:'<p class="hint">Aucune promotion.</p>';
 }
-const toPDoc=p=>({name:p.name,kind:p.kind,type:p.type,value:p.value,packQty:p.packQty,packPrice:p.packPrice,code:p.code,minTotal:p.minTotal,scope:p.scope,scopeValue:p.scopeValue,start:p.start,end:p.end,active:p.active,ambassadorId:p.ambassadorId,role:p.role,maxUses:p.maxUses,uses:p.uses,maxItems:p.maxItems,pausePacks:!!p.pausePacks,stack:p.stack!==false,cmix:!!p.cmix});
+const toPDoc=p=>({name:p.name,kind:p.kind,type:p.type,value:p.value,packQty:p.packQty,packPrice:p.packPrice,code:p.code,minTotal:p.minTotal,scope:p.scope,scopeValue:p.scopeValue,start:p.start,end:p.end,active:p.active,ambassadorId:p.ambassadorId,role:p.role,maxUses:p.maxUses,uses:p.uses,maxItems:p.maxItems,pausePacks:!!p.pausePacks,stack:p.stack!==false,cmix:false,areas:(p.areas||['shop']).slice()});
 function psync(){const k=$('pkind').value,t=$('ptype').value,sc=$('pscope').value;
   $('ppF').hidden=t==='pack';{const on=$('pstack').getAttribute('aria-pressed')==='true';$('pstackH').textContent=on?'Elle peut s\'ajouter aux autres réductions (packs, promos, codes).':(k==='sale'?'Les articles en prix barré n\'ont droit à aucune autre réduction (packs, codes…).':'Elle ne s\'applique pas en même temps qu\'une autre réduction.')}$('pcodeF').hidden=k!=='code';{const po=$('ptype').querySelector('option[value=pack]');po.disabled=k==='sale';if(k==='sale'&&t==='pack'){$('ptype').value='percent';return psync()}}$('pmin').closest('.field').hidden=k==='sale';$('packF').hidden=t!=='pack';$('pvalF').hidden=t==='pack';$('pvalL').textContent=t==='percent'?'Valeur (%) *':'Montant (€) *';
-  $('psvF').hidden=sc==='all'||sc==='cmix';$('pcmF').hidden=sc==='cmix';{const po=$('ptype').querySelector('option[value=pack]');if(sc==='cmix'){po.disabled=true;if(t==='pack'){$('ptype').value='percent';return psync()}}}$('psvL').textContent={collection:'Collection',type:'Type',product:'Produits (identifiants séparés par des virgules)',price:'Prix unitaire (€)'}[sc]||'';
+  {const A=areasRead(),bx=[...$('parea').querySelectorAll('input')];if(t==='pack'){bx.forEach(b=>{b.checked=b.value==='shop';b.disabled=true})}else bx.forEach(b=>b.disabled=false);
+   $('pscF').hidden=!areasRead().includes('shop');$('pareaH').textContent=t==='pack'?'Les packs ne concernent que les mix de la boutique.':A.length?'La réduction s\'applique à : '+A.map(a=>VYBZ.AREAS[a]).join(', ')+'.':'Coche au moins une section.'}
+  $('psvF').hidden=sc==='all'||$('pscF').hidden;$('psvL').textContent={collection:'Collection',type:'Type',product:'Produits (identifiants séparés par des virgules)',price:'Prix unitaire (€)'}[sc]||'';
   const o=sc==='collection'?rows.map(p=>p.col):sc==='type'?rows.map(p=>p.type):sc==='product'?rows.map(p=>p.slug):sc==='price'?rows.map(p=>String(p.base??p.price)):[];
   $('dlScope').innerHTML=[...new Set(o.filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join('');
   const r=pread();$('pprev').textContent=r.name?'Aperçu : '+pdesc(VYBZ.normPromo('x',r))+(VYBZ.isSale(VYBZ.normPromo('x',r))?' · affiché en prix barré sur le site (ces articles ne comptent plus dans les packs à prix fixe)':''):''}
-function pread(){const v=id=>$(id).value.trim();return{name:v('pname'),kind:v('pkind'),type:v('ptype'),value:+v('pval')||0,packQty:+v('pqty')||0,packPrice:+v('pprice')||0,code:v('pcode').toUpperCase().replace(/\s+/g,''),minTotal:+v('pmin')||0,scope:v('pscope'),scopeValue:v('psv'),start:v('pstart'),end:v('pend'),active:$('pact').checked,pausePacks:$('ppause').getAttribute('aria-pressed')==='true',stack:$('pstack').getAttribute('aria-pressed')==='true',cmix:$('pcm').getAttribute('aria-pressed')==='true'}}
+function pread(){const v=id=>$(id).value.trim();return{name:v('pname'),kind:v('pkind'),type:v('ptype'),value:+v('pval')||0,packQty:+v('pqty')||0,packPrice:+v('pprice')||0,code:v('pcode').toUpperCase().replace(/\s+/g,''),minTotal:+v('pmin')||0,scope:areasRead().includes('shop')?v('pscope'):'all',scopeValue:areasRead().includes('shop')?v('psv'):'',start:v('pstart'),end:v('pend'),active:$('pact').checked,pausePacks:$('ppause').getAttribute('aria-pressed')==='true',stack:$('pstack').getAttribute('aria-pressed')==='true',cmix:false,areas:areasRead()}}
+function areasRead(){return [...$('parea').querySelectorAll('input:checked')].map(i=>i.value)}
 function popen(p){pEdit=p?p.id:null;const d=p?toPDoc(p):{name:'',kind:'code',type:'percent',value:10,packQty:3,packPrice:40,code:'',minTotal:0,scope:'all',scopeValue:'',start:'',end:'',active:true};
   $('pft').textContent=p?'Modifier la promotion':'Nouvelle promotion';
   const m={pname:'name',pkind:'kind',ptype:'type',pval:'value',pqty:'packQty',pprice:'packPrice',pcode:'code',pmin:'minTotal',pscope:'scope',psv:'scopeValue',pstart:'start',pend:'end'};
-  for(const [id,k] of Object.entries(m))$(id).value=d[k]??'';if(/^\d{4}-\d{2}-\d{2}$/.test(d.start||''))$('pstart').value=d.start+'T00:00';if(/^\d{4}-\d{2}-\d{2}$/.test(d.end||''))$('pend').value=d.end+'T23:59';$('pact').checked=d.active;$('ppause').setAttribute('aria-pressed',!!d.pausePacks);$('pstack').setAttribute('aria-pressed',d.stack!==false);$('pcm').setAttribute('aria-pressed',!!d.cmix);$('perr').textContent='';psync();$('pdrawer').hidden=false;$('pname').focus()}
+  for(const [id,k] of Object.entries(m))$(id).value=d[k]??'';if(/^\d{4}-\d{2}-\d{2}$/.test(d.start||''))$('pstart').value=d.start+'T00:00';if(/^\d{4}-\d{2}-\d{2}$/.test(d.end||''))$('pend').value=d.end+'T23:59';$('pact').checked=d.active;$('ppause').setAttribute('aria-pressed',!!d.pausePacks);$('pstack').setAttribute('aria-pressed',d.stack!==false);$('parea').querySelectorAll('input').forEach(i=>i.checked=(d.areas||['shop']).includes(i.value));if(!$('pscope').value)$('pscope').value='all';$('perr').textContent='';psync();$('pdrawer').hidden=false;$('pname').focus()}
 $('pf').addEventListener('input',psync);$('pf').addEventListener('change',psync);
 $('pstack').onclick=()=>{const b=$('pstack');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');psync()};
-$('pcm').onclick=()=>{const b=$('pcm');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
 $('ppause').onclick=()=>{const b=$('ppause');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
 $('newPromo').onclick=()=>popen(null);$('px').onclick=$('pcancel').onclick=()=>$('pdrawer').hidden=true;
 $('pdrawer').addEventListener('keydown',e=>{if(e.key==='Escape')$('pdrawer').hidden=true});
 $('pf').addEventListener('submit',async e=>{e.preventDefault();const d=pread(),err=$('perr');
   if(!d.name)return err.textContent='Donne un nom à la promotion.';
+  if(!d.areas.length)return err.textContent='Coche au moins une section (Boutique, Custom Mix, Événements ou Ebooks & formations).';
   if(d.kind==='code'&&!/^[A-Z0-9_-]{3,30}$/.test(d.code))return err.textContent='Le code doit faire 3 à 30 caractères (lettres, chiffres, - ou _).';
   if(d.kind==='code'&&VYBZ.PROMOS.some(p=>p.kind==='code'&&p.code===d.code&&p.id!==pEdit))return err.textContent='Ce code existe déjà.';
   if(d.type==='pack'&&(d.packQty<2||d.packPrice<=0))return err.textContent='Un pack demande au moins 2 articles et un prix.';
@@ -1510,6 +1602,119 @@ $('mMail').onclick=()=>{const L=[...new Set(VIS.map(m=>m.email).filter(Boolean))
 $('mCsv').onclick=()=>{const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';cp([['Prénom','Nom','E-mail','Téléphone','Inscription','Newsletter','Commandes','Mix achetés','Billets','Custom Mix','Total dépensé','Dernier achat'].map(c).join(';'),...VIS.map(m=>[m.first,m.last,m.email,m.phone,m.since?fd(m.since):'',m.nl?'oui':'non',m.O.length,m.mixes,m.T.length,m.R.length,String(m.spent).replace('.',','),m.lb?fd(m.lb):''].map(c).join(';'))].join('\n'),'Membres copiés en CSV')};
 VYBZ.ready(()=>{if(loaded)draw()});
 profiles();
+})();
+</script>
+<script>
+/* Ebooks & formations : fiches learn/<id>, contenu learnc/<id>, acheteurs learnbuy/<uid> */
+(async()=>{const $=id=>document.getElementById(id),esc=VYBZ.esc,eur=VYBZ.eur,C=window.claude&&window.claude.use?window.claude:null;
+let db=null,assets=null,can=false,L=[],isSeed=true,BUY={},S={},edit=null,cover='',F={ch:[],dates:[],prog:[]},kf='',sel=null,delArm=null;
+try{await VYBZ.lib('assets/learn.js')}catch{$('lList').innerHTML='<p class="hint">Module indisponible.</p>';return}
+const LE=window.LEARN;
+if(C){try{[db,assets]=await Promise.all([C.use('db'),C.use('assets')]);const u=await C.use('user');can=!!db&&(u?((await u.canEdit())??true):true)}catch{}}
+const J=v=>JSON.parse(JSON.stringify(v??null));
+const IC={up:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',dn:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'};
+const ST={on:'En vente',soon:'Bientôt',hidden:'Masqué',done:'Terminé'};
+const slug=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'contenu';
+const fd=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})};
+const itemsOf=id=>{const r=[];for(const u in BUY)(BUY[u]||[]).forEach(i=>{if(i&&i.itemId===id)r.push({uid:u,i})});return r.sort((a,b)=>String(b.i.at).localeCompare(String(a.i.at)))};
+async function loadBuy(){if(!db||!can)return;try{const s=await db.collection('learnbuy').get();BUY={};s.docs.forEach(d=>{const it=d.data()&&d.data().items;BUY[d.id]=Array.isArray(it)?J(it):[]})}catch{}S=await LE.sold(db);list()}
+function list(){const el=$('lList');$('newEb').disabled=$('newFo').disabled=!can;
+  if(!db){el.innerHTML='<p class="hint">Base de données indisponible ici.</p>';return}
+  $('lSeed').hidden=!isSeed||!can;$('lSeed').innerHTML=isSeed?`<div class="lseed"><p><b>Les 3 ebooks d'exemple</b> sont affichés sur le site tant que tu n'as rien créé ici. Enregistre-les pour pouvoir les modifier.</p><button type="button" class="btn ghost" id="lSeedGo">Enregistrer les exemples</button></div>`:'';
+  const R=L.filter(x=>!kf||x.kind===kf);
+  el.innerHTML=R.length?`<div class="evl">${R.map(x=>{const B=itemsOf(x.id),n=B.reduce((a,b)=>a+(+b.i.qty||1),0),ca=B.reduce((a,b)=>a+(+b.i.price||0),0),st=LE.past(x)&&x.status!=='hidden'?'done':x.status;
+    const info=x.kind==='ebook'?`${x.chapters.length} chapitre${x.chapters.length>1?'s':''}${x.pages?' · '+x.pages+' pages':''}`:`${esc(LE.range(x))}${x.city?' · '+esc(x.city):''}${x.format==='online'?' · En ligne':''}`;
+    return `<article class="evr${sel===x.id?' sel':''}"><div class="evth">${LE.cover(x)}</div><div class="evi"><div class="evtt"><strong>${esc(x.title)}</strong><b class="st ${st==='on'?'on':st==='soon'?'soon':'hidden'}">${esc(ST[st])}</b>${isSeed?'<b class="st soon">Exemple</b>':''}</div>
+      <small>${esc(LE.KIND[x.kind])} · ${esc(LE.LV[x.level])} · ${eur(x.price)} · ${info}</small>
+      <div class="evk"><span><b>${n}</b>${x.kind==='formation'?(x.capacity?' / '+x.capacity:'')+' inscrits':' ventes'}</span><span><b>${eur(ca)}</b> encaissés</span></div></div>
+      <div class="act"><button type="button" data-lb="${esc(x.id)}">${sel===x.id?'Masquer':x.kind==='ebook'?'Acheteurs':'Inscrits'}</button>${can&&!isSeed?`<button type="button" data-le="${esc(x.id)}">Modifier</button><button type="button" class="del${delArm===x.id?'':' ic'}" data-lx="${esc(x.id)}" title="Supprimer" aria-label="Supprimer">${delArm===x.id?'Confirmer la suppression':IC.x}</button>`:''}</div></article>`}).join('')}</div>`
+    :`<div class="empty">${kf==='formation'?'Aucune formation pour l\'instant. Crée la première avec « Nouvelle formation ».':kf==='ebook'?'Aucun ebook pour l\'instant.':'Rien pour l\'instant.'}</div>`;
+  buyers()}
+function buyers(){const box=$('lBuy'),x=sel&&L.find(y=>y.id===sel);box.hidden=!x;if(!x)return;const B=itemsOf(x.id);
+  const rows=x.kind==='formation'?B.flatMap(({i})=>(i.people&&i.people.length?i.people:[{}]).map(p=>({p,i}))):B.map(({uid,i})=>({p:{},i,uid}));
+  box.innerHTML=`<div class="box evpb" style="margin-top:16px"><div class="evph"><h3>${x.kind==='ebook'?'Acheteurs':'Inscrits'} · ${esc(x.title)}</h3><div class="evpa">${x.kind==='formation'&&rows.length?'<button type="button" class="btn ghost" id="lMail">Copier les e-mails</button>':''}</div></div>
+    ${rows.length?`<div class="ptab"><div class="ptr pth"><span>${x.kind==='ebook'?'Client':'Participant'}</span><span>Commande</span><span>Contact</span><span>Payé</span><span>Date</span></div>${rows.map(({p,i,uid})=>`<div class="ptr"><span><strong>${esc(p.first?p.first+' '+(p.last||''):x.kind==='ebook'?'Compte '+String(uid||'').slice(0,8):'—')}</strong></span><span><code>${esc(i.order)}</code>${i.code?`<small>Code ${esc(i.code)}</small>`:''}</span><span>${esc(p.phone||'')}<small>${esc(p.email||'')}</small></span><span>${eur((+i.price||0)/(x.kind==='formation'&&i.people&&i.people.length?i.people.length:1))}</span><span>${fd(i.at)}</span></div>`).join('')}</div>`:'<p class="hint">Personne pour l\'instant.</p>'}</div>`;
+  const m=$('lMail');if(m)m.onclick=async()=>{const e=[...new Set(rows.map(r=>r.p.email).filter(Boolean))];try{await navigator.clipboard.writeText(e.join(', '));VYBZ.toast(e.length+' e-mail'+(e.length>1?'s':'')+' copié'+(e.length>1?'s':''))}catch{VYBZ.toast('Copie refusée par le navigateur')}}}
+$('lTabs').onclick=e=>{const b=e.target.closest('[data-lk]');if(!b)return;kf=b.dataset.lk;$('lTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()};
+$('p-learn').addEventListener('click',async e=>{
+  if(e.target.closest('#lSeedGo')){const b=e.target.closest('#lSeedGo');b.disabled=true;b.textContent='Enregistrement...';try{for(const x of LE.SEED){const{chapters,id,...rest}=x;await db.doc('learn/'+id).set(J({...rest,chapters:chapters.map(c=>({t:c.t}))}));await db.doc('learnc/'+id).set(J({chapters}))}VYBZ.toast('Exemples enregistrés')}catch{b.disabled=false;b.textContent='Enregistrer les exemples';VYBZ.toast('L\'enregistrement a échoué')}return}
+  const b=e.target.closest('[data-lb]');if(b){sel=sel===b.dataset.lb?null:b.dataset.lb;list();if(sel)$('lBuy').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  const ed=e.target.closest('[data-le]');if(ed){open(L.find(x=>x.id===ed.dataset.le));return}
+  const dx=e.target.closest('[data-lx]');if(dx){const id=dx.dataset.lx;if(delArm!==id){delArm=id;list();setTimeout(()=>{if(delArm===id){delArm=null;list()}},4000);return}
+    delArm=null;try{await db.doc('learn/'+id).delete();try{await db.doc('learnc/'+id).delete()}catch{}if(sel===id)sel=null;VYBZ.toast('Supprimé')}catch{VYBZ.toast('La suppression a échoué')}}});
+/* Formulaire */
+const v=id=>$(id).value.trim();
+function kind(){const k=$('lKind').value;document.querySelectorAll('#lF [data-for]').forEach(s=>s.hidden=s.dataset.for!==k);$('lWhere').hidden=$('lFmt').value==='online';pv()}
+function pv(){const x=LE.norm('pv',{kind:$('lKind').value,title:v('lTitle')||'Ton titre',subtitle:v('lSub'),level:$('lLevel').value,cover});$('lPv').innerHTML=LE.cover(x);$('lRm').hidden=!cover}
+function chs(){$('lCh').innerHTML=F.ch.length?F.ch.map((c,i)=>`<div class="lrow" data-i="${i}"><div class="lrh"><b>${i+1}</b><input data-c="t" value="${esc(c.t)}" maxlength="140" placeholder="Titre du chapitre" aria-label="Titre du chapitre ${i+1}"><button type="button" class="ic" data-cm="-1" ${i?'':'disabled'} aria-label="Monter">${IC.up}</button><button type="button" class="ic" data-cm="1" ${i<F.ch.length-1?'':'disabled'} aria-label="Descendre">${IC.dn}</button><button type="button" class="ic" data-cx aria-label="Supprimer le chapitre">${IC.x}</button></div>
+  <textarea data-c="body" rows="6" maxlength="40000" placeholder="Texte du chapitre (laisse une ligne vide entre deux paragraphes)" aria-label="Texte du chapitre ${i+1}">${esc(c.body)}</textarea>
+  <div class="lchi">${c.img?`<img src="${esc(c.img)}" alt="">`:''}<label class="btn ghost up"><input type="file" accept="image/*" hidden data-ci>${c.img?'Changer l\'image':'Ajouter une image'}</label>${c.img?'<button type="button" class="rm" data-cr>Retirer</button>':''}</div></div>`).join(''):'<p class="hint">Aucun chapitre pour l\'instant.</p>'}
+function dts(){$('lDates').innerHTML=F.dates.length?F.dates.map((d,i)=>`<div class="ldt" data-i="${i}"><div class="field"><label>Date</label><input type="date" data-d="date" value="${esc(d.date)}"></div><div class="field"><label>Début</label><input type="time" data-d="start" value="${esc(d.start)}"></div><div class="field"><label>Fin</label><input type="time" data-d="end" value="${esc(d.end)}"></div><button type="button" class="ic" data-dx aria-label="Retirer la date">${IC.x}</button></div>`).join(''):'<p class="hint">Ajoute au moins une date.</p>'}
+function prg(){$('lProg').innerHTML=F.prog.length?F.prog.map((p,i)=>`<div class="lrow" data-i="${i}"><div class="lrh"><b>${i+1}</b><input data-p="t" value="${esc(p.t)}" maxlength="140" placeholder="Étape (ex. : Prise en main de Live 12)" aria-label="Étape ${i+1}"><button type="button" class="ic" data-px aria-label="Retirer l'étape">${IC.x}</button></div><textarea data-p="d" rows="2" maxlength="600" placeholder="Détail (facultatif)" aria-label="Détail de l'étape ${i+1}">${esc(p.d)}</textarea></div>`).join(''):'<p class="hint">Aucune étape pour l\'instant.</p>'}
+async function open(x,k){edit=x||null;$('lErr').textContent='';let d=x||LE.norm('',{kind:k||'ebook',maxPer:4});
+  $('lT').textContent=x?'Modifier':(d.kind==='formation'?'Nouvelle formation':'Nouvel ebook');
+  $('lKind').value=d.kind;$('lStatus').value=d.status;$('lTitle').value=x?d.title:'';$('lSub').value=d.subtitle;$('lLevel').value=d.level;$('lPrice').value=x?d.price:'';$('lOrder').value=x?d.order||'':L.length+1;
+  $('lDesc').value=d.desc;$('lPts').value=d.points.join('\n');$('lPages').value=d.pages||'';$('lFmt').value=d.format;$('lDur').value=d.duration;$('lTrainer').value=d.trainer;$('lPlace').value=d.place;$('lCity').value=d.city;$('lAddr').value=d.address;$('lPre').value=d.prereq;$('lCap').value=d.capacity||'';$('lMax').value=d.maxPer||4;
+  cover=d.cover||'';F={ch:d.chapters.map(c=>({t:c.t,body:'',img:''})),dates:d.dates.map(z=>({...z})),prog:d.program.map(z=>({...z}))};
+  kind();chs();dts();prg();$('ldr').hidden=false;$('lTitle').focus();
+  if(x&&x.kind==='ebook'){const c=await LE.content(db,x.id);if(edit===x&&c.length){F.ch=c.map(z=>({t:z.t,body:z.body,img:z.img}));chs()}}}
+const close=()=>{$('ldr').hidden=true;edit=null};
+$('newEb').onclick=()=>open(null,'ebook');$('newFo').onclick=()=>open(null,'formation');$('lX').onclick=close;$('ldr').addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('lKind').onchange=kind;$('lFmt').onchange=kind;['lTitle','lSub','lLevel'].forEach(i=>$(i).addEventListener('input',pv));
+$('lChAdd').onclick=()=>{F.ch.push({t:'',body:'',img:''});chs();$('lCh').querySelector('.lrow:last-child input').focus()};
+$('lDateAdd').onclick=()=>{const l=F.dates[F.dates.length-1];F.dates.push({date:'',start:l?l.start:'09:00',end:l?l.end:'17:00'});dts()};
+$('lProgAdd').onclick=()=>{F.prog.push({t:'',d:''});prg();$('lProg').querySelector('.lrow:last-child input').focus()};
+$('lCh').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),k=e.target.dataset.c;if(r&&k)F.ch[+r.dataset.i][k]=e.target.value});
+$('lDates').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),k=e.target.dataset.d;if(r&&k)F.dates[+r.dataset.i][k]=e.target.value});
+$('lProg').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),k=e.target.dataset.p;if(r&&k)F.prog[+r.dataset.i][k]=e.target.value});
+$('lCh').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i;
+  const m=e.target.closest('[data-cm]');if(m){const j=i+(+m.dataset.cm);if(j<0||j>=F.ch.length)return;[F.ch[i],F.ch[j]]=[F.ch[j],F.ch[i]];chs();return}
+  if(e.target.closest('[data-cx]')){F.ch.splice(i,1);chs();return}if(e.target.closest('[data-cr]')){F.ch[i].img='';chs()}});
+$('lDates').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r&&e.target.closest('[data-dx]')){F.dates.splice(+r.dataset.i,1);dts()}});
+$('lProg').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r&&e.target.closest('[data-px]')){F.prog.splice(+r.dataset.i,1);prg()}});
+async function up(f,max){const bmp=await createImageBitmap(f);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));const a=await assets.upload(blob);return '/_blob/'+a.id}
+$('lCh').addEventListener('change',async e=>{const inp=e.target.closest('[data-ci]');if(!inp)return;const f=inp.files[0],i=+inp.closest('[data-i]').dataset.i;inp.value='';if(!f)return;if(!assets){$('lErr').textContent="L'import d'images n'est pas disponible ici.";return}
+  inp.parentElement.classList.add('busy');try{F.ch[i].img=await up(f,1800);chs()}catch{$('lErr').textContent="L'image n'a pas pu être importée."}inp.parentElement.classList.remove('busy')});
+$('lFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!assets){$('lErr').textContent="L'import d'images n'est pas disponible ici.";return}
+  $('lUp').classList.add('busy');try{cover=await up(f,1400);pv()}catch{$('lErr').textContent="La couverture n'a pas pu être importée."}$('lUp').classList.remove('busy')};
+$('lRm').onclick=()=>{cover='';pv()};
+$('lF').onsubmit=async e=>{e.preventDefault();const err=$('lErr'),k=$('lKind').value,title=v('lTitle'),price=parseFloat($('lPrice').value);
+  if(!title){err.textContent='Indique un titre.';$('lTitle').focus();return}
+  if(!isFinite(price)||price<0){err.textContent='Indique un prix valide.';$('lPrice').focus();return}
+  const ch=F.ch.map(c=>({t:c.t.trim(),body:c.body.trim(),img:c.img||''})).filter(c=>c.t||c.body);
+  if(k==='ebook'&&ch.some(c=>!c.t)){err.textContent='Chaque chapitre doit avoir un titre.';return}
+  const dates=F.dates.filter(d=>d.date).map(d=>({date:d.date,start:d.start||'',end:d.end||''}));
+  if(k==='formation'&&!dates.length&&$('lStatus').value==='on'){err.textContent='Ajoute au moins une date pour ouvrir les réservations (ou mets le statut « Bientôt »).';return}
+  const id=edit?edit.id:slug(title)+'-'+LE.uid8(4).toLowerCase();
+  const doc={kind:k,title,subtitle:v('lSub'),level:+$('lLevel').value,price:Math.round(price*100)/100,status:$('lStatus').value,order:+$('lOrder').value||0,desc:$('lDesc').value.trim(),points:$('lPts').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12),cover};
+  if(k==='ebook')Object.assign(doc,{pages:Math.max(0,parseInt($('lPages').value)||0),chapters:ch.map(c=>({t:c.t}))});
+  else Object.assign(doc,{dates,format:$('lFmt').value,duration:v('lDur'),trainer:v('lTrainer'),place:v('lPlace'),city:v('lCity'),address:v('lAddr'),program:F.prog.map(p=>({t:p.t.trim(),d:p.d.trim()})).filter(p=>p.t),prereq:$('lPre').value.trim(),capacity:Math.max(0,parseInt($('lCap').value)||0),maxPer:Math.max(1,parseInt($('lMax').value)||4)});
+  $('lSave').disabled=true;err.textContent='';
+  try{await db.doc('learn/'+id).set(J(doc));if(k==='ebook')await db.doc('learnc/'+id).set(J({chapters:ch}));else if(edit&&edit.kind==='ebook'){try{await db.doc('learnc/'+id).delete()}catch{}}
+    VYBZ.toast(edit?'Modifications enregistrées':'Créé');close()}catch{err.textContent="L'enregistrement a échoué."}
+  $('lSave').disabled=false};
+if(!db){list();return}
+LE.watch(db,(R,seed)=>{L=R;isSeed=seed;list()});
+loadBuy();setInterval(()=>{if(!$('p-learn').hidden)loadBuy()},60000);
+document.querySelector('[data-tab="learn"]').addEventListener('click',loadBuy);
+})();
+
+/* Sections du site : settings/modules */
+(async()=>{const $=id=>document.getElementById(id),C=window.claude&&window.claude.use?window.claude:null;
+let db=null,can=false;if(C){try{db=await C.use('db');const u=await C.use('user');can=!!db&&(u?((await u.canEdit())??true):true)}catch{}}
+const M=[{k:'shop',t:'Boutique',d:'Pages Boutique, fiche mix et panier, liens du menu et sections boutique de l\'accueil.',i:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>'},
+  {k:'cmix',t:'Custom Mix',d:'Page Custom Mix et nouvelles demandes. Les demandes en cours restent suivies dans l\'espace membre.',i:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'},
+  {k:'events',t:'Événements',d:'Page Événements et billetterie. Les billets achetés restent dans l\'espace membre.',i:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'},
+  {k:'learn',t:'Ebooks & formations',d:'Page Ebooks & formations. Les ebooks achetés restent lisibles dans l\'espace membre.',i:'<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h5"/>'}];
+let V={shop:true,cmix:true,events:true,learn:true};
+function draw(){$('modList').innerHTML=M.map(m=>{const on=V[m.k]!==false;return `<div class="mod${on?' on':''}"><span class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m.i}</svg></span><div><span class="mst">${on?'Activée':'Désactivée'}</span><h3>${VYBZ.esc(m.t)}</h3></div><p>${VYBZ.esc(m.d)}</p>
+  <label class="sw"><input type="checkbox" data-m="${m.k}" ${on?'checked':''} ${can?'':'disabled'}><span></span>${on?'Visible sur le site':'Cachée du site'}</label></div>`}).join('')}
+draw();
+if(!db){$('modErr').textContent='Base de données indisponible ici.';return}
+try{db.doc('settings/modules').onSnapshot(s=>{V={shop:true,cmix:true,events:true,learn:true,...(s.exists?JSON.parse(JSON.stringify(s.data())):{})};draw()},()=>{})}catch{}
+$('modList').addEventListener('change',async e=>{const i=e.target.closest('[data-m]');if(!i)return;const prev={...V};V={...V,[i.dataset.m]:i.checked};draw();$('modErr').textContent='';
+  try{await db.doc('settings/modules').set({shop:V.shop!==false,cmix:V.cmix!==false,events:V.events!==false,learn:V.learn!==false});VYBZ.toast(M.find(m=>m.k===i.dataset.m).t+(i.checked?' activée':' désactivée'))}catch{V=prev;draw();$('modErr').textContent="L'enregistrement a échoué."}});
 })();
 </script>
 </body>

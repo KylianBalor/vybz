@@ -277,6 +277,10 @@ body>footer,footer.ft{margin-top:0!important}
 .map iframe{filter:grayscale(.35) contrast(.96) brightness(1.02)}
 .map::after{background:linear-gradient(160deg,rgba(146,114,232,.35),rgba(146,114,232,.15));mix-blend-mode:color}
 .map .mimg{filter:grayscale(.35) contrast(.96) brightness(1.02)}
+
+.sum .ecd{display:flex;gap:8px;margin:12px 0 4px}.sum .ecd input{flex:1;min-width:0;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 12px;font:600 13px Montserrat;text-transform:uppercase}
+.sum .ecd .btn{min-height:42px;padding:0 14px;font-size:13px}.sum .ecm{margin:0 0 8px;font-size:12.5px;color:#ff8a9a;min-height:0}.sum .ecm.ok{color:#7ee2a8}.sum .ecm:empty{display:none}
+.sum .dl{display:flex;justify-content:space-between;font-size:13.5px;color:#7ee2a8;margin:4px 0}
 </style>
 </head>
 <body>
@@ -384,8 +388,8 @@ function detail(e){cur=e;const l=EV.left(e,SOLD),ended=isPast(e),open=!ended&&e.
   document.body.classList.toggle('hasbar',!!(open&&l>0));
   if(open&&l>0)drawTickets();spy()}
 function bookHtml(e,maxN){return `<form class="bk" id="bf" novalidate><div class="book"><div class="qty"><span style="font:700 16px Montserrat">Nombre de billets</span><div class="step"><button type="button" id="qm" aria-label="Un billet de moins">−</button><output id="qn">${n}</output><button type="button" id="qp" aria-label="Un billet de plus">+</button></div><span class="muted" style="font-size:13px">${maxN} max. par commande</span></div>
-    <div id="tks"></div><label class="cg"><input type="checkbox" id="cgv"> J'accepte les <a href="cgv.html" style="text-decoration:underline">conditions générales de vente</a>. Les billets sont nominatifs.</label></div>
-    <aside class="sum"><h3>Ta commande</h3><ul id="sumL"></ul><div class="t"><span>Total</span><b id="tt">0,00 €</b></div><button class="btn fill" type="submit" id="pay">Payer et recevoir mes billets</button>
+    <div id="tks"></div><label class="cg"><input type="checkbox" id="cgv"> J'accepte les <a href="cgv.html" style="text-decoration:underline">conditions générales de vente</a>. Les billets sont nominatifs, ni annulables ni remboursables.</label></div>
+    <aside class="sum"><h3>Ta commande</h3><ul id="sumL"></ul><div id="discL"></div><div class="ecd"><input id="ecode" placeholder="Code promo" autocomplete="off" value="${esc(ECODE)}"><button type="button" class="btn ghost" id="ecodeB">Appliquer</button></div><p class="ecm" id="ecodeM"></p><div class="t"><span>Total</span><b id="tt">0,00 €</b></div><button class="btn fill" type="submit" id="pay">Payer et recevoir mes billets</button>
     <p class="berr" id="berr" role="alert"></p><p class="note">Paiement simulé dans cette version du site. Tes billets (avec QR code) arrivent dans ton espace personnel.</p></aside></form>`}
 const dur=p=>{if(!p.start||!p.end)return'';const m=t=>{const [h,x]=t.split(':').map(Number);return h*60+x},d=m(p.end)-m(p.start);if(d<=0)return'';return d>=60?Math.floor(d/60)+' h'+(d%60?String(d%60).padStart(2,'0'):''):d+' min'};
 let spyLock=0;
@@ -405,8 +409,14 @@ function drawTickets(){const e=cur,box=document.getElementById('tks');if(!box)re
     <div class="field"><label for="te${i}">E-mail *</label><input id="te${i}" data-f="email" type="email" autocomplete="${i?'off':'email'}" maxlength="120" value="${esc(o.email||'')}"></div></div></div>`}).join('');
   box.querySelectorAll('.tk').forEach(b=>{const i=b.dataset.i;VYBZ.fmtInputs(b,{['#tf'+i]:VYBZ.fmtFirst,['#tl'+i]:VYBZ.fmtLast,['#te'+i]:VYBZ.fmtMail})});
   const maxN=Math.max(0,Math.min(e.maxPer,EV.left(e,SOLD)));document.getElementById('qn').textContent=n;document.getElementById('qm').disabled=n<=1;document.getElementById('qp').disabled=n>=maxN;total()}
-function total(){const e=cur,T=keep(),L=T.map((o,i)=>{const t=e.tariffs.find(x=>x.id===o.tariff)||e.tariffs[0];return{t,o,i}});const sum=L.reduce((s,x)=>s+x.t.price,0);
+let ECODE='';
+/* Prix avec les promos « Événements » (admin › Promotions) : prix barrés, promos automatiques et code */
+function priced(e,T){const L=T.map((o,i)=>{const t=e.tariffs.find(x=>x.id===o.tariff)||e.tariffs[0];return{t,o,i}});const r=VYBZ.areaPrice('events',L.map(x=>({k:x.i,price:x.t.price})),ECODE);
+  const share=r.sub?r.total/r.sub:1;return{L,r,pay:L.map((x,i)=>Math.round(r.items[i].price*share*100)/100)}}
+function total(){const e=cur,T=keep(),{L,r}=priced(e,T);const sum=r.total;
   const el=document.getElementById('tt');if(el)el.textContent=eur(sum);
+  const dl=document.getElementById('discL');if(dl)dl.innerHTML=(r.base>r.sub?`<div class="dl"><span>Prix barrés</span><b>−${eur(r.base-r.sub)}</b></div>`:'')+r.lines.map(x=>`<div class="dl"><span>${esc(x.label)}</span><b>−${eur(x.amount)}</b></div>`).join('');
+  const cm=document.getElementById('ecodeM');if(cm){cm.textContent=ECODE?(r.code?'Code '+r.code+' appliqué.':r.codeMsg):'';cm.classList.toggle('ok',!!r.code)}
   const ul=document.getElementById('sumL');if(ul)ul.innerHTML=L.map(({t,o,i})=>`<li><span>${esc(o.first||'Billet '+(i+1))} · ${esc(t.label||EV.KINDS[t.kind])}</span><b>${eur(t.price)}</b></li>`).join('');
   root.querySelectorAll('.tk').forEach(b=>{const t=e.tariffs.find(x=>x.id===b.querySelector('[data-f=tariff]').value);if(t)b.querySelector('[data-pr]').textContent=eur(t.price)})}
 const SECT=['book','infos','planning','tarifs','lieu'];
@@ -417,6 +427,7 @@ root.addEventListener('click',async ev=>{const g=ev.target.closest('[data-go]');
   const pk=ev.target.closest('[data-pick]');if(pk){const s=root.querySelector('.tk [data-f=tariff]');if(s){s.value=pk.dataset.pick;drawTickets()}document.getElementById('book')?.scrollIntoView({behavior:'smooth'});return}
   if(ev.target.closest('#qm')){n=Math.max(1,n-1);drawTickets();return}
   if(ev.target.closest('#qp')){n++;drawTickets();return}
+  if(ev.target.closest('#ecodeB')){ECODE=(document.getElementById('ecode').value||'').trim().toUpperCase();total();return}
   if(ev.target.closest('#int')){const e=cur;VYBZ.needAcct('Il te faut un compte pour suivre un événement.',()=>toggleInt(e))}});
 root.addEventListener('change',ev=>{if(ev.target.dataset.f==='tariff')drawTickets()});
 async function toggleInt(e){if(!db||!uid){VYBZ.toast('Indisponible dans cette version du site.');return}const ref=db.doc('evint/'+uid);
@@ -433,7 +444,8 @@ root.addEventListener('submit',async ev=>{if(ev.target.id!=='bf')return;ev.preve
   pay.disabled=true;err.textContent='';
   try{SOLD=await EV.sold(db);if(EV.left(e,SOLD)<T.length){err.textContent='Il ne reste pas assez de places.';pay.disabled=false;return}
     const at=new Date().toISOString(),order='BIL-'+Date.now().toString(36).toUpperCase();
-    const tks=T.map(o=>{const t=e.tariffs.find(x=>x.id===o.tariff)||e.tariffs[0];return{id:'TK-'+EV.uid8(8),order,eventId:e.id,eventName:e.name,tariffId:t.id,tariffLabel:t.label||EV.KINDS[t.kind],kind:t.kind,slot:EV.slots(e,t).length?o.slot:'',price:t.price,
+    const PZ=priced(e,T);
+    const tks=T.map((o,i)=>{const t=e.tariffs.find(x=>x.id===o.tariff)||e.tariffs[0];return{id:'TK-'+EV.uid8(8),order,eventId:e.id,eventName:e.name,tariffId:t.id,tariffLabel:t.label||EV.KINDS[t.kind],kind:t.kind,slot:EV.slots(e,t).length?o.slot:'',price:PZ.pay[i],base:t.price,code:PZ.r.code||'',
       first:VYBZ.fmtFirst(o.first.trim()),last:VYBZ.fmtLast(o.last.trim()),phone:o.phone.trim(),email:VYBZ.fmtMail(o.email),at,promoCode:e.promo.on&&e.promo.value?'EVT-'+EV.uid8(7):'',status:'payé (simulé)'}});
     const tr=db.doc('tickets/'+uid),ts=await tr.get(),prev=ts.exists&&Array.isArray(ts.data().tickets)?ts.data().tickets:[];
     await tr.set({tickets:[...prev,...tks]});

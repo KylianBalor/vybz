@@ -38,6 +38,8 @@ p{margin:0}
 .logo.noimg .word{display:block}
 .menu{display:flex;gap:4px;margin-left:auto}
 .menu a{font:600 14px Montserrat,sans-serif;padding:10px 14px;border-radius:999px;color:var(--mute)}
+@media (min-width:821px){.menu a{white-space:nowrap}}
+@media (min-width:821px) and (max-width:1100px){.menu{gap:0}.menu a{padding:10px 9px;font-size:13px}}
 .menu a:hover,.menu a.on{color:var(--ink);background:rgba(146,114,232,.16)}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);position:relative;background:none;color:var(--ink);cursor:pointer}
 .icon-btn b{position:absolute;top:-4px;right:-4px;background:var(--v);color:#fff;font:700 11px Montserrat;min-width:20px;height:20px;padding:0 5px;border-radius:999px;display:grid;place-items:center}
@@ -491,3 +493,8 @@ select option{background:#17213C;color:#fff}
 .card .cover img{transition:transform .9s cubic-bezier(.22,.7,.2,1)}
 .card .cover .art::before{transition:transform 1.1s cubic-bezier(.22,.7,.2,1)}
 .card .cover::before{transition:opacity .6s ease}
+/* Section désactivée dans l'admin */
+.modoff{padding:clamp(60px,10vw,120px) 0}
+.modoff .mo{max-width:560px;margin:0 auto;text-align:center;padding:clamp(28px,5vw,48px);border-radius:28px;background:linear-gradient(135deg,rgba(146,114,232,.18),rgba(146,114,232,.04));border:1px solid rgba(146,114,232,.35)}
+.modoff .mo>span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(135deg,var(--v),#5b3fd0);font-size:26px}
+.modoff h1{font-size:clamp(30px,4.5vw,46px);margin:0 0 10px}.modoff p{color:var(--mute);margin:0 0 24px}

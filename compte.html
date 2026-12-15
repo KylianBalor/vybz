@@ -110,6 +110,31 @@
 .qrw{width:100%}.qrw svg{width:100%;height:auto;display:block}.qrb b{font:800 20px Poppins;margin-top:6px}.qrb small{color:#555b78;font:600 13px Montserrat}.qrb .btn{margin-top:10px;width:100%}
 @media (max-width:640px){.teh{grid-template-columns:64px minmax(0,1fr)}.tvis{width:64px}.tcount{grid-column:1/-1;grid-auto-flow:column;justify-content:start;align-items:baseline;gap:8px;text-align:left}
  .tkc{grid-template-columns:1fr;-webkit-mask:none;mask:none}.tkc::after{right:auto;left:16px;right:16px;top:auto;bottom:auto;border-left:0}.tstub{border-top:2px dashed rgba(223,211,251,.2)}.tq{width:200px;height:200px}}
+
+/* Ebooks & formations */
+.lbh{font-size:18px;margin:22px 0 12px}
+.lbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.lbe{display:flex;gap:16px;align-items:center;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.lbcv{width:92px;flex:none}.lbe b{display:block;font:700 15px Montserrat}.lbe small{display:block;color:var(--mute);font-size:12.5px;margin:4px 0 10px}.lbe .btn{min-height:40px;padding:0 18px;font-size:13px}
+.lbf{display:grid;gap:10px}.lbo{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.lbo.past{opacity:.6}
+.lbd{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,var(--v),#5b3fd0)}.lbd b{font:900 22px/1 Poppins}.lbd small{font:700 11px Montserrat;text-transform:uppercase}
+.lbi{flex:1;min-width:0}.lbi b{display:block;font:700 15px Montserrat}.lbi small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.lbs{text-align:right;font:700 12.5px Montserrat;color:#7ee2a8}.lbs small{display:block;color:var(--mute);font-weight:600;margin-top:2px}
+/* couvertures (même rendu que la page formations) */
+.lcv{position:relative;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;overflow:hidden;color:#fff;container-type:inline-size;box-shadow:0 14px 30px -16px rgba(0,0,0,.8)}
+.lcv.lv1{background:linear-gradient(155deg,#DFD3FB,#9272E8 75%);color:#17213C}.lcv.lv2{background:linear-gradient(155deg,#9272E8,#3a2a86 70%,#17213C)}.lcv.lv3{background:radial-gradient(circle at 85% 12%,rgba(255,138,61,.45),transparent 45%),linear-gradient(155deg,#2a1f63,#17213C 60%,#0b0f1d)}
+.lcvi{position:absolute;inset:0;padding:9cqw 9cqw 10cqw 12cqw;display:flex;flex-direction:column}.lcvt{font:800 6cqw Montserrat;letter-spacing:.1em;opacity:.85}.lcvn{font:900 52cqw/1 Poppins;color:transparent;-webkit-text-stroke:1cqw currentColor;opacity:.9}.lcvl,.lcvw,.lcvi small{display:none}.lcvi strong{margin-top:auto;font:900 11cqw/1.02 Poppins;font-style:italic}
+.lcv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Lecteur */
+.rdr{position:fixed;inset:0;z-index:200;background:rgba(5,8,18,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:clamp(0px,2vw,24px)}
+.rdb{width:min(1180px,100%);height:min(900px,100%);display:grid;grid-template-columns:280px minmax(0,1fr);border-radius:clamp(0px,2vw,26px);overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.rds{padding:22px 16px;background:var(--card);border-right:1px solid var(--line);overflow:auto}.rdt small{display:block;color:var(--lav);font:700 11px Montserrat;letter-spacing:.1em;text-transform:uppercase}.rdt b{display:block;font:800 18px/1.2 Poppins;margin:6px 0 16px}
+.rds ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:c}.rds li{counter-increment:c}.rds button{width:100%;text-align:left;display:flex;gap:10px;padding:10px 12px;border-radius:12px;border:0;background:none;color:var(--mute);font:600 13.5px/1.35 Montserrat;cursor:pointer}.rds button::before{content:counter(c);color:var(--lav);font-weight:800}.rds button.on,.rds button:hover{background:rgba(146,114,232,.18);color:#fff}
+.rdm{display:flex;flex-direction:column;overflow:auto}.rdh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(11,15,29,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);font:600 13px Montserrat;color:var(--mute);z-index:1}
+.rdx{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer}
+.rdc{max-width:720px;margin:0 auto;padding:clamp(22px,4vw,44px) clamp(18px,4vw,36px);flex:1}.rdc h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 20px}.rdc img{width:100%;border-radius:14px;margin:0 0 22px;display:block;border:1px solid var(--line)}.rdc p{color:#d6d2e6;line-height:1.85;font-size:16.5px;margin:0 0 16px}
+.rdn{display:flex;justify-content:space-between;gap:10px;padding:16px 22px;border-top:1px solid var(--line)}
+@media (max-width:800px){.rdb{grid-template-columns:1fr;height:100%;border-radius:0}.rds{display:none}}
 </style>
 </head>
 <body>
@@ -126,14 +151,32 @@
 {
 
 const {esc,eur,cover}=VYBZ,root=document.getElementById('root');
-let wpg=0,TK=[],EVM={},CHK={},db,uid,orders=[],files={},CM=[],CO={},cmT=null,ups={},tab=['profil','achats','souhaits','mix','custom','billets'].includes(location.hash.slice(1))?location.hash.slice(1):'mix',me=null;
+let wpg=0,TK=[],EVM={},CHK={},db,uid,orders=[],files={},CM=[],CO={},cmT=null,ups={},LB=[],tab=['profil','achats','souhaits','mix','custom','billets','formations'].includes(location.hash.slice(1))?location.hash.slice(1):'mix',me=null;
 const gone=sl=>{const p=VYBZ.bySlug(sl);return VYBZ.fromDb&&(!p||p.status==='hidden')};
 const GONE='<span class="gtag" title="Ce mix n\'est plus vendu sur la boutique. Tu gardes tes fichiers.">Retiré de la boutique</span>';
 const fmtPh=v=>{let d=String(v||'').replace(/^\s*(\+|00)\s*33\s*0?/,'0').replace(/\D/g,'');if(/^33/.test(d))d='0'+d.slice(2);return d.slice(0,10).replace(/(\d{2})(?=\d)/g,'$1 ')};
 document.addEventListener('input',e=>{if(e.target.id!=='ph')return;const el=e.target,end=el.selectionStart===el.value.length;el.value=fmtPh(el.value);if(end)el.selectionStart=el.selectionEnd=el.value.length});
 const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-function shell(){root.innerHTML=`<div class="acc"><nav class="side" role="tablist"><button role="tab" data-tab="mix" aria-selected="${tab==='mix'}">Mes mix<span class="tb">${VYBZ.owned.size}</span></button><button role="tab" data-tab="souhaits" aria-selected="${tab==='souhaits'}">Liste de souhaits<span class="tb">${VYBZ.wish.list().length}</span></button><button role="tab" data-tab="custom" aria-selected="${tab==='custom'}">Custom Mix${CM.length?`<span class="tb">${CM.length}</span>`:''}</button><button role="tab" data-tab="billets" aria-selected="${tab==='billets'}">Mes billets${TK.length?`<span class="tb">${TK.length}</span>`:''}</button><button role="tab" data-tab="achats" aria-selected="${tab==='achats'}">Mes commandes</button><button role="tab" data-tab="profil" aria-selected="${tab==='profil'}">Mon profil</button><a class="btn ghost" href="boutique.html" style="margin-top:10px">Retour à la boutique</a><button type="button" class="btn ghost" id="logout" style="margin-top:4px;border-color:rgba(255,138,154,.4);color:#ff8a9a">Se déconnecter</button></nav><div id="pane"></div></div>`;
-  root.querySelector('.side').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;history.replaceState(null,'','#'+tab);shell();draw()};root.querySelector('#logout').onclick=()=>VYBZ.logout()}
+function shell(){root.innerHTML=`<div class="acc"><nav class="side" role="tablist"><button role="tab" data-tab="mix" aria-selected="${tab==='mix'}">Mes mix<span class="tb">${VYBZ.owned.size}</span></button><button role="tab" data-tab="souhaits" aria-selected="${tab==='souhaits'}">Liste de souhaits<span class="tb">${VYBZ.wish.list().length}</span></button><button role="tab" data-tab="custom" aria-selected="${tab==='custom'}">Custom Mix${CM.length?`<span class="tb">${CM.length}</span>`:''}</button><button role="tab" data-tab="billets" aria-selected="${tab==='billets'}">Mes billets${TK.length?`<span class="tb">${TK.length}</span>`:''}</button><button role="tab" data-tab="formations" aria-selected="${tab==='formations'}" data-mod="learn">Ebooks &amp; formations${LB.length?`<span class="tb">${LB.length}</span>`:''}</button><button role="tab" data-tab="achats" aria-selected="${tab==='achats'}">Mes commandes</button><button role="tab" data-tab="profil" aria-selected="${tab==='profil'}">Mon profil</button><a class="btn ghost" href="boutique.html" style="margin-top:10px">Retour à la boutique</a><button type="button" class="btn ghost" id="logout" style="margin-top:4px;border-color:rgba(255,138,154,.4);color:#ff8a9a">Se déconnecter</button></nav><div id="pane"></div></div>`;
+  root.querySelector('.side').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;history.replaceState(null,'','#'+tab);shell();draw()};root.querySelector('#logout').onclick=()=>VYBZ.logout();VYBZ.applyMods&&VYBZ.applyMods()}
+/* EBOOKS & FORMATIONS : bibliothèque, lecteur d'ebook, places réservées */
+function lbDraw(pane){if(!window.LEARN){pane.innerHTML='<p class="muted">Chargement...</p>';VYBZ.lib('assets/learn.js').then(draw).catch(()=>{});return}const LE=window.LEARN;
+  const E=LB.filter(i=>i.kind==='ebook'),F=LB.filter(i=>i.kind==='formation');
+  if(!LB.length){pane.innerHTML=`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Ta bibliothèque est vide</h2><p class="muted" style="margin:10px 0 22px">Tes ebooks et tes formations réservées apparaîtront ici.</p><a class="btn fill" href="formations.html">Voir les ebooks et formations</a></div>`;return}
+  const today=new Date().toISOString().slice(0,10);
+  pane.innerHTML=`<div class="whead"><h2>Ebooks &amp; formations</h2><span class="muted">${E.length} ebook${E.length>1?'s':''} · ${F.length} formation${F.length>1?'s':''}</span></div>
+  ${E.length?`<h3 class="lbh">Mes ebooks</h3><div class="lbg">${E.map(i=>{const x={...LE.norm(i.itemId,{title:i.title,level:i.level,kind:'ebook'})};return `<article class="lbe"><div class="lbcv">${LE.cover(x)}</div><div><b>${esc(i.title)}</b><small>${LE.LV[i.level]||''} · acheté le ${fmt(i.at)}</small><button type="button" class="btn fill" data-read="${esc(i.itemId)}">Lire</button></div></article>`}).join('')}</div>`:''}
+  ${F.length?`<h3 class="lbh">Mes formations</h3><div class="lbf">${F.map(i=>{const d=(i.dates||[]),pst=d.length&&d[d.length-1].date<today;return `<article class="lbo${pst?' past':''}"><div class="lbd">${d.length?`<b>${esc(LE.fmtD(d[0].date,{day:'numeric'}))}</b><small>${esc(LE.fmtD(d[0].date,{month:'short'}))}</small>`:'<b>?</b>'}</div><div class="lbi"><b>${esc(i.title)}</b><small>${esc(d.length?LE.fmtD(d[0].date)+(d.length>1?' (+'+(d.length-1)+' j)':''):'Dates à venir')}${i.city?' · '+esc(i.city):''}</small><small>${(i.people||[]).map(p=>esc(p.first+' '+p.last)).join(', ')}</small></div><span class="lbs">${pst?'Terminée':'Réservée'}<small>${esc(i.order)}</small></span></article>`}).join('')}</div>`:''}`;
+  pane.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>reader(b.dataset.read))}
+async function reader(id){const LE=window.LEARN,it=LB.find(i=>i.itemId===id);const C=await LE.content(db,id);let k=0;
+  const m=document.createElement('div');m.className='rdr';document.body.appendChild(m);document.documentElement.style.overflow='hidden';
+  const close=()=>{m.remove();document.documentElement.style.overflow='';removeEventListener('keydown',kd)};
+  const kd=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight'&&k<C.length-1){k++;pg()}if(e.key==='ArrowLeft'&&k>0){k--;pg()}};addEventListener('keydown',kd);
+  function pg(){const c=C[k];m.innerHTML=`<div class="rdb" role="dialog" aria-modal="true" aria-label="${esc(it?it.title:'Ebook')}"><aside class="rds"><div class="rdt"><small>${esc(LE.LV[it&&it.level]||'Ebook')}</small><b>${esc(it?it.title:'')}</b></div><ol>${C.map((x,i)=>`<li><button type="button" data-k="${i}" class="${i===k?'on':''}">${esc(x.t)}</button></li>`).join('')}</ol></aside>
+    <div class="rdm"><div class="rdh"><span>Chapitre ${k+1} / ${C.length}</span><button type="button" class="rdx" aria-label="Fermer">✕</button></div><article class="rdc">${c?`<h2>${esc(c.t)}</h2>${c.img?`<img src="${esc(c.img)}" alt="Illustration : ${esc(c.t)}">`:''}${String(c.body).split(/\n{2,}/).map(p=>`<p>${esc(p)}</p>`).join('')}`:'<p>Contenu indisponible.</p>'}</article>
+    <div class="rdn"><button type="button" class="btn ghost" data-k="${k-1}" ${k?'':'disabled'}>← Précédent</button><button type="button" class="btn fill" data-k="${k+1}" ${k<C.length-1?'':'disabled'}>Suivant →</button></div></div></div>`;
+    m.querySelector('.rdx').onclick=close;m.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;pg();m.querySelector('.rdm').scrollTop=0});}
+  pg();m.onclick=e=>{if(e.target===m)close()}}
 /* MES BILLETS : QR code à présenter à l'entrée, code boutique activé au scan */
 function tkDraw(pane){if(!window.EV){pane.innerHTML='<p class="muted">Chargement...</p>';VYBZ.lib('assets/ev.js').then(draw).catch(()=>{});return}
   if(!TK.length){pane.innerHTML=`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Aucun billet pour l'instant</h2><p class="muted" style="margin:10px 0 22px">Conventions et stages step &amp; aéro : tes billets apparaîtront ici avec leur QR code.</p><a class="btn fill" href="evenements.html">Voir les événements</a></div>`;return}
@@ -215,6 +258,7 @@ function draw(){const pane=document.getElementById('pane');if(!pane)return;
   } else if(tab==='souhaits'){const L=VYBZ.wish.list().map(VYBZ.bySlug).filter(Boolean),PG=9,np=Math.max(1,Math.ceil(L.length/PG));wpg=Math.min(Math.max(0,wpg),np-1);const V=L.slice(wpg*PG,wpg*PG+PG);
     pane.innerHTML=`<div class="whead"><h2>Ma liste de souhaits</h2><span class="muted">${L.length} article${L.length>1?'s':''}</span></div>`+(L.length?`<div class="grid">${V.map(VYBZ.card).join('')}</div>${np>1?`<nav class="wpg" aria-label="Pages de la liste">${wpg>0?`<button type="button" data-wp="${wpg-1}" aria-label="Page précédente">‹</button>`:''}${Array.from({length:np},(_,k)=>`<button type="button" data-wp="${k}"${k===wpg?' aria-current="page"':''}>${k+1}</button>`).join('')}${wpg<np-1?`<button type="button" data-wp="${wpg+1}" aria-label="Page suivante">›</button>`:''}</nav>`:''}`:`<div class="empty" style="text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:24px"><h2>Ta liste est vide</h2><p class="muted" style="margin:10px 0 22px">Clique sur le cœur d'un mix pour le garder ici. Il disparaît de la liste quand tu l'achètes.</p><a class="btn fill" href="boutique.html">Parcourir la boutique</a></div>`);
   } else if(tab==='billets'){ tkDraw(pane);
+  } else if(tab==='formations'){ lbDraw(pane);
   } else if(tab==='custom'){ cmDraw(pane);
   } else if(tab==='achats'){
     const n=orders.reduce((a,o)=>a+o.items.length,0),sum=orders.reduce((a,o)=>a+(+o.total||0),0);
@@ -259,6 +303,7 @@ root.addEventListener('click',async e=>{const a=e.target.closest('[data-dl]');if
   document.getElementById('sub').textContent='Tu es connecté avec ton compte. Retrouve ici tes achats et tes fichiers.';
   shell();draw();VYBZ.ready(()=>draw());
   db.doc('cmix/'+uid).onSnapshot(s=>{const n0=CM.length;CM=s.exists&&Array.isArray(s.data().reqs)?JSON.parse(JSON.stringify(s.data().reqs)).filter(q=>q&&q.id):[];if(n0!==CM.length)shell();const ta=document.activeElement&&document.activeElement.matches('[data-rt]');if(!ta)draw()},()=>{});
+  db.doc('learnbuy/'+uid).onSnapshot(s=>{const n0=LB.length;LB=s.exists&&Array.isArray(s.data().items)?JSON.parse(JSON.stringify(s.data().items)).filter(i=>i&&i.id):[];if(n0!==LB.length)shell();draw()},()=>{});
   db.doc('tickets/'+uid).onSnapshot(async s=>{const n0=TK.length;TK=s.exists&&Array.isArray(s.data().tickets)?JSON.parse(JSON.stringify(s.data().tickets)).filter(t=>t&&t.id):[];
     try{await VYBZ.lib('assets/ev.js')}catch{}
     const ids=[...new Set(TK.map(t=>t.eventId))];await Promise.all(ids.map(async id=>{try{const x=await db.doc('events/'+id).get();if(x.exists)EVM[id]=EV.norm(id,x.data())}catch{}}));

@@ -64,7 +64,7 @@ const VYBZ = (() => {
   /* Prix barrés : promotions « sale » (automatiques, sans code) appliquées directement au prix affiché */
   /* Prix barré : promos « Prix barré » et promos automatiques sans minimum d'achat ni limite d'articles (elles valent pour chaque article) */
   const isSale = pr => pr.type!=='pack' && (pr.kind==='sale' || (pr.kind==='auto' && !pr.minTotal && !pr.maxItems));
-  function applySales(){ const S=PROMOS.filter(x=>isSale(x)&&live(x));
+  function applySales(){ const S=PROMOS.filter(x=>isSale(x)&&live(x)&&inArea(x,'shop'));
     for(const p of P){ if(p.base===undefined) p.base=p.price; const b=p.base; let best=0,who=null;
       for(const pr of S){ if(!eligible(pr,{...p,price:b})) continue; const d=pr.type==='percent'?b*Math.min(100,pr.value)/100:Math.min(b,pr.value); if(d>best){ best=d; who=pr; } }
       best=Math.round(best*100)/100; p.price=Math.max(0,Math.round((b-best)*100)/100); p.sale=best>0?{pct:Math.round(best/b*100),amount:best,name:who.name,end:who.end,stack:who.stack}:null; } }
@@ -80,11 +80,15 @@ const VYBZ = (() => {
     {id:'pack-5',name:'Medium pack',kind:'auto',type:'pack',packQty:5,packPrice:71.9,scope:'price',scopeValue:'17.9',active:true},
     {id:'pack-10',name:'Big pack',kind:'auto',type:'pack',packQty:10,packPrice:119.9,scope:'price',scopeValue:'17.9',active:true}];
   let PROMOS = PACKS_SEED;
+  /* Sections visées par une promo : boutique, Custom Mix, événements, ebooks & formations (anciennes promos : boutique, + Custom Mix si coché) */
+  const AREAS = {shop:'Boutique',cmix:'Custom Mix',events:'Événements',learn:'Ebooks & formations'};
+  const promoAreas = d => { const a=Array.isArray(d.areas)?d.areas.filter(x=>AREAS[x]):[]; if(a.length) return [...new Set(a)]; if(d.scope==='cmix') return ['cmix']; return d.cmix?['shop','cmix']:['shop']; };
+  const inArea = (pr,a) => Array.isArray(pr.areas)&&pr.areas.includes(a);
   const normPromo = (id,d) => ({ id, name:str(d.name,60)||id, kind:['code','sale'].includes(d.kind)?d.kind:'auto', type:['percent','amount','pack'].includes(d.type)?d.type:'percent',
     value:num(d.value), packQty:Math.max(0,Math.floor(num(d.packQty))), packPrice:num(d.packPrice), code:str(d.code,30).toUpperCase(),
     minTotal:num(d.minTotal), scope:['all','collection','type','product','price','cmix'].includes(d.scope)?d.scope:'all', scopeValue:str(d.scopeValue,80),
     start:str(d.start,16), end:str(d.end,16), active:d.active!==false,
-    ambassadorId:str(d.ambassadorId,80), role:str(d.role,20), maxUses:Math.max(0,Math.floor(num(d.maxUses))), uses:Math.max(0,Math.floor(num(d.uses))), maxItems:Math.max(0,Math.floor(num(d.maxItems))), pausePacks:!!d.pausePacks, stack:d.stack!==false, cmix:!!d.cmix, ticketId:str(d.ticketId,80), eventId:str(d.eventId,80) });
+    ambassadorId:str(d.ambassadorId,80), role:str(d.role,20), maxUses:Math.max(0,Math.floor(num(d.maxUses))), uses:Math.max(0,Math.floor(num(d.uses))), maxItems:Math.max(0,Math.floor(num(d.maxItems))), pausePacks:!!d.pausePacks, stack:d.stack!==false, cmix:!!d.cmix, ticketId:str(d.ticketId,80), eventId:str(d.eventId,80), areas:promoAreas(d) });
   const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
   /* Dates des promos : « AAAA-MM-JJ » (journée entière) ou « AAAA-MM-JJTHH:MM » (heure précise), heure locale */
   const nowS = () => { const d=new Date(); return today()+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
@@ -286,7 +290,7 @@ const VYBZ = (() => {
     // Remises : packs, puis promos automatiques, puis code promo
     totals(code){
       const L=cart.lines(); const sub=L.reduce((a,[p,q])=>a+p.price*q,0); const disc=[]; let rest=sub;
-      const promos=PROMOS.filter(live);
+      const promos=PROMOS.filter(x=>live(x)&&(inArea(x,'shop')||x.type==='pack'));
       /* Offres non cumulables : un article en prix barré non cumulable n'a droit à rien d'autre ; une remise non cumulable ne se combine avec aucune autre */
       const excl=new Set(L.filter(([p])=>p.sale&&p.sale.stack===false).map(([p])=>p.slug));
       const elig=(pr,p)=>!excl.has(p.slug)&&eligible(pr,p);
@@ -319,8 +323,11 @@ const VYBZ = (() => {
   };
 
   /* Custom Mix : promos qui incluent le Custom Mix (case « Inclure le Custom Mix ») */
-  function cmixPrice(items, code){
-    const r2=x=>Math.round(x*100)/100, promos=PROMOS.filter(x=>(x.cmix||x.scope==='cmix')&&x.type!=='pack'&&live0(x));
+  const AREA_TO = {cmix:'au Custom Mix',events:'aux événements',learn:'aux ebooks et formations',shop:'à la boutique'};
+  function cmixPrice(items, code){ return areaPrice('cmix', items, code); }
+  /* Prix d'une section hors boutique (Custom Mix, billets, ebooks, formations) : prix barrés, promos automatiques, puis un code */
+  function areaPrice(area, items, code){
+    const r2=x=>Math.round(x*100)/100, promos=PROMOS.filter(x=>inArea(x,area)&&x.type!=='pack'&&live0(x));
     const its=items.map(it=>{ let best=0, who=null; for(const pr of promos.filter(isSale)){ const d=pr.type==='percent'?it.price*Math.min(100,pr.value)/100:Math.min(it.price,pr.value); if(d>best){best=d;who=pr;} } return {...it, base:it.price, price:r2(it.price-best), sale:who}; });
     const sub=its.reduce((a,i)=>a+i.price,0), excl=its.some(i=>i.sale&&i.sale.stack===false), disc=[]; let rest=sub;
     const can=pr=>!excl&&!disc.some(d=>d.id!==pr.id&&(d.solo||!pr.stack)) && !(its.some(i=>i.sale)&&!pr.stack);
@@ -328,7 +335,7 @@ const VYBZ = (() => {
     for(const pr of promos.filter(x=>x.kind==='auto'&&!isSale(x))){ if(!can(pr)) continue; const a=apply(pr); if(a>0){ disc.push({id:pr.id,label:pr.name,amount:a,solo:!pr.stack}); rest-=a; } }
     let codeOk=null, codeMsg='';
     if(code){ const c=String(code).trim().toUpperCase(), pr=promos.find(x=>x.kind==='code'&&x.code===c);
-      if(!pr) codeMsg=PROMOS.some(x=>x.kind==='code'&&x.code===c&&live0(x))?'Ce code ne s\'applique pas au Custom Mix.':'Code invalide ou expiré.';
+      if(!pr) codeMsg=PROMOS.some(x=>x.kind==='code'&&x.code===c&&live0(x))?'Ce code ne s\'applique pas '+(AREA_TO[area]||'ici')+'.':'Code invalide ou expiré.';
       else if(pr.maxUses&&pr.uses>=pr.maxUses) codeMsg='Ce code a atteint son nombre maximum d\'utilisations.';
       else if(!can(pr)) codeMsg='Ce code n\'est pas cumulable avec la réduction déjà appliquée.';
       else { const a=apply(pr); if(a>0){ disc.push({id:pr.id,label:'Code '+pr.code,amount:a,code:pr.code,solo:!pr.stack}); rest-=a; codeOk=pr.code; } else codeMsg=sub<pr.minTotal?`Ce code demande ${eur(pr.minTotal)} d'achat minimum.`:'Ce code ne s\'applique pas.'; } }
@@ -421,14 +428,24 @@ const VYBZ = (() => {
     b.querySelector('#cfmY').onclick=()=>{ close(); fn(); };
     m.hidden=false; requestAnimationFrame(()=>m.classList.add('show')); document.documentElement.style.overflow='hidden'; b.querySelector('#cfmY').focus(); }
 
-  const NAV = [['index.html','Accueil'],['boutique.html','Boutique'],['custom-mix.html','Custom Mix'],['evenements.html','Événements'],['contact.html','Contact']];
+  const NAV = [['index.html','Accueil'],['boutique.html','Boutique','shop'],['custom-mix.html','Custom Mix','cmix'],['evenements.html','Événements','events'],['formations.html','Formations','learn'],['contact.html','Contact']];
+  /* Sections activables dans l'admin (onglet « Sections du site ») : settings/modules {shop, cmix, events, learn} */
+  const MOD_PAGE = {'boutique.html':'shop','produit.html':'shop','panier.html':'shop','custom-mix.html':'cmix','evenements.html':'events','formations.html':'learn'};
+  let MODS = (()=>{ try{ return {shop:true,cmix:true,events:true,learn:true,...JSON.parse(localStorage.getItem('vybz-mods')||'{}')}; }catch{ return {shop:true,cmix:true,events:true,learn:true}; } })();
+  const modOn = k => !k || MODS[k]!==false;
+  function applyMods(){
+    document.querySelectorAll('[data-mod]').forEach(el=>{ el.hidden=!modOn(el.dataset.mod); });
+    const pg=MOD_PAGE[here]; const main=document.querySelector('main'); const off=document.getElementById('modOff');
+    if(pg&&!modOn(pg)&&main){ main.hidden=true; if(!off){ const d=document.createElement('section'); d.id='modOff'; d.className='modoff'; d.innerHTML=`<div class="wrap"><div class="mo"><span aria-hidden="true">⏸</span><h1>Bientôt de retour</h1><p>Cette partie du site est momentanément indisponible. Reviens un peu plus tard !</p><a class="btn fill" href="index.html">Retour à l'accueil</a></div></div>`; main.after(d); } }
+    else if(off){ off.remove(); if(main) main.hidden=false; } }
+  const setMods = d => { MODS={shop:true,cmix:true,events:true,learn:true,...(d||{})}; try{ localStorage.setItem('vybz-mods',JSON.stringify(MODS)); }catch{} applyMods(); };
   let here = (location.pathname.split('/').pop() || 'index.html');
 
   function header(){
     const h=document.createElement('header'); h.className='nav';
     h.innerHTML=`<div class="wrap">
       <a href="index.html" class="logo" id="logo" aria-label="VYBZ, accueil"><img src="${LOGO}" alt="VYBZ" onerror="this.remove();document.getElementById('logo').classList.add('noimg')"><span class="word">VYBZ</span></a>
-      <nav class="menu" id="menu" aria-label="Navigation principale">${NAV.map(([u,l])=>`<a href="${u}" class="${u===here?'on':''}">${l}</a>`).join('')}</nav>
+      <nav class="menu" id="menu" aria-label="Navigation principale">${NAV.map(([u,l,m])=>`<a href="${u}" class="${u===here?'on':''}"${m?` data-mod="${m}"`:''}>${l}</a>`).join('')}</nav>
       <a href="compte.html" class="icon-btn" id="acctBtn" aria-label="Mon compte"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
       <a href="panier.html" class="icon-btn" id="cartBtn" aria-label="Panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 3.5h2.2l2.4 11.1a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 7.5H5.6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><b id="cartN" hidden>0</b></a>
       <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>`;
@@ -457,7 +474,7 @@ const VYBZ = (() => {
           <div class="soc" id="fsoc">${socHtml(SOC_DEF)}</div>
         </div>
         <nav class="fcols" aria-label="Pied de page">
-          <div><h4>Les mix</h4><ul><li><a href="boutique.html">Boutique</a></li><li><a href="panier.html">Panier</a></li><li><a href="compte.html">Mon compte</a></li></ul></div>
+          <div><h4>Les mix</h4><ul><li data-mod="shop"><a href="boutique.html">Boutique</a></li><li data-mod="learn"><a href="formations.html">Ebooks &amp; formations</a></li><li data-mod="shop"><a href="panier.html">Panier</a></li><li><a href="compte.html">Mon compte</a></li></ul></div>
           <div><h4>VYBZ</h4><ul><li><a href="a-propos.html">À propos</a></li><li><a href="ambassadeurs.html">Ambassadeurs &amp; partenaires</a></li><li><a href="ambassadeur.html">Espace ambassadeur</a></li><li><a href="admin.html">Espace admin</a></li></ul></div>
           <div><h4>Aide</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         </nav>
@@ -645,7 +662,7 @@ const VYBZ = (() => {
     curPath=u.pathname; here=u.pathname.split('/').pop()||'index.html';
     document.title=doc.title;
     document.querySelectorAll('head style[data-pg]').forEach(x=>x.remove()); doc.querySelectorAll('head style[data-pg]').forEach(x=>document.head.appendChild(document.importNode(x,true)));
-    const om=document.querySelector('main'), im=document.importNode(nm,true); om.replaceWith(im);
+    const om=document.querySelector('main'), im=document.importNode(nm,true); om.replaceWith(im); applyMods();
     document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===here));
     scrollTo({top:0,behavior:'instant'});
     for(const s of doc.querySelectorAll('body script')){ const src=s.getAttribute('src');
@@ -738,6 +755,7 @@ const VYBZ = (() => {
     if(location.hash==='#admin' && here!=='admin.html'){ location.replace('admin.html'); return; }
     if(location.hash==='#ambassadeur' && here!=='ambassadeur.html'){ location.replace('ambassadeur.html'); return; }
     header(); promoBar(); footer(); badge(); if(here!=='admin.html') dockUp=dock();
+    applyMods(); rawDbP.then(db=>{ if(db) db.doc('settings/modules').onSnapshot(x=>setMods(x.exists?x.data():null),()=>{}); });
     document.addEventListener('click',e=>{
       const co=e.target.closest('#cartBtn,[data-cdo]'); if(co&&here!=='panier.html'&&location.pathname.split('/').pop()!=='panier.html'){ e.preventDefault(); e.stopPropagation(); closeAtc(); cdr(); return; }
       const pl=e.target.closest('[data-play]'); if(pl){ e.preventDefault(); const t=trackOf(bySlug(pl.dataset.play)); if(t) player.toggle(t); return; }
@@ -761,5 +779,5 @@ const VYBZ = (() => {
   }
   document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',boot) : boot();
 
-  return {lib, TKUSED, upTxt, cmixPrice, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
+  return {lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
 })();
