@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261216i"></script>
+<script src="assets/lang.js?v=20261216j"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boutique VYBZ</title>
 <meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection, énergie et style, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
-<link href="assets/fonts.css?v=20261216i" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216i">
+<link href="assets/fonts.css?v=20261216j" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216j">
 <style data-pg>
 
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -117,37 +117,37 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
 .shc span:first-child{padding-left:0;border-left:0}
 .shc span b{font:800 clamp(22px,2.3vw,30px)/1 Poppins;letter-spacing:-.02em;color:#fff}
 /* packs */
-.pkw{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,2vw,28px);margin-top:clamp(24px,3vw,40px);padding:10px 10px 10px clamp(14px,1.6vw,22px);border-radius:26px;background:rgba(10,13,30,.6);border:1px solid rgba(223,211,251,.14);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 24px 44px -26px rgba(0,0,0,.85)}
-.pkw[hidden]{display:none}
-.shb:has(.pkw[hidden]){padding-bottom:clamp(28px,3.6vw,52px)}
+#pkw{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,2vw,28px);margin-top:clamp(24px,3vw,40px);padding:10px 10px 10px clamp(14px,1.6vw,22px);border-radius:26px;background:rgba(10,13,30,.6);border:1px solid rgba(223,211,251,.14);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 24px 44px -26px rgba(0,0,0,.85)}
+#pkw[hidden]{display:none}
+.shb:has(#pkw[hidden]){padding-bottom:clamp(28px,3.6vw,52px)}
 .pkwh{flex:1 1 280px;display:flex;align-items:center;gap:14px;min-width:0}
 .pkwi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,#b39bf3,#6b4fd1);color:#fff;box-shadow:0 12px 24px -10px rgba(146,114,232,.95)}
 .pkwh b{display:block;font:800 16px/1.2 Poppins}
 .pkwh small{display:block;margin-top:3px;font:600 12px/1.35 Montserrat;color:var(--mute)}
-.pkw .packs{flex:999 1 auto;display:flex;align-items:stretch;justify-content:flex-end;min-width:0}
-.pkw .packs:has(.pack:only-child){flex-grow:0}
-.pkw .pack{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:13px;min-width:max-content;max-width:460px;padding:8px clamp(12px,1.5vw,20px)}
-.pkw .pack+.pack{border-left:1px solid rgba(223,211,251,.13)}
-.pkw .pq{flex:none;display:grid;place-items:center;align-content:center;gap:3px;width:46px;height:46px;border-radius:14px;background:rgba(146,114,232,.16);border:1px solid rgba(146,114,232,.32)}
-.pkw .pq strong{font:900 19px/1 Poppins}
-.pkw .pq small{font:700 9px/1 Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--lav)}
-.pkw .pi b{display:block;font:800 19px/1.15 Poppins;white-space:nowrap}
-.pkw .pi small{display:block;margin-top:2px;font:600 12px Montserrat;color:var(--mute);white-space:nowrap}.pkw .pi small i{font-style:normal}
-.pkw .pack em{flex:none;margin-left:6px;font:800 12px/1 Montserrat;font-style:normal;padding:7px 10px;border-radius:999px;background:rgba(142,240,184,.14);color:#8ef0b8}
-.pkw .pack.pack.hot{border-left:0;margin-left:8px;border-radius:18px;background:linear-gradient(120deg,#9b7df0,#6a4bd8);box-shadow:0 16px 34px -18px #9272E8}
-.pkw .pack.hot .pq{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}.pkw .pack.hot .pq small{color:#fff}
-.pkw .pack.hot .pi small{color:#efe9ff}.pkw .pack.hot em{background:#fff;color:#5b44b8}
+#pkw .packs{flex:999 1 auto;display:flex;align-items:stretch;justify-content:flex-end;min-width:0}
+#pkw .packs:has(.pack:only-child){flex-grow:0}
+#pkw .pack{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:13px;min-width:max-content;max-width:460px;padding:8px clamp(12px,1.5vw,20px)}
+#pkw .pack+.pack{border-left:1px solid rgba(223,211,251,.13)}
+#pkw .pq{flex:none;display:grid;place-items:center;align-content:center;gap:3px;width:46px;height:46px;border-radius:14px;background:rgba(146,114,232,.16);border:1px solid rgba(146,114,232,.32)}
+#pkw .pq strong{font:900 19px/1 Poppins}
+#pkw .pq small{font:700 9px/1 Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--lav)}
+#pkw .pi b{display:block;font:800 19px/1.15 Poppins;white-space:nowrap}
+#pkw .pi small{display:block;margin-top:2px;font:600 12px Montserrat;color:var(--mute);white-space:nowrap}#pkw .pi small i{font-style:normal}
+#pkw .pack em{flex:none;margin-left:6px;font:800 12px/1 Montserrat;font-style:normal;padding:7px 10px;border-radius:999px;background:rgba(142,240,184,.14);color:#8ef0b8}
+#pkw .pack.pack.hot{border-left:0;margin-left:8px;border-radius:18px;background:linear-gradient(120deg,#9b7df0,#6a4bd8);box-shadow:0 16px 34px -18px #9272E8}
+#pkw .pack.hot .pq{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}#pkw .pack.hot .pq small{color:#fff}
+#pkw .pack.hot .pi small{color:#efe9ff}#pkw .pack.hot em{background:#fff;color:#5b44b8}
 @media (max-width:1000px){.shw{-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.22) 38%,#000 68%);mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.22) 38%,#000 68%)}.sht .lead{max-width:380px}}
 @media (max-width:900px){
- .pkw{display:block;padding:14px 12px 12px;border-radius:24px}
- .pkw .packs{margin-top:12px;gap:8px}
- .pkw .pack{position:relative;min-width:0;max-width:none;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border:1px solid rgba(223,211,251,.13);border-radius:16px;background:rgba(255,255,255,.03)}
- .pkw .pack.pack{border:1px solid rgba(223,211,251,.13)}
- .pkw .pack.pack.hot{margin-left:0;border-color:transparent}
- .pkw .pq{width:auto;height:auto;display:flex;align-items:baseline;gap:5px;padding:0;background:none;border:0}
- .pkw .pack.hot .pq{background:none}
- .pkw .pq strong{font-size:22px}.pkw .pq small{font-size:10px}
- .pkw .pack em{position:absolute;top:11px;right:11px;margin:0}
+ #pkw{display:block;padding:14px 12px 12px;border-radius:24px}
+ #pkw .packs{margin-top:12px;gap:8px}
+ #pkw .pack{position:relative;min-width:0;max-width:none;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border:1px solid rgba(223,211,251,.13);border-radius:16px;background:rgba(255,255,255,.03)}
+ #pkw .pack.pack{border:1px solid rgba(223,211,251,.13)}
+ #pkw .pack.pack.hot{margin-left:0;border-color:transparent}
+ #pkw .pq{width:auto;height:auto;display:flex;align-items:baseline;gap:5px;padding:0;background:none;border:0}
+ #pkw .pack.hot .pq{background:none}
+ #pkw .pq strong{font-size:22px}#pkw .pq small{font-size:10px}
+ #pkw .pack em{position:absolute;top:11px;right:11px;margin:0}
 }
 @media (max-width:600px){
  .shb{padding:0 16px 14px}
@@ -157,12 +157,12 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
  .shw.off+.sht{margin-top:24px}
  .sht{margin-top:-14px}
  .shc span{padding:0 14px;gap:4px;font-size:11px}.shc span b{font-size:20px}
- .pkw{margin-top:20px;border-radius:22px}
+ #pkw{margin-top:20px;border-radius:22px}
  .pkwi{width:38px;height:38px;border-radius:12px}
- .pkw .pack{padding:10px;gap:7px}
- .pkw .pq strong{font-size:20px}
- .pkw .pi b{font-size:15px}.pkw .pi small{font-size:10px}.pkw .pi small i{display:none}
- .pkw .pack em{position:static;padding:5px 8px;font-size:11px}
+ #pkw .pack{padding:10px;gap:7px}
+ #pkw .pq strong{font-size:20px}
+ #pkw .pi b{font-size:15px}#pkw .pi small{font-size:10px}#pkw .pi small i{display:none}
+ #pkw .pack em{position:static;padding:5px 8px;font-size:11px}
 }
 /* filtres */
 .filters{padding:20px 18px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--line);gap:20px}
@@ -238,8 +238,8 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
   </section>
 </div></section>
 </main>
-<script src="assets/sb.js?v=20261216i"></script>
-<script src="assets/app.js?v=20261216i"></script>
+<script src="assets/sb.js?v=20261216j"></script>
+<script src="assets/app.js?v=20261216j"></script>
 <script>
 {
 
