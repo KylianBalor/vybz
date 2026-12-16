@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261216f"></script>
+<script src="assets/lang.js?v=20261216g"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Événements | VYBZ</title>
 <meta name="claude:search" content="Page événements VYBZ : conventions et stages step & aéro avec planning des cours, tarifs, carte du lieu et achat de billets nominatifs avec QR code. Bouton je suis intéressé, compte à rebours, places restantes.">
-<link href="assets/fonts.css?v=20261216f" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216f">
+<link href="assets/fonts.css?v=20261216g" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216g">
 <style data-pg>
 .evgen{display:flex!important;flex-direction:column;justify-content:flex-end;gap:6px;padding:26px;background:radial-gradient(circle at 80% 15%,rgba(223,211,251,.45),transparent 40%),linear-gradient(150deg,#9272E8,#3a2a86 55%,#17213C);color:#fff;position:relative;overflow:hidden}
 .evgen::before{content:"";position:absolute;right:-30%;top:-18%;width:90%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 6px,rgba(23,33,60,.35) 6px 7px);opacity:.7}
@@ -343,8 +343,8 @@ body>footer,footer.ft{margin-top:0!important}
 <main>
 <div id="ev"><section class="evtop"><div class="wrap"><p class="muted">Chargement...</p></div></section></div>
 </main>
-<script src="assets/sb.js?v=20261216f"></script>
-<script src="assets/app.js?v=20261216f"></script>
+<script src="assets/sb.js?v=20261216g"></script>
+<script src="assets/app.js?v=20261216g"></script>
 <script>
 {
 const MAPOK=()=>{try{return localStorage.getItem('vybz-maps')==='1'}catch{return false}};
@@ -421,7 +421,7 @@ function agenda(){const box=document.getElementById('agenda');if(!box)return;con
   box.innerHTML=`<div class="agh"><div><div class="kicker">Agenda</div><h2 id="agT">Tout l'agenda <em>VYBZ</em></h2><p>${hasFo?'Conventions, stages et formations':'Conventions et stages'} : tous les rendez-vous, mois par mois.</p></div>
     ${hasFo?'<div class="agl" aria-hidden="true"><span><i></i>Conventions &amp; stages</span><span class="fo"><i></i>Formations</span></div>':''}</div>
   <div class="agb"><div class="agcal"><div class="agn"><button type="button" data-agm="${agM>lo?(m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0')):''}" ${agM>lo?'':'disabled'} aria-label="Mois précédent">${ch('M15 18l-6-6 6-6')}</button><b aria-live="polite">${esc(moisL(agM))}</b><button type="button" data-agm="${agM<hi?(m===12?(y+1)+'-01':y+'-'+String(m+1).padStart(2,'0')):''}" ${agM<hi?'':'disabled'} aria-label="Mois suivant">${ch('M9 6l6 6-6 6')}</button></div>
-      <div class="agw" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="agg">${cells}</div></div>
+      <div class="agw" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>'<span>'+new Intl.DateTimeFormat(window.VYBZ_LANG||'fr',{weekday:'narrow'}).format(new Date(2024,0,1+i))+'</span>').join('')}</div><div class="agg">${cells}</div></div>
     <div class="agls"><div class="aglh"><b>${esc(moisL(agM))}</b><small>${ML.length?ML.length+' rendez-vous':''}</small></div>
       ${rows||`<div class="age"><p>Rien de prévu en ${esc(moisL(agM).toLowerCase())}.</p>${nxD&&nxD.slice(0,7)!==agM?`<button type="button" class="btn ghost" data-agm="${nxD.slice(0,7)}">Prochain rendez-vous : ${esc(EV.fmtD(nxD,{day:'numeric',month:'long'}))} ${arrow}</button>`:''}</div>`}</div></div>`}
 root.addEventListener('click',ev=>{const mb=ev.target.closest('[data-agm]');if(mb){if(mb.dataset.agm){const prev=mb.getAttribute('aria-label');agM=mb.dataset.agm;agSel='';agenda();const f=prev&&root.querySelector(`.agn button[aria-label="${prev}"]:not(:disabled)`);if(f)f.focus()}return}
