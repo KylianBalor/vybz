@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon compte | VYBZ</title>
 <meta name="claude:search" content="Espace client de VYBZ : connexion, historique des achats avec téléchargement des fichiers achetés, et formulaire de profil. Fond sombre, cartes de commande, accents violets.">
-<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215h">
+<link href="assets/fonts.css?v=20261216a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 <style data-pg>
 /* Espace Custom Mix */
 .cmx{border:1px solid rgba(146,114,232,.3);border-radius:28px;padding:clamp(18px,2.6vw,28px);background:linear-gradient(180deg,#18204a,#121833);margin-bottom:18px}
@@ -208,8 +208,8 @@
 </div></section>
 <section class="band" style="padding-top:48px"><div class="wrap" id="root"><p class="muted">Connexion en cours...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261215h"></script>
-<script src="assets/app.js?v=20261215h"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/app.js?v=20261216a"></script>
 <script>
 {
 
@@ -389,9 +389,9 @@ root.addEventListener('click',async e=>{const a=e.target.closest('[data-dl]');if
   lbl.textContent=orig;delete a.dataset.busy});
 (async()=>{
   const [d,u]=await Promise.all([VYBZ.dbP,VYBZ.userP]);db=d;uid=u&&await u.id();
-  if(!db||!uid){root.innerHTML=`<div class="panel gate"><h3 style="font-size:24px">Connexion</h3><p class="muted" style="margin:10px 0 20px">L'espace client (connexion, achats et téléchargements) fonctionne sur la version en ligne du site. Il n'est pas disponible dans cette copie locale.</p><a class="btn fill" href="boutique.html">Aller à la boutique</a></div>`;return}
+  if(!db){root.innerHTML=`<div class="panel gate"><h3 style="font-size:24px">Connexion</h3><p class="muted" style="margin:10px 0 20px">L'espace client (connexion, achats et téléchargements) fonctionne sur la version en ligne du site. Il n'est pas disponible dans cette copie locale.</p><a class="btn fill" href="boutique.html">Aller à la boutique</a></div>`;return}
   await Promise.race([VYBZ.acctP,new Promise(r=>setTimeout(r,2500))]);
-  if(!VYBZ.acct){root.innerHTML=`<div class="panel gate"><h3 style="font-size:24px">Connexion</h3><p class="muted" style="margin:10px 0 20px">Connecte-toi ou crée ton compte VYBZ pour retrouver tes mix, ta liste de souhaits et tes commandes.</p><button class="btn fill" type="button" id="mkAcct">Se connecter / S'inscrire</button></div>`;
+  if(!uid||!VYBZ.acct){root.innerHTML=`<div class="panel gate"><h3 style="font-size:24px">Connexion</h3><p class="muted" style="margin:10px 0 20px">Connecte-toi ou crée ton compte VYBZ pour retrouver tes mix, ta liste de souhaits et tes commandes.</p><button class="btn fill" type="button" id="mkAcct">Se connecter / S'inscrire</button></div>`;
     document.getElementById('mkAcct').onclick=()=>VYBZ.authBox('',()=>VYBZ.go('compte.html'+location.hash));VYBZ.authBox('',()=>VYBZ.go('compte.html'+location.hash));return}
   try{me=await u.me()}catch{}
   if(me&&me.name){document.getElementById('hi').innerHTML='Salut <em>'+esc(me.name.split(' ')[0])+'</em>'}

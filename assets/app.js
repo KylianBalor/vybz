@@ -1,5 +1,7 @@
 /* VYBZ : données partagées, en-tête, pied de page, panier */
 const VYBZ = (() => {
+  /* Image introuvable (photo supprimée) : initiales à la place, ou rien plutôt que le texte de remplacement */
+  document.addEventListener('error',e=>{ const t=e.target; if(!t||t.tagName!=='IMG') return; if(t.dataset.ini!=null){ const s=document.createElement('span'); s.textContent=t.dataset.ini; t.replaceWith(s); } else if(/\/_blob\//.test(t.getAttribute('src')||'')){ t.alt=''; t.style.visibility='hidden'; } },true);
   const W = 'https://static.wixstatic.com/media/6c73aa_';
   const LOGO = W + '9d80fe0a95fc470aa3f4301787c96f75~mv2.png';
   const NORD = {bpm:135,dur:'54 minutes',style:'Pop / House / Baile Funk / Jersey'};

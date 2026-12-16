@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Événements | VYBZ</title>
 <meta name="claude:search" content="Page événements VYBZ : conventions et stages step & aéro avec planning des cours, tarifs, carte du lieu et achat de billets nominatifs avec QR code. Bouton je suis intéressé, compte à rebours, places restantes.">
-<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215h">
+<link href="assets/fonts.css?v=20261216a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 <style data-pg>
 .evgen{display:flex!important;flex-direction:column;justify-content:flex-end;gap:6px;padding:26px;background:radial-gradient(circle at 80% 15%,rgba(223,211,251,.45),transparent 40%),linear-gradient(150deg,#9272E8,#3a2a86 55%,#17213C);color:#fff;position:relative;overflow:hidden}
 .evgen::before{content:"";position:absolute;right:-30%;top:-18%;width:90%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 6px,rgba(23,33,60,.35) 6px 7px);opacity:.7}
@@ -342,8 +342,8 @@ body>footer,footer.ft{margin-top:0!important}
 <main>
 <div id="ev"><section class="evtop"><div class="wrap"><p class="muted">Chargement...</p></div></section></div>
 </main>
-<script src="assets/sb.js?v=20261215h"></script>
-<script src="assets/app.js?v=20261215h"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/app.js?v=20261216a"></script>
 <script>
 {
 const MAPOK=()=>{try{return localStorage.getItem('vybz-maps')==='1'}catch{return false}};
@@ -382,7 +382,7 @@ function list(){cur=null;document.body.classList.remove('hasbar');const V=visibl
   ${f?`<a class="feat" href="#${esc(f.id)}"><div class="fvis">${vis(f,'ph')}${f.dates[0]?(d=>`<div class="dt"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('fr-FR',{month:'short'}).replace('.',''))}</small></div>`)(new Date(f.dates[0]+'T12:00')):''}</div><div class="fb"><div class="tags"><span class="tag">${ICO.star} Prochain événement</span>${f.status==='soon'?`<span class="tag t2">${SOONI}Billetterie bientôt</span>`:''}</div><h2>${esc(f.name)}</h2>
     <div class="mt"><span>${ICO.cal}${esc(EV.range(f.dates))}</span>${f.city||f.place?`<span>${ICO.pin}${esc([f.place,f.city].filter(Boolean).join(' · '))}</span>`:''}</div>${f.desc?`<p class="desc2">${esc(f.desc)}</p>`:''}${crew(f)}${capBar(f)}
     <div class="go"><span class="btn fill">${f.status==='on'?'Réserver mes billets':'Découvrir'}</span>${f.tariffs.length?`<span class="p"><small>à partir de</small>${eur(EV.from(f))}</span>`:''}</div></div></a>`
-   :'<div class="empty"><h2 style="margin:0 0 8px">Aucun événement prévu pour l\'instant</h2><p style="margin:0">Les prochaines conventions arrivent bientôt.</p></div>'}
+   :'<div class="empty"><h2 style="margin:0 0 8px;font-size:clamp(22px,4vw,30px)">Aucun événement prévu pour l\'instant</h2><p style="margin:0">Les prochaines conventions arrivent bientôt.</p></div>'}
   ${rest.length?`<div class="sh"><h2>À venir</h2></div><div class="evgrid">${rest.map(card).join('')}</div>`:''}
   ${old.length?`<div class="sh"><h2>Événements passés</h2></div><div class="evgrid past">${old.map(card).join('')}</div>`:''}
   <section class="ag" id="agenda" aria-labelledby="agT" hidden></section>

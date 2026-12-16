@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Espace ambassadeur | VYBZ</title>
 <meta name="claude:search" content="Espace ambassadeur VYBZ : connexion par identifiant et mot de passe, codes promo personnels et communauté, codes nouvelles sorties, statistiques de ventes, avantages et rôle de l'ambassadeur. Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215h">
+<link href="assets/fonts.css?v=20261216a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 <style data-pg>
 
 .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -75,9 +75,9 @@ h2.sec{font-size:26px;margin:6px 0 16px}
 </div></section>
 <section class="band" style="padding-top:40px"><div class="wrap" id="root"><p class="muted">Chargement...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261215h"></script>
-<script src="assets/app.js?v=20261215h"></script>
-<script src="assets/dash.js?v=20261215h"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/app.js?v=20261216a"></script>
+<script src="assets/dash.js?v=20261216a"></script>
 <script>
 {
 
@@ -127,7 +127,7 @@ function logout(msg){if(unsub)unsub();if(unsub2)unsub2();unsub=unsub2=null;LIVE=
 const STA={active:['on','Ambassadeur actif'],paused:['soon','Statut en pause'],ended:['off','Statut terminé']};
 function draw(){const m=me,st=STA[m.status]||STA.active;
   $('hi').innerHTML=`Salut <em>${esc(m.firstName||m.name||'')}</em>`;
-  $('who').innerHTML=`<div class="who">${/^\/_blob\/[\w.-]+$/.test(m.photo||'')?`<img class="aphoto" src="${esc(m.photo)}" alt="Photo de ${esc(m.firstName||'')}">`:''}<b class="st ${st[0]}">${st[1]}</b>${m.instagram?`<span class="chip">${esc(m.instagram)}</span>`:''}${m.since?`<span class="muted">Ambassadeur depuis le ${esc(frD(m.since))}</span>`:''}${m.renewal?`<span class="muted">· Renouvellement le ${esc(frD(m.renewal))}</span>`:''}</div>`;
+  $('who').innerHTML=`<div class="who">${/^\/_blob\/[\w.-]+$/.test(m.photo||'')?`<img class="aphoto" src="${esc(m.photo)}" alt="" onerror="this.remove()">`:''}<b class="st ${st[0]}">${st[1]}</b>${m.instagram?`<span class="chip">${esc(m.instagram)}</span>`:''}${m.since?`<span class="muted">Ambassadeur depuis le ${esc(frD(m.since))}</span>`:''}${m.renewal?`<span class="muted">· Renouvellement le ${esc(frD(m.renewal))}</span>`:''}</div>`;
   root.innerHTML=`<div class="acc"><nav class="side" role="tablist" aria-label="Sections">${[['codes','Mes codes promo'],['stats','Mes statistiques'],['avantages','Mes avantages'],['role','Mon rôle']].map(([t,l])=>`<button role="tab" data-tab="${t}" aria-selected="${tab===t}">${l}</button>`).join('')}<button class="out" id="out">Se déconnecter</button></nav><div id="pane"></div></div>`;
   root.querySelector('.side').onclick=e=>{if(e.target.id==='out')return logout();const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;try{history.replaceState(null,'','#'+tab)}catch{}draw()};
   const pane=$('pane'),{C,S}=calc();

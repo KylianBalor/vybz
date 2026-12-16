@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | VYBZ</title>
 <meta name="claude:search" content="Espace admin de VYBZ : tableau de bord des ventes (chiffre d'affaires, commandes, mix les plus vendus, promos utilisées), gestion des produits avec fichiers livrés, promotions (codes, promos automatiques, packs), liste des commandes et gestion des ambassadeurs (profils, accès, codes, statistiques). Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215h">
+<link href="assets/fonts.css?v=20261216a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 <style data-pg>
 
 .sr{position:absolute;left:-9999px}
@@ -876,10 +876,10 @@ body>footer,footer{display:none}
 <datalist id="dlRib"><option value="Nouveauté"><option value="Meilleure vente"><option value="Promotion"><option value="Bientôt disponible"><option value="Final"></datalist>
 </main>
 
-<script src="assets/sb.js?v=20261215h"></script>
-<script src="assets/app.js?v=20261215h"></script>
-<script src="assets/dash.js?v=20261215h"></script>
-<script src="assets/viz.js?v=20261215h"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/app.js?v=20261216a"></script>
+<script src="assets/dash.js?v=20261216a"></script>
+<script src="assets/viz.js?v=20261216a"></script>
 <script>
 {
 const $=id=>document.getElementById(id),{esc,eur,cover}=VYBZ;
@@ -1146,7 +1146,7 @@ const addDays=(iso,n)=>{const d=new Date((iso||VYBZ.today())+'T12:00');d.setDate
 const addMonths=(iso,n)=>{const d=new Date((iso||VYBZ.today())+'T12:00');d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,10)};
 const frD=iso=>iso?new Date(iso+(iso.length===10?'T12:00':'')).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}):'';
 const normA=(id,d)=>({id,firstName:String(d.firstName||'').slice(0,40),lastName:String(d.lastName||'').slice(0,40),instagram:String(d.instagram||'').slice(0,40),city:String(d.city||'').slice(0,60),email:String(d.email||'').slice(0,120),phone:String(d.phone||'').slice(0,30),birthday:String(d.birthday||'').slice(0,10),login:String(d.login||'').slice(0,40),password:String(d.password||'').slice(0,60),spaceKey:String(d.spaceKey||''),status:ST_A[d.status]?d.status:'active',since:String(d.since||'').slice(0,10),renewal:String(d.renewal||'').slice(0,10),notes:String(d.notes||'').slice(0,1000),photo:/^\/_blob\/[\w.-]+$/.test(d.photo||'')?d.photo:'',created:String(d.created||'')});
-const avHtml=(a,cls='')=>{const ini=((a.firstName||'')[0]||'')+((a.lastName||'')[0]||'');return `<span class="av ${cls}">${a.photo?`<img src="${esc(a.photo)}" alt="">`:esc(ini.toUpperCase()||'?')}</span>`};
+const avHtml=(a,cls='')=>{const ini=((a.firstName||'')[0]||'')+((a.lastName||'')[0]||'');return `<span class="av ${cls}">${a.photo?`<img src="${esc(a.photo)}" alt="" data-ini="${esc(ini.toUpperCase()||'?')}">`:esc(ini.toUpperCase()||'?')}</span>`};
 const aName=a=>[a.firstName,a.lastName].filter(Boolean).join(' ');
 const aCodes=a=>VYBZ.PROMOS.filter(p=>p.ambassadorId===a.id);
 const insta=s=>{s=String(s||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[/?].*$/,'').replace(/^@/,'');return s?'@'+s:''};

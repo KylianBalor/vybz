@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ebooks &amp; formations | VYBZ</title>
 <meta name="claude:search" content="Page Ebooks et formations VYBZ : ebooks payants par niveau (1, 2, 3) sur la création de mix, formations avec date, lieu et niveau, achat et lecture dans l'espace membre.">
-<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215h">
+<link href="assets/fonts.css?v=20261216a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 <style data-pg>
 /* Ebooks & formations : page refaite de zéro le 2026-12-15 (classes lx…). Couvertures .lcv : assets/style.css. */
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -215,8 +215,8 @@ html.has-dock .lxbar{bottom:96px}
 <main>
 <div id="lr"></div>
 </main>
-<script src="assets/sb.js?v=20261215h"></script>
-<script src="assets/app.js?v=20261215h"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/app.js?v=20261216a"></script>
 <script>
 (()=>{const root=document.getElementById('lr'),esc=VYBZ.esc,eur=VYBZ.eur;
 let LE=null,db=null,uid=null,L=[],S={},OWN=new Set(),live=true,cur=null,n=1,CODE='',CT='',PP=[],AG=false,EX=false,PM=false,CC={},obs=null,unL=()=>{};
@@ -309,7 +309,7 @@ function detail(x){const same=cur&&cur.id===x.id,ae=document.activeElement;let f
     <div class="lxg"><header class="lxhd"><div class="lxch"><span class="chip k">${LE.KIND[x.kind]}</span><span class="chip">${lvl(x)}${LE.LV[x.level]} · ${LE.LVD[x.level]}</span>${fo?`<span class="chip">${x.format==='online'?'En ligne':'En présentiel'}</span>`:''}</div>
       <h1>${esc(x.title)}</h1>${x.subtitle?`<p class="lxsub">${esc(x.subtitle)}</p>`:''}<div class="lxfx">${facts}</div></header>
     ${buy(x,st,l)}
-    <div class="lxbd">${x.points.length?`<section class="lxs"><h2>${fo?'Au programme':'Ce que tu vas apprendre'}</h2><ul class="lxpt">${x.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`:''}
+    <div class="lxbd">${x.points.length?`<section class="lxs"><h2>${fo?'Au programme':'Ce que tu vas apprendre'}</h2><ul class="lxpt">${x.points.map(p=>`<li>${esc(String(p).replace(/^\s*[-–•*]\s*/,''))}</li>`).join('')}</ul></section>`:''}
       ${toc}${fo&&x.program.length?`<section class="lxs"><h2>Déroulé</h2><ol class="lxpg">${x.program.map(p=>`<li><b>${esc(p.t)}</b>${p.d?`<p>${esc(p.d)}</p>`:''}</li>`).join('')}</ol></section>`:''}${info}
       ${x.desc?`<section class="lxs lxtx"><h2>${fo?'La formation':'À propos de cet ebook'}</h2>${ps(x.desc)}</section>`:''}${others(x)}</div></div></div>
     ${st==='buy'?`<div class="lxbar" id="lbar"><span><b id="lbpr">${priceTag(x)}</b><small>${fo?'par personne':'Accès immédiat'}</small></span><button type="button" class="btn fill" data-go="acheter">${fo?'Réserver':'Acheter'}</button></div>`:''}</section>`;

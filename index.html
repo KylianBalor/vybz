@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VYBZ Studio</title>
 <meta name="claude:search" content="Site de VYBZ, studio de mix musicaux pour le fitness et le freestyle : dernières sorties, mix personnalisés, newsletter. Look sombre et énergique, violet et lavande, typographie Poppins massive, égaliseur animé.">
-<link href="assets/fonts.css?v=20261215h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215h">
+<link href="assets/fonts.css?v=20261216a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 <style data-pg>
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:clamp(30px,4vw,56px) 0 clamp(36px,4.5vw,60px)}
@@ -62,7 +62,7 @@
 .slogan h2 em{font-style:inherit;background:linear-gradient(90deg,#9272E8,#DFD3FB 60%,#9272E8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
 .sltags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
 .sltags span{font:800 12px Montserrat;letter-spacing:.16em;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1px solid rgba(146,114,232,.45);background:rgba(146,114,232,.1);color:var(--lav)}
-@media (prefers-reduced-motion:reduce){.slbg div,.sleq i{animation:none}}
+@media (prefers-reduced-motion:reduce){.slbg div,.sleq i{animation:none}.bcv .bcw{clip-path:none}.bcv b{opacity:1;transform:none}}
 /* Ambassadeurs & partenaires */
 .comm h2 em{color:var(--v);font-style:italic}
 .hteam{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}
@@ -452,8 +452,8 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 </section>
 </main>
 
-<script src="assets/sb.js?v=20261215h"></script>
-<script src="assets/app.js?v=20261215h"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/app.js?v=20261216a"></script>
 <script>
 {
 
@@ -545,7 +545,7 @@ const blob=u=>/^\/_blob\/[\w.-]+$/.test(u||'');
 /* Bandeau promo (réglé dans l'admin, onglet Promotions) */
 VYBZ.dbP.then(db=>{if(!db)return;
   db.collection('team').onSnapshot(q=>{const L=q.docs.map(x=>x.data()).sort((a,b)=>(+a.order||0)-(+b.order||0)||String(a.firstName).localeCompare(String(b.firstName),'fr')).slice(0,10);nT=L.length;ht.hidden=!nT;
-    ht.innerHTML=L.map(a=>{const ini=((a.firstName||'')[0]||'')+((a.lastName||'')[0]||'');return `<a class="hm" href="ambassadeurs.html"><span class="av">${blob(a.photo)?`<img src="${esc(a.photo)}" alt="" loading="lazy">`:`<span>${esc(ini.toUpperCase())}</span>`}</span><span><strong>${esc([a.firstName,a.lastName].filter(Boolean).join(' '))}</strong>${a.city?`<small>${esc(a.city)}</small>`:''}</span></a>`}).join('');vis()},()=>{});
+    ht.innerHTML=L.map(a=>{const ini=((a.firstName||'')[0]||'')+((a.lastName||'')[0]||'');return `<a class="hm" href="ambassadeurs.html"><span class="av">${blob(a.photo)?`<img src="${esc(a.photo)}" alt="" data-ini="${esc(ini.toUpperCase())}" loading="lazy">`:`<span>${esc(ini.toUpperCase())}</span>`}</span><span><strong>${esc([a.firstName,a.lastName].filter(Boolean).join(' '))}</strong>${a.city?`<small>${esc(a.city)}</small>`:''}</span></a>`}).join('');vis()},()=>{});
   db.collection('partners').onSnapshot(q=>{const L=q.docs.map(x=>x.data()).filter(p=>p.name&&p.status!=='off').sort((a,b)=>(+a.order||999)-(+b.order||999)||String(a.name).localeCompare(String(b.name),'fr'));nP=L.length;hp.hidden=!nP;
     hp.innerHTML=L.map(p=>`<a class="hp" href="ambassadeurs.html#partenaires">${blob(p.logo)?`<img src="${esc(p.logo)}" alt="" loading="lazy">`:`<b>${esc(String(p.name).slice(0,2).toUpperCase())}</b>`}<strong>${esc(p.name)}</strong></a>`).join('');vis()},()=>{})})}
 
