@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261216h"></script>
+<script src="assets/lang.js?v=20261216i"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ebooks &amp; formations | VYBZ</title>
 <meta name="claude:search" content="Page Ebooks et formations VYBZ : ebooks payants par niveau (1, 2, 3) sur la création de mix, formations avec date, lieu et niveau, achat et lecture dans l'espace membre.">
-<link href="assets/fonts.css?v=20261216h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216h">
+<link href="assets/fonts.css?v=20261216i" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216i">
 <style data-pg>
 /* Ebooks & formations : page refaite de zéro le 2026-12-15 (classes lx…). Couvertures .lcv : assets/style.css. */
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -19,28 +19,53 @@
 .lxgo{display:inline-flex;align-items:center;gap:7px;font:700 14px Montserrat,sans-serif;color:var(--lav);white-space:nowrap}
 .lxgo svg{width:16px;height:16px;transition:transform .4s cubic-bezier(.22,.7,.2,1)}
 .lxem0{padding:34px 22px;border:1px dashed var(--line);border-radius:22px;color:var(--mute);text-align:center}
-/* Haut de page */
-.lxh{position:relative;overflow:hidden;padding:clamp(34px,5vw,70px) 0 clamp(26px,3.4vw,46px)}
+/* Haut de page : titre + deux entrées (Ebooks, Formations) + éventail des couvertures */
+.lxh{position:relative;overflow:hidden;padding:clamp(30px,4.6vw,66px) 0 clamp(28px,3.6vw,50px)}
 .lxh::before{content:"";position:absolute;left:-14%;top:-70%;width:min(980px,130vw);aspect-ratio:1;background:radial-gradient(circle,rgba(146,114,232,.3),transparent 62%);pointer-events:none}
-.lxdc{position:absolute;right:clamp(10px,7vw,120px);bottom:0;height:86%;display:flex;align-items:flex-end;gap:clamp(8px,1.3vw,20px);pointer-events:none}
-.lxdc i{width:clamp(34px,5.4vw,84px);height:44%;border-radius:clamp(12px,1.6vw,24px) clamp(12px,1.6vw,24px) 0 0;background:linear-gradient(180deg,rgba(146,114,232,.5),rgba(146,114,232,0) 92%)}
-.lxdc i:nth-child(n+2){background:none;box-shadow:inset 0 0 0 1.5px rgba(146,114,232,.4);-webkit-mask:linear-gradient(180deg,#000,transparent 92%);mask:linear-gradient(180deg,#000,transparent 92%)}
-.lxdc i:nth-child(2){height:72%}.lxdc i:nth-child(3){height:100%}
-.lxhw{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:22px 40px;flex-wrap:wrap}
-.lxh h1{font-size:clamp(38px,6vw,84px);margin:0}
+.lxhw{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:30px clamp(30px,5vw,80px)}
+.lxh h1{font-size:clamp(38px,5.6vw,80px);margin:0}
 .lxh h1 em{background:linear-gradient(90deg,#DFD3FB,#9272E8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.lxh .lead{margin:16px 0 0;max-width:54ch}
-.lxmy{display:inline-flex;margin-top:24px;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:20px;background:rgba(18,30,44,.86);border:1px solid rgba(126,226,168,.32);color:var(--ink);transition:transform .3s,border-color .3s}
+.lxh .lead{margin:16px 0 0;max-width:50ch}
+.lxpk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(22px,2.6vw,32px);max-width:640px}
+.lxpk a{display:flex;align-items:center;gap:14px;min-width:0;padding:14px 16px 14px 14px;border-radius:22px;background:rgba(27,34,71,.72);border:1px solid rgba(146,114,232,.3);color:var(--ink);transition:transform .3s,border-color .3s,background .3s}
+.lxpk a:hover{transform:translateY(-3px);border-color:rgba(146,114,232,.8);background:rgba(39,46,94,.9)}
+.lxpk i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(150deg,#A98DF0,#6B4AD6);color:#fff;box-shadow:0 10px 22px -10px rgba(146,114,232,.9)}.lxpk i svg{width:22px;height:22px}
+.lxpk span{min-width:0}.lxpk b{display:block;font:800 17px/1.2 Poppins,sans-serif}.lxpk small{display:block;margin-top:3px;color:var(--mute);font:600 12.5px/1.35 Montserrat,sans-serif}
+.lxpk em{flex:none;margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(146,114,232,.16);color:var(--lav);font-style:normal;transition:transform .3s,background .3s}.lxpk em svg{width:15px;height:15px}
+.lxpk a:hover em{transform:translateY(3px);background:var(--v);color:#fff}
+.lxmy{display:inline-flex;margin-top:12px;align-items:center;gap:12px;padding:9px 16px 9px 9px;border-radius:18px;background:rgba(18,30,44,.86);border:1px solid rgba(126,226,168,.32);color:var(--ink);transition:transform .3s,border-color .3s}
 .lxmy:hover{transform:translateY(-2px);border-color:rgba(126,226,168,.65)}
-.lxmy>i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(126,226,168,.16);color:#7ee2a8}.lxmy>i svg{width:22px;height:22px}
-.lxmy b{display:block;font:800 15px Poppins,sans-serif}.lxmy small{display:block;margin-top:2px;color:var(--mute);font:600 12.5px Montserrat,sans-serif}
-.lxmy .lxgo{margin-left:8px;color:#7ee2a8}.lxmy:hover .lxgo svg{transform:translateX(4px)}
-/* Liste : une rangée par rubrique (titre à gauche, contenus à droite) */
-.lxr{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:clamp(22px,4.4vw,72px);padding:clamp(28px,3.6vw,54px) 0;border-top:1px solid var(--line);scroll-margin-top:76px}
-.lxi{position:sticky;top:104px;align-self:start}
-.lxi small{display:block;margin-bottom:12px;font:700 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--v)}
-.lxi h2{font-size:clamp(28px,3vw,42px);margin:0 0 12px}
-.lxi p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.6;max-width:34ch}
+.lxmy>i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(126,226,168,.16);color:#7ee2a8}.lxmy>i svg{width:19px;height:19px}
+.lxmy b{display:block;font:800 14px Poppins,sans-serif}.lxmy small{display:block;color:var(--mute);font:600 12px Montserrat,sans-serif}
+.lxmy .lxgo{margin-left:8px;color:#7ee2a8;font-size:13px}.lxmy:hover .lxgo svg{transform:translateX(4px)}
+.lxfan{position:relative;height:clamp(300px,29vw,420px)}
+.lxfan::before{content:"";position:absolute;left:50%;top:52%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,rgba(223,211,251,.06) 13px 14px),radial-gradient(circle,rgba(146,114,232,.42),transparent 66%);pointer-events:none}
+.lxfan a{position:absolute;top:50%;left:50%;width:clamp(140px,13.6vw,200px);transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.22,.7,.2,1)}
+.lxfan .lcv{box-shadow:24px 30px 56px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.14)}
+.lxfan[data-n="3"] a:nth-child(1){transform:translate(-132%,-44%) rotate(-11deg)}
+.lxfan[data-n="3"] a:nth-child(2){z-index:2;transform:translate(-50%,-55%) scale(1.06)}
+.lxfan[data-n="3"] a:nth-child(3){transform:translate(32%,-44%) rotate(11deg)}
+.lxfan[data-n="2"] a:nth-child(1){transform:translate(-92%,-50%) rotate(-8deg)}
+.lxfan[data-n="2"] a:nth-child(2){z-index:2;transform:translate(-8%,-50%) rotate(8deg)}
+.lxfan a:hover{z-index:3}
+.lxfan[data-n="3"] a:nth-child(1):hover{transform:translate(-138%,-51%) rotate(-14deg)}
+.lxfan[data-n="3"] a:nth-child(2):hover{transform:translate(-50%,-62%) scale(1.08)}
+.lxfan[data-n="3"] a:nth-child(3):hover{transform:translate(38%,-51%) rotate(14deg)}
+.lxfan[data-n="2"] a:nth-child(1):hover{transform:translate(-96%,-57%) rotate(-11deg)}
+.lxfan[data-n="2"] a:nth-child(2):hover{transform:translate(-4%,-57%) rotate(11deg)}
+.lxfan[data-n="1"] a:hover{transform:translate(-50%,-55%)}
+/* Comment ça marche */
+.lxhow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 clamp(10px,1.6vw,20px);padding:0}
+.lxhow li{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:22px;background:rgba(27,34,71,.42);border:1px solid var(--line)}
+.lxhow li>b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(146,114,232,.2);color:var(--lav);font:800 14px Poppins,sans-serif}
+.lxhow strong{display:block;font:800 15.5px/1.3 Poppins,sans-serif}.lxhow small{display:block;margin-top:4px;color:var(--mute);font:500 13.5px/1.5 Poppins,sans-serif}
+/* Rubriques : titre au-dessus, contenus en pleine largeur */
+.lxr{padding:clamp(30px,3.8vw,56px) 0;scroll-margin-top:76px}
+.lxr+.lxr{border-top:1px solid var(--line)}
+.lxi{margin-bottom:clamp(20px,2.4vw,30px)}
+.lxi small{display:block;margin-bottom:8px;font:700 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--v)}
+.lxi h2{font-size:clamp(28px,3vw,42px);margin:0}
+.lxi p{margin:8px 0 0;color:var(--mute);font-size:15px;line-height:1.55;max-width:46ch}
 /* Formation : billet avec la date sur le talon */
 .lxfg{display:grid;gap:14px}
 .lxf{position:relative;--nx:clamp(92px,10.5vw,132px);transition:transform .45s cubic-bezier(.22,.7,.2,1),filter .45s}
@@ -61,9 +86,6 @@
 .lxf h3 a::after{content:"";position:absolute;inset:0;border-radius:26px}
 .lxfm{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;color:var(--mute);font-size:14px}
 .lxfm span{display:inline-flex;align-items:center;gap:7px}.lxfm svg{width:16px;height:16px;flex:none;color:var(--lav);opacity:.75}
-.lxse{display:flex;align-items:center;gap:10px;margin-top:12px;max-width:340px}
-.lxse>span{flex:1;height:6px;border-radius:99px;background:rgba(223,211,251,.1);overflow:hidden}.lxse i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7C5BE0,#DFD3FB)}
-.lxse small{font:700 12px Montserrat,sans-serif;color:var(--lav);white-space:nowrap}
 .lxfa{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
 .lxfa b{font:900 clamp(21px,2.1vw,27px)/1 Poppins,sans-serif;white-space:nowrap}
 .lxfa b s{margin-left:7px;font:600 14px Poppins,sans-serif;color:var(--mute)}
@@ -71,24 +93,28 @@
 .lxfa .lxno{border-color:var(--line);color:var(--mute)}
 .lxf:hover .lxfa .btn.fill{background:#a48af0;border-color:#a48af0}
 .lxold{opacity:.55}
-/* Ebook : la couverture, puis l'essentiel */
-.lxeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(18px,2.4vw,36px)}
-.lxe{position:relative;display:flex;flex-direction:column;min-width:0;container:lxe/inline-size}
-.lxec{perspective:1200px;margin-bottom:18px}
-.lxec .lcv{transform-origin:0 60%;transition:transform .7s cubic-bezier(.22,.7,.2,1),box-shadow .7s}
-.lxe:hover .lxec .lcv{transform:translateY(-8px) rotateY(-10deg);box-shadow:30px 34px 60px -28px rgba(146,114,232,.8),inset 0 0 0 1px rgba(255,255,255,.16)}
-.lxe h3{font-size:clamp(16px,1.35vw,19px);line-height:1.25;margin:0 0 7px;transition:color .25s}
+/* Ebook : carte avec la couverture sur une scène teintée selon le niveau */
+.lxeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.lxe{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);container:lxe/inline-size;transition:transform .45s cubic-bezier(.22,.7,.2,1),border-color .3s,box-shadow .45s}
+.lxe:hover{transform:translateY(-4px);border-color:rgba(146,114,232,.6);box-shadow:0 30px 50px -30px rgba(146,114,232,.6)}
+.lxec{display:grid;place-items:center;padding:clamp(24px,9cqw,40px) 0;perspective:1200px;background:radial-gradient(70% 80% at 50% 40%,rgba(146,114,232,.42),transparent 74%),linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.lxe[data-l="1"] .lxec{background:radial-gradient(70% 80% at 50% 40%,rgba(223,211,251,.34),transparent 74%),linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.lxe[data-l="3"] .lxec{background:radial-gradient(70% 80% at 50% 40%,rgba(75,50,176,.6),transparent 74%),linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.lxec .lcv{width:min(50%,210px);transform-origin:0 60%;transition:transform .7s cubic-bezier(.22,.7,.2,1),box-shadow .7s}
+.lxe:hover .lxec .lcv{transform:rotateY(-12deg) rotateZ(-1deg);box-shadow:30px 34px 60px -28px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.16)}
+.lxeb{display:flex;flex-direction:column;flex:1;gap:8px;padding:18px clamp(16px,7cqw,24px) clamp(16px,7cqw,22px);border-top:1px solid var(--line)}
+.lxlp{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(146,114,232,.16);color:var(--lav);font:700 11.5px Montserrat,sans-serif;letter-spacing:.04em}
+.lxe h3{font-size:clamp(17px,7.4cqw,21px);line-height:1.2;margin:2px 0 0}
 .lxe h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.lxe:hover h3{color:var(--lav)}
-.lxem{display:flex;align-items:baseline;gap:8px;margin:0;color:var(--mute);font:600 12.5px/1.4 Montserrat,sans-serif}
-.lxem .lxlv{color:var(--lav)}
-.lxef{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:auto;padding-top:14px}
-.lxef b{font:900 20px/1 Poppins,sans-serif;white-space:nowrap}.lxef b s{margin-left:6px;font:600 13px Poppins,sans-serif;color:var(--mute)}
-.lxe:hover .lxgo svg{transform:translateX(5px)}
+.lxes{margin:0;color:var(--mute);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lxem{margin:0;color:var(--mute);font:600 12.5px/1.4 Montserrat,sans-serif}
+.lxef{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:auto;padding-top:12px}
+.lxef b{font:900 22px/1 Poppins,sans-serif;white-space:nowrap}.lxef b s{margin-left:6px;font:600 13px Poppins,sans-serif;color:var(--mute)}
+.lxef .btn{position:relative;z-index:2;min-height:42px;padding:0 18px;font-size:13.5px;gap:6px;white-space:nowrap}.lxef .btn svg{width:15px;height:15px;transition:transform .3s}
+.lxef span.btn{pointer-events:none}
+.lxe:hover .lxef span.btn{background:#a48af0;border-color:#a48af0}.lxe:hover .lxef .btn svg{transform:translateX(3px)}
 .lxow{display:inline-flex;align-items:center;gap:7px;font:700 13px Montserrat,sans-serif;color:#7ee2a8}.lxow svg{width:16px;height:16px;flex:none}
-.lxef a.lxgo{position:relative;z-index:2}
-@container lxe (max-width:232px){.lxef .lxgo>span{display:none}}
-@media (min-width:1700px){.lxeg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container lxe (max-width:250px){.lxef .btn>span{display:none}.lxef .btn{width:42px;padding:0;justify-content:center}.lxes{display:none}}
 /* Fiche */
 .lxd{position:relative;overflow:clip;padding:clamp(20px,2.6vw,36px) 0 clamp(60px,8vw,100px)}
 .lxd::before{content:"";position:absolute;left:-12%;top:-420px;width:min(900px,120vw);aspect-ratio:1;background:radial-gradient(circle,rgba(146,114,232,.24),transparent 62%);pointer-events:none}
@@ -140,7 +166,7 @@
 .lxin dd{margin:4px 0 0;font:600 15.5px/1.45 Poppins,sans-serif}.lxin dd small{display:block;color:var(--mute);font:500 13.5px/1.5 Poppins,sans-serif}
 .lxin dd.lxlg{font:500 14.5px/1.55 Poppins,sans-serif;color:#cfcbe0}
 .lxtx p{margin:0 0 14px;color:#cfcbe0;font-size:16px;line-height:1.8;max-width:68ch}.lxtx p:last-child{margin:0}
-.lxot .lxeg{grid-template-columns:repeat(auto-fill,minmax(160px,200px))}.lxot .lxe h3{font-size:16px}.lxot .lxef b{font-size:18px}
+.lxot .lxeg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.lxot .lxef b{font-size:19px}
 /* Carte d'achat */
 .lxc{border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#1b2247,#141a35);border:1px solid rgba(146,114,232,.32);box-shadow:0 44px 80px -54px rgba(146,114,232,.75)}
 .lxcv{display:grid;place-items:center;padding:34px 20px 6px;perspective:1100px;background:radial-gradient(64% 80% at 50% 26%,rgba(146,114,232,.5),transparent 72%)}
@@ -156,7 +182,6 @@
 .lxpr b{font:900 clamp(32px,3vw,42px)/1 Poppins,sans-serif;letter-spacing:-.03em}
 .lxpr b s{margin-left:10px;font:600 17px Poppins,sans-serif;letter-spacing:0;color:var(--mute)}
 .lxpr small{color:var(--mute);font:600 13.5px Montserrat,sans-serif}
-.lxcb .lxse{margin:0;max-width:none}
 .lxtip{display:flex;align-items:center;gap:9px;margin:-6px 0 0;color:var(--mute);font:600 13px Montserrat,sans-serif}.lxtip svg{width:17px;height:17px;flex:none;color:#7ee2a8}
 .lxfo{display:grid;gap:14px}
 .lxq{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 14.5px Montserrat,sans-serif}
@@ -189,35 +214,38 @@
 .lxbar b{display:block;font:900 19px/1.1 Poppins,sans-serif}.lxbar b s{margin-left:6px;font:600 12px Poppins,sans-serif;color:var(--mute)}.lxbar small{display:block;margin-top:2px;color:var(--mute);font:600 11.5px Montserrat,sans-serif}
 .lxbar .btn{min-height:46px;padding:0 22px}
 html.has-dock .lxbar{bottom:96px}
-@media (max-width:1100px){.lxr{grid-template-columns:1fr;gap:20px}.lxi{position:static}.lxi p{max-width:none}}
-@media (max-width:760px){.lxeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.lxhw{grid-template-columns:1fr}.lxfan{display:none}.lxhow{grid-template-columns:1fr;gap:8px}.lxhow li{padding:14px 16px}}
+@media (max-width:860px){.lxeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){
  .lxg{grid-template-columns:1fr;grid-template-areas:"hd" "by" "bd"}.lxby{position:static;width:100%;max-width:520px;margin-top:26px}
  .lxbar{display:flex}.lxbar.on{transform:none}
 }
 @media (max-width:640px){
- .lxdc{display:none}
+ .lxpk{grid-template-columns:1fr}
  .lxmy{width:100%}.lxmy .lxgo{margin-left:auto}
  .lxfi{border-radius:22px}.lxfb{grid-template-columns:1fr;gap:14px}.lxfd small{font-size:9.5px;letter-spacing:.08em}
  .lxfa{flex-direction:row;align-items:center;justify-content:space-between;text-align:left}
- .lxeg,.lxot .lxeg{grid-template-columns:1fr;gap:22px}
- .lxe{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:1fr auto 1fr;column-gap:16px}
- .lxec{grid-row:1/-1;margin:0}.lxe h3{align-self:end;font-size:16.5px}.lxef{align-self:start;margin-top:0;padding-top:12px}
- .lxe:hover .lxec .lcv{transform:none;box-shadow:0 26px 50px -26px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.1)}
+ .lxeg,.lxot .lxeg{grid-template-columns:1fr;gap:14px}
+ .lxe{flex-direction:row;border-radius:22px}
+ .lxec{flex:none;width:118px;padding:16px 0}.lxec .lcv{width:80px}
+ .lxeb{border-top:0;border-left:1px solid var(--line);padding:14px 14px 14px 16px;gap:6px}
+ .lxe h3{font-size:16.5px}.lxes{display:none}.lxef{padding-top:6px}.lxef b{font-size:19px}
+ .lxef .btn>span{display:none}.lxef .btn{width:40px;min-height:40px;padding:0;justify-content:center}
+ .lxe:hover{transform:none}.lxe:hover .lxec .lcv{transform:none}
  .lxfx{gap:14px 0}.lxfx>div{flex:0 0 50%}
  .lxpt,.lxin{grid-template-columns:1fr}
  .lxex{padding-left:0}
  .lxby{max-width:none}.lxcb{padding:18px 16px 20px}
 }
-@media (prefers-reduced-motion:reduce){.lxec .lcv,.lxcv .lcv,.lxf,.lxbar{transition:none}}
+@media (prefers-reduced-motion:reduce){.lxec .lcv,.lxcv .lcv,.lxf,.lxe,.lxfan a,.lxbar{transition:none}}
 </style>
 </head>
 <body>
 <main>
 <div id="lr"></div>
 </main>
-<script src="assets/sb.js?v=20261216h"></script>
-<script src="assets/app.js?v=20261216h"></script>
+<script src="assets/sb.js?v=20261216i"></script>
+<script src="assets/app.js?v=20261216i"></script>
 <script>
 (()=>{const root=document.getElementById('lr'),esc=VYBZ.esc,eur=VYBZ.eur;
 let LE=null,db=null,uid=null,L=[],S={},OWN=new Set(),live=true,cur=null,n=1,CODE='',CT='',PP=[],AG=false,EX=false,PM=false,CC={},obs=null,unL=()=>{};
@@ -246,29 +274,33 @@ const rngL=x=>{const a=D0(x),b=D1(x);return !a?'Dates à venir':!b?LE.fmtD(x.dat
 const where=x=>x.format==='online'?'En ligne':[x.place,x.city].filter(Boolean).join(' · ')||'Lieu à venir';
 const hh=t=>esc(String(t).replace(/^0/,'').replace(':','h').replace(/h00$/,'h'));
 const hrs=d=>d.start?hh(d.start)+(d.end?' → '+hh(d.end):''):'Horaires à venir';
-const seats=(x,l)=>{const pct=x.capacity?Math.min(100,(x.capacity-l)/x.capacity*100):0;return `<div class="lxse"><span><i style="width:${pct.toFixed(0)}%"></i></span><small>${pl(l,'place')} ${l>1?'restantes':'restante'}</small></div>`};
+const dur=s=>String(s).replace(/^\s*1\s*jours\b/i,'1 jour');
 const byD=(a,b)=>String(a.dates[0]?a.dates[0].date:'9999').localeCompare(String(b.dates[0]?b.dates[0].date:'9999'));
 const byL=(a,b)=>a.level-b.level||a.order-b.order||a.title.localeCompare(b.title,'fr');
 /* LISTE */
-function tk(x){const a=D0(x),b=D1(x),st=stOf(x),l=LE.left(x,S);
+function tk(x){const a=D0(x),b=D1(x),st=stOf(x);
   return `<article class="lxf${st==='done'?' lxold':''}"><div class="lxfi"><div class="lxfd">${a?`<small>${esc(wk(a))}${b?' → '+esc(wk(b)):''}</small><b>${a.getDate()}${b?`<i>→${b.getDate()}</i>`:''}</b><span>${esc(mon(b||a))} ${(b||a).getFullYear()}</span>`:'<span>Dates<br>à venir</span>'}</div>
-    <div class="lxfb"><div><div class="lxfk"><span>${lvl(x)}${LE.LV[x.level]} · ${LE.LVD[x.level]}</span>${x.dates.length>1?`<span>${x.dates.length} jours</span>`:x.duration?`<span>${esc(x.duration)}</span>`:''}</div>
+    <div class="lxfb"><div><div class="lxfk"><span>${lvl(x)}${LE.LV[x.level]} · ${LE.LVD[x.level]}</span>${x.dates.length>1?`<span>${x.dates.length} jours</span>`:x.duration?`<span>${esc(dur(x.duration))}</span>`:''}</div>
       <h3><a href="${link(x)}">${esc(x.title)}</a></h3>
-      <p class="lxfm"><span>${ico(x.format==='online'?I.web:I.pin)}${esc(where(x))}</span>${x.trainer?`<span>${ico(I.user)}${esc(x.trainer)}</span>`:''}</p>
-      ${x.capacity&&st==='buy'?seats(x,l):''}</div>
+      <p class="lxfm">${x.dates[0]&&x.dates[0].start?`<span>${ico(I.clock)}${hrs(x.dates[0])}</span>`:''}<span>${ico(x.format==='online'?I.web:I.pin)}${esc(where(x))}</span>${x.trainer?`<span>${ico(I.user)}${esc(x.trainer)}</span>`:''}</p></div>
     <div class="lxfa">${st==='done'?'':`<b>${priceTag(x)}</b>`}<span class="btn ${st==='buy'?'fill':'lxno'}">${st==='buy'?'Réserver':st==='soon'?'Bientôt':st==='full'?'Complet':'Terminée'}</span></div></div></div></article>`}
 function eb(x,sm){const own=OWN.has(x.id);
-  return `<article class="lxe"><div class="lxec" aria-hidden="true">${LE.cover(x)}</div><h3><a href="${link(x)}">${esc(x.title)}</a></h3>
-    <p class="lxem">${lvl(x)}<span>${LE.LV[x.level]}${x.chapters.length?' · '+pl(x.chapters.length,'chapitre'):''}${x.pages&&!sm?' · '+x.pages+' pages':''}</span></p>
-    <div class="lxef">${own?`<span class="lxow">${ico(I.check)}${sm?'Acheté':'Dans ta bibliothèque'}</span><a class="lxgo" href="compte.html#formations"><span>Lire</span>${ico(I.right)}</a>`:`<b>${priceTag(x)}</b><span class="lxgo"><span>${x.status==='soon'?'Bientôt':'Découvrir'}</span>${ico(I.right)}</span>`}</div></article>`}
+  return `<article class="lxe" data-l="${x.level}"><div class="lxec" aria-hidden="true">${LE.cover(x)}</div><div class="lxeb"><span class="lxlp">${lvl(x)}${LE.LV[x.level]} · ${LE.LVD[x.level]}</span><h3><a href="${link(x)}">${esc(x.title)}</a></h3>
+    ${x.subtitle&&!sm?`<p class="lxes">${esc(x.subtitle)}</p>`:''}<p class="lxem">${[x.chapters.length?pl(x.chapters.length,'chapitre'):'',x.pages?x.pages+' pages':''].filter(Boolean).map(t=>`<span>${t}</span>`).join(' · ')}</p>
+    <div class="lxef">${own?`<span class="lxow">${ico(I.check)}${sm?'Acheté':'Dans ta bibliothèque'}</span><a class="btn" href="compte.html#formations"><span>Lire</span>${ico(I.right)}</a>`:`<b>${priceTag(x)}</b><span class="btn ${x.status==='soon'?'lxno':'fill'}"><span>${x.status==='soon'?'Bientôt':'Voir l\'ebook'}</span>${ico(I.right)}</span>`}</div></div></article>`}
 function list(){cur=null;unwatch();document.title='Ebooks & formations | VYBZ';
   const V=vis(),E=V.filter(x=>x.kind==='ebook').sort(byL),FA=V.filter(x=>x.kind==='formation'),F=FA.filter(x=>!isOld(x)).sort(byD),FP=FA.filter(isOld).sort(byD).reverse(),mine=E.filter(x=>OWN.has(x.id)).length,nl=new Set(E.map(x=>x.level)).size;
-  const RF=`<section class="lxr" id="lb-formations"><div class="lxi"><small>${F.length?F.length+' à venir':'Bientôt'}</small><h2>Formations</h2><p>En petit groupe, avec un formateur VYBZ.</p></div><div class="lxfg">${F.length?F.map(tk).join(''):'<div class="lxem0">Aucune formation programmée pour le moment. Reviens bientôt !</div>'}</div></section>`,
-    RE=`<section class="lxr" id="lb-ebooks"><div class="lxi"><small>${pl(E.length,'ebook')}${nl>1?' · '+nl+' niveaux':''}</small><h2>Ebooks</h2><p>Accès immédiat et à vie, à lire dans ton espace membre.</p></div>${E.length?`<div class="lxeg">${E.map(x=>eb(x)).join('')}</div>`:'<div class="lxem0">Aucun ebook pour le moment.</div>'}</section>`;
-  root.innerHTML=`<section class="lxh"><div class="lxdc" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap wide lxhw"><div><div class="kicker">Apprendre avec VYBZ</div><h1>Ebooks &amp; <em>formations</em></h1>
+  const PE=E.filter(x=>x.status!=='soon').map(x=>priceOf(x).price).filter(v=>v>0),nx=F.find(x=>D0(x));
+  const pick=(id,ic,t,a,b)=>`<a href="#${id}" data-go="${id}"><i>${ico(ic)}</i><span><b>${t}</b><small><span>${a}</span>${b?` · <span>${b}</span>`:''}</small></span><em>${ico(I.down)}</em></a>`;
+  const PK=`<div class="lxpk">${pick('lb-ebooks',I.book,'Ebooks',nl>1?nl+' niveaux':'À ton rythme',PE.length?'dès '+eur(Math.min(...PE)):'')}${pick('lb-formations',I.user,'Formations',nx?'Prochaine : '+esc(dS(D0(nx))):'En petit groupe','')}</div>`;
+  const FN=E.slice(0,3),FAN=FN.length?`<div class="lxfan" data-n="${FN.length}">${FN.map(x=>`<a href="${link(x)}" aria-label="${esc(x.title)}">${LE.cover(x)}</a>`).join('')}</div>`:'';
+  const HOW=`<ol class="lxhow"><li><b>1</b><span><strong>Choisis ton niveau</strong><small>Du débutant à l'avancé, chaque ebook et chaque formation indique son niveau.</small></span></li><li><b>2</b><span><strong>Achète ou réserve en ligne</strong><small>Un seul paiement, sans abonnement.</small></span></li><li><b>3</b><span><strong>Apprends à ton rythme</strong><small>Tes ebooks restent dans ton espace membre, à vie.</small></span></li></ol>`;
+  const RF=`<section class="lxr" id="lb-formations"><div class="lxi"><div><small>${F.length?F.length+' à venir':'Bientôt'}</small><h2>Formations</h2></div><p>En petit groupe, avec un formateur VYBZ.</p></div><div class="lxfg">${F.length?F.map(tk).join(''):'<div class="lxem0">Aucune formation programmée pour le moment. Reviens bientôt !</div>'}</div></section>`,
+    RE=`<section class="lxr" id="lb-ebooks"><div class="lxi"><div><small>${pl(E.length,'ebook')}${nl>1?' · '+nl+' niveaux':''}</small><h2>Ebooks</h2></div><p>Accès immédiat et à vie, à lire dans ton espace membre.</p></div>${E.length?`<div class="lxeg">${E.map(x=>eb(x)).join('')}</div>`:'<div class="lxem0">Aucun ebook pour le moment.</div>'}</section>`;
+  root.innerHTML=`<section class="lxh"><div class="wrap wide lxhw"><div><div class="kicker">Apprendre avec VYBZ</div><h1>Ebooks &amp; <em>formations</em></h1>
     <p class="lead">Apprends à créer tes propres mix, du premier projet au mastering. Lis à ton rythme ou viens te former en petit groupe.</p>
-    ${mine?`<a class="lxmy" href="compte.html#formations"><i>${ico(I.book)}</i><span><b>Ma bibliothèque</b><small>${pl(mine,'ebook')} à lire</small></span><span class="lxgo">Ouvrir${ico(I.right)}</span></a>`:''}</div></div></section>
-  <div class="wrap wide">${F.length||!E.length?RF+(E.length?RE:''):RE+RF}
+    ${PK}${mine?`<a class="lxmy" href="compte.html#formations"><i>${ico(I.book)}</i><span><b>Ma bibliothèque</b><small>${pl(mine,'ebook')} à lire</small></span><span class="lxgo">Ouvrir${ico(I.right)}</span></a>`:''}</div>${FAN}</div></section>
+  <div class="wrap wide">${HOW}${F.length||!E.length?RF+(E.length?RE:''):RE+RF}
     ${FP.length?`<section class="lxr"><div class="lxi"><h2>Formations passées</h2></div><div class="lxfg">${FP.map(tk).join('')}</div></section>`:''}</div>`}
 /* FICHE */
 function buy(x,st,l){const fo=x.kind==='formation',p=priceOf(x);
@@ -278,7 +310,7 @@ function buy(x,st,l){const fo=x.kind==='formation',p=priceOf(x);
   if(st==='own')h=`<div class="lxowb">${ico(I.check)}<span><b>Dans ta bibliothèque</b><small>Tu possèdes déjà cet ebook.</small></span></div><a class="btn fill lxpay" href="compte.html#formations">Lire l'ebook</a>`;
   else if(st!=='buy')h=pr+`<p class="lxoff">${st==='soon'?'Bientôt disponible.':st==='full'?'Complet : il n\'y a plus de place.':fo?'Cette formation est terminée.':'Cet ebook n\'est plus disponible.'}</p>`;
   else{const mx=Math.max(1,Math.min(x.maxPer,l));if(n>mx)n=mx;
-    h=pr+(fo&&x.capacity?seats(x,l):'')+(fo?'':`<p class="lxtip">${ico(I.bolt)}Accès immédiat, dans ton espace membre</p>`)+`<form class="lxfo" id="lf" novalidate>
+    h=pr+(fo?'':`<p class="lxtip">${ico(I.bolt)}Accès immédiat, dans ton espace membre</p>`)+`<form class="lxfo" id="lf" novalidate>
       ${fo?`<div class="lxq"><span>Participants</span><div class="lxstp"><button type="button" id="lm" aria-label="Un participant de moins">−</button><output id="ln">${n}</output><button type="button" id="lp" aria-label="Un participant de plus">+</button></div></div><div id="lpl"></div>`:''}
       <details class="lxpm" id="lpm" hidden${PM||CODE?' open':''}><summary>${ico(I.tag)}J'ai un code promo</summary><div class="lxcp"><input id="lcode" placeholder="Code promo" autocomplete="off" aria-label="Code promo" value="${esc(CT)}"><button type="button" class="btn" id="lcodeB">Appliquer</button></div><p class="lxms" id="lcodeM"></p></details>
       <div class="lxsum" id="lsum"></div>
@@ -295,7 +327,7 @@ function detail(x){const same=cur&&cur.id===x.id,ae=document.activeElement;let f
   const c0=fo?null:(CC[ck]||[])[0],ps=s=>String(s||'').split(/\n{2,}/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
   const facts=fo?`<div><i>${ico(I.cal)}</i><span><b>${esc(rngS(x))}</b><small>${x.dates.length>1?x.dates.length+' jours':'Date'}</small></span></div>
       <div><i>${ico(x.format==='online'?I.web:I.pin)}</i><span><b>${esc(x.format==='online'?'En ligne':x.city||x.place||'À venir')}</b><small>${x.format==='online'?'À distance':esc(x.city&&x.place?x.place:'Lieu')}</small></span></div>
-      ${x.duration?`<div><i>${ico(I.clock)}</i><span><b>${esc(x.duration)}</b><small>Durée</small></span></div>`:''}${x.trainer?`<div><i>${ico(I.user)}</i><span><b>${esc(x.trainer)}</b><small>Formateur</small></span></div>`:''}`
+      ${x.duration?`<div><i>${ico(I.clock)}</i><span><b>${esc(dur(x.duration))}</b><small>Durée</small></span></div>`:''}${x.trainer?`<div><i>${ico(I.user)}</i><span><b>${esc(x.trainer)}</b><small>Formateur</small></span></div>`:''}`
     :`${x.chapters.length?`<div><i>${ico(I.list)}</i><span><b>${x.chapters.length}</b><small>chapitre${x.chapters.length>1?'s':''}</small></span></div>`:''}${x.pages?`<div><i>${ico(I.page)}</i><span><b>${x.pages}</b><small>pages</small></span></div>`:''}
       <div><i>${ico(I.screen)}</i><span><b>En ligne</b><small>lecture</small></span></div><div><i>${ico(I.inf)}</i><span><b>À vie</b><small>accès</small></span></div>`;
   const toc=!fo&&x.chapters.length?`<section class="lxs"><h2>Sommaire</h2><ol class="lxtc">${x.chapters.map((c,i)=>{const nb=`<b>${String(i+1).padStart(2,'0')}</b><span>${esc(c.t)}</span>`;
