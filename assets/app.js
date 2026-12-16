@@ -761,6 +761,48 @@ const VYBZ = (() => {
     else { const parts=[]; for(let k=0;k<f.chunks.length;k++){ onPct&&onPct(Math.round(k/f.chunks.length*100)); const r=await fetch('/_blob/'+f.chunks[k]); if(!r.ok) throw new Error('http'); const bin=atob((await r.text()).trim()); const u=new Uint8Array(bin.length); for(let j=0;j<bin.length;j++) u[j]=bin.charCodeAt(j); parts.push(u); }
       blob=new Blob(parts,{type:f.mime||'application/octet-stream'}); }
     await dl.save({filename:f.name,data:blob}); }
+  /* Facture PDF d'une commande (générée dans le navigateur, sans bibliothèque) */
+  const SELLER = { name:'VYBZ', legal:'', addr:'', siret:'', mail:'vybz.std@gmail.com', web:'www.vybz-studio.com', vat:'TVA non applicable, article 293 B du CGI' };
+  const pdfW = (()=>{ const R='278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584'.split(',').map(Number),
+      B='278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584'.split(',').map(Number);
+    const base=c=>c.normalize('NFD')[0];
+    return (s,b,sz)=>{ let w=0; for(const ch of String(s)){ const k=(base(ch)||' ').charCodeAt(0); w+=(k>=32&&k<=126?(b?B:R)[k-32]:556); } return w*sz/1000; }; })();
+  const CP={'€':0x80,'‚':0x82,'„':0x84,'…':0x85,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'•':0x95,'–':0x96,'—':0x97,'œ':0x9C,'Œ':0x8C,'−':0x2D,' ':0x20,' ':0x20};
+  const pdfStr = s => { let o=''; for(const ch of String(s)){ let c=CP[ch]!=null?CP[ch]:ch.charCodeAt(0); if(c>255) c=63; const x=String.fromCharCode(c); o+=(x==='('||x===')'||x==='\\')?'\\'+x:x; } return '('+o+')'; };
+  function invoicePdf(o,buyer){ buyer=buyer||{}; const ops=[]; const H=842, L=50, Rr=545;
+    const col=h=>{ const n=parseInt(h.slice(1),16); return [(n>>16)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' '); };
+    const T=(x,y,s,{b=false,sz=10,c='#17213C',r=false}={})=>{ s=String(s); const xx=r?x-pdfW(s,b,sz):x; ops.push(`BT ${col(c)} rg /${b?'F2':'F1'} ${sz} Tf ${xx.toFixed(2)} ${(H-y).toFixed(2)} Td ${pdfStr(s)} Tj ET`); };
+    const box=(x,y,w,h,c)=>ops.push(`${col(c)} rg ${x} ${H-y-h} ${w} ${h} re f`);
+    const line=(y,c='#DFD3FB')=>ops.push(`${col(c)} RG 0.8 w ${L} ${H-y} m ${Rr} ${H-y} l S`);
+    const wrap=(s,w,b,sz)=>{ const out=[]; let cur=''; for(const wd of String(s).split(/\s+/)){ const t=cur?cur+' '+wd:wd; if(pdfW(t,b,sz)>w&&cur){ out.push(cur); cur=wd; } else cur=t; } if(cur) out.push(cur); return out.length?out:['']; };
+    const d=new Date(o.date); const ds=isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
+    box(0,0,595,118,'#17213C'); T(L,62,'VYBZ',{b:true,sz:30,c:'#9272E8'}); T(L,84,'Mix fitness & freestyle',{sz:9,c:'#DFD3FB'});
+    T(Rr,58,'FACTURE',{b:true,sz:22,c:'#FFFFFF',r:true}); T(Rr,78,'N° '+o.id,{sz:10,c:'#DFD3FB',r:true}); T(Rr,93,'Date : '+ds,{sz:10,c:'#DFD3FB',r:true});
+    let y=150; T(L,y,'VENDEUR',{b:true,sz:8,c:'#9272E8'}); T(320,y,'CLIENT',{b:true,sz:8,c:'#9272E8'});
+    const sl=[SELLER.legal||SELLER.name, SELLER.legal&&SELLER.name?'Nom commercial : '+SELLER.name:'', SELLER.addr, SELLER.siret?'SIRET : '+SELLER.siret:'', SELLER.mail, SELLER.web].filter(Boolean);
+    const cl=[buyer.name, buyer.email||o.email].filter(Boolean); if(!cl.length) cl.push('Client');
+    sl.forEach((s,i)=>T(L,y+17+i*14,s,{b:i===0,sz:10})); cl.forEach((s,i)=>T(320,y+17+i*14,s,{b:i===0&&cl.length>1,sz:10}));
+    y+=Math.max(sl.length,cl.length)*14+44;
+    box(L,y-15,Rr-L,24,'#F1ECFD'); T(L+10,y+1,'Désignation',{b:true,sz:9}); T(390,y+1,'Qté',{b:true,sz:9,r:true}); T(465,y+1,'Prix unit.',{b:true,sz:9,r:true}); T(Rr-10,y+1,'Total',{b:true,sz:9,r:true}); y+=30;
+    for(const it of o.items||[]){ const q=+it.qty||1,pu=+it.price||0; const nm=wrap((it.name||it.slug||'Article')+(it.type&&it.type!=='Mix'?' ('+it.type+')':''),270,false,10);
+      nm.forEach((s,i)=>T(L+10,y+i*13,s,{sz:10})); T(390,y,q,{sz:10,r:true}); T(465,y,eur(pu),{sz:10,r:true}); T(Rr-10,y,eur(pu*q),{sz:10,r:true}); y+=nm.length*13+9; line(y-12); }
+    y+=8; const sub=o.sub!=null?+o.sub:(o.items||[]).reduce((a,i)=>a+(+i.price||0)*(+i.qty||1),0);
+    const row=(a,b,o2={})=>{ T(465,y,a,{sz:10,r:true,...o2}); T(Rr-10,y,b,{sz:10,r:true,...o2}); y+=17; };
+    row('Sous-total',eur(sub)); (o.discounts||[]).forEach(x=>row(String(x.label||'Remise'),'−'+eur(+x.amount||0),{c:'#6a4bd8'}));
+    y+=4; box(330,y-16,Rr-330,28,'#9272E8'); T(345,y+2,'TOTAL',{b:true,sz:11,c:'#FFFFFF'}); T(Rr-10,y+2,eur(+o.total||0),{b:true,sz:13,c:'#FFFFFF',r:true}); y+=40;
+    T(L,y,SELLER.vat,{sz:9,c:'#55607a'}); y+=14; T(L,y,'Montant payé le '+ds+(o.code?' · Code promo : '+o.code:''),{sz:9,c:'#55607a'}); y+=14;
+    T(L,y,'Produits numériques livrés par téléchargement dans l\'espace client.',{sz:9,c:'#55607a'});
+    T(297.5-pdfW('VYBZ · '+SELLER.web+' · '+SELLER.mail,false,8)/2,812,'VYBZ · '+SELLER.web+' · '+SELLER.mail,{sz:8,c:'#99999a'});
+    const st=ops.join('\n'); const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+      `<< /Length ${st.length} >>\nstream\n${st}\nendstream`, `<< /Title ${pdfStr('Facture '+o.id)} /Producer (VYBZ) >>`];
+    let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const off=[]; objs.forEach((b,i)=>{ off.push(out.length); out+=`${i+1} 0 obj\n${b}\nendobj\n`; });
+    const xr=out.length; out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xr}\n%%EOF`;
+    const u=new Uint8Array(out.length); for(let i=0;i<out.length;i++) u[i]=out.charCodeAt(i)&255; return new Blob([u],{type:'application/pdf'}); }
+  async function saveInvoice(o,buyer){ const blob=invoicePdf(o,buyer), name='Facture-VYBZ-'+String(o.id).replace(/[^\w-]/g,'')+'.pdf';
+    const dl=C?await C.use('downloads').catch(()=>null):null; if(dl){ try{ await dl.save({filename:name,data:blob}); return; }catch(e){ if(e&&e.code==='declined') return; } }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },4000); }
   const fmtSize = n => n>=1048576 ? (n/1048576).toFixed(n>=104857600?0:1).replace('.',',')+' Mo' : Math.max(1,Math.round(n/1024))+' Ko';
   /* Custom Mix */
   const CMIX = { plans:{o:['VYBZ Original',149.9],s:['VYBZ Signature',179.9],p:['VYBZ Premium',199.9],n:['Options seules',0]}, opts:{com:['Pack communication',29.9],fin:['Final pack',49.9],trk:['Mix piste par piste',4.9]},
@@ -794,5 +836,5 @@ const VYBZ = (() => {
   }
   document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',boot) : boot();
 
-  return {lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, modV, get role(){return ROLE}, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
+  return {invoicePdf, saveInvoice, lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, modV, get role(){return ROLE}, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
 })();

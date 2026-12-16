@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | VYBZ</title>
 <meta name="claude:search" content="Espace admin de VYBZ : tableau de bord des ventes (chiffre d'affaires, commandes, mix les plus vendus, promos utilisées), gestion des produits avec fichiers livrés, promotions (codes, promos automatiques, packs), liste des commandes et gestion des ambassadeurs (profils, accès, codes, statistiques). Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261216a" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216a">
+<link href="assets/fonts.css?v=20261216b" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216b">
 <style data-pg>
 
 .sr{position:absolute;left:-9999px}
@@ -126,6 +126,8 @@
 .ht{height:10px;border-radius:6px;background:rgba(223,211,251,.08);overflow:hidden}.ht i{display:block;height:100%;background:var(--v);border-radius:6px}
 .hv{font:700 13px Montserrat;white-space:nowrap;color:var(--lav)}
 .ol{display:grid;gap:8px}
+.oinv{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}.oinv:hover{background:rgba(146,114,232,.2);border-color:var(--v)}.oinv:disabled{opacity:.5}
+.orow.wi{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,2fr) minmax(0,.8fr) 90px 34px}
 .orow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,2fr) minmax(0,.8fr) 90px;gap:14px;align-items:center;padding:12px 14px;background:var(--bg2);border-radius:14px;font-size:14px}
 .orow strong{display:block}.orow small{color:var(--mute);font:500 12px Montserrat}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
@@ -144,7 +146,7 @@
 .fm{display:grid;gap:2px}.fm small{color:var(--mute);font:500 12px Montserrat}.fe{color:#ffb3bd}
 .fp{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.fp i{display:block;height:100%;background:var(--v)}
 .frow input{min-height:36px;border:0;background:none;color:var(--ink);padding:0;font:600 15px Poppins;width:100%}
-@media (max-width:1100px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.orow{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 80px}.orow>span:nth-child(2),.orow>span:nth-child(4){display:none}}
+@media (max-width:1100px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.orow{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 80px}.orow.wi{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 80px 34px}.orow>span:nth-child(2),.orow>span:nth-child(4){display:none}}
 @media (max-width:760px){.g2{grid-template-columns:1fr}.kgrid{grid-template-columns:1fr 1fr}}
 
 .kgrid.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -876,10 +878,10 @@ body>footer,footer{display:none}
 <datalist id="dlRib"><option value="Nouveauté"><option value="Meilleure vente"><option value="Promotion"><option value="Bientôt disponible"><option value="Final"></datalist>
 </main>
 
-<script src="assets/sb.js?v=20261216a"></script>
-<script src="assets/app.js?v=20261216a"></script>
-<script src="assets/dash.js?v=20261216a"></script>
-<script src="assets/viz.js?v=20261216a"></script>
+<script src="assets/sb.js?v=20261216b"></script>
+<script src="assets/app.js?v=20261216b"></script>
+<script src="assets/dash.js?v=20261216b"></script>
+<script src="assets/viz.js?v=20261216b"></script>
 <script>
 {
 const $=id=>document.getElementById(id),{esc,eur,cover}=VYBZ;
@@ -1077,8 +1079,11 @@ segSync();
 
 /* COMMANDES */
 const fmtD=d=>new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-function orderTable(O){return O.length?`<div class="ol">${O.map(o=>`<div class="orow"><span><strong>${esc(o.id)}</strong><small>${fmtD(o.date)}</small></span><span class="m">${esc(o.email||'')}</span><span>${o.items.map(i=>esc(i.name)+(i.qty>1?' ×'+i.qty:'')).join(', ')}</span><span class="m">${o.code?'Code '+esc(o.code):''}</span><span class="pr">${VYBZ.eur(+o.total||0)}</span></div>`).join('')}</div>`:'<p class="hint">Aucune commande pour l\'instant. Elles apparaîtront ici dès le premier achat.</p>'}
-function renderOrders(){const q=$('oq').value.trim().toLowerCase();$('orderList').innerHTML=orderTable(ORD.filter(o=>!q||[o.id,o.email,o.code,...o.items.map(i=>i.name)].join(' ').toLowerCase().includes(q)))}
+function orderTable(O,inv){return O.length?`<div class="ol">${O.map(o=>`<div class="orow${inv?' wi':''}"><span><strong>${esc(o.id)}</strong><small>${fmtD(o.date)}</small></span><span class="m">${esc(o.email||'')}</span><span>${o.items.map(i=>esc(i.name)+(i.qty>1?' ×'+i.qty:'')).join(', ')}</span><span class="m">${o.code?'Code '+esc(o.code):''}</span><span class="pr">${VYBZ.eur(+o.total||0)}</span>${inv?`<button type="button" class="oinv" data-oinv="${esc(o.uid||'')}|${esc(o.id)}" title="Télécharger la facture" aria-label="Télécharger la facture ${esc(o.id)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6m0 0-3-3m3 3 3-3"/></svg></button>`:''}</div>`).join('')}</div>`:'<p class="hint">Aucune commande pour l\'instant. Elles apparaîtront ici dès le premier achat.</p>'}
+function renderOrders(){const q=$('oq').value.trim().toLowerCase();$('orderList').innerHTML=orderTable(ORD.filter(o=>!q||[o.id,o.email,o.code,...o.items.map(i=>i.name)].join(' ').toLowerCase().includes(q)),true)}
+$('orderList').addEventListener('click',async e=>{const b=e.target.closest('[data-oinv]');if(!b||b.disabled)return;const [u,id]=b.dataset.oinv.split('|');const o=ORD.find(x=>String(x.uid||'')===u&&String(x.id)===id);if(!o)return;b.disabled=true;
+  let name='';try{const p=await db.doc('data/users/'+u+'/profile').get();if(p.exists){const d=p.data();name=[d.firstName,d.lastName].filter(Boolean).join(' ')}}catch{}
+  try{await VYBZ.saveInvoice(o,{name,email:o.email})}catch{VYBZ.toast('La facture n\'a pas pu être créée.')}b.disabled=false});
 $('oq').oninput=renderOrders;
 $('csv').onclick=async()=>{const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=[['Commande','Date','E-mail','Articles','Sous-total','Remises','Code','Total'].map(c).join(';'),...ORD.map(o=>[o.id,o.date,o.email,o.items.map(i=>i.name+' x'+i.qty).join(' | '),o.sub,(o.discounts||[]).reduce((a,d)=>a+(+d.amount||0),0),o.code,o.total].map(c).join(';'))];
   try{await navigator.clipboard.writeText(lines.join('\n'));VYBZ.toast('Commandes copiées en CSV')}catch{VYBZ.toast('Copie refusée par le navigateur')}};
