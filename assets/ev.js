@@ -37,6 +37,8 @@ window.EV = (() => {
     if (dates.length === 1) return fmtD(dates[0], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const a = dt(dates[0]), b = dt(dates[dates.length - 1]);
     const consecutive = dates.every((x, i) => !i || (dt(x) - dt(dates[i - 1])) === 864e5);
+    const L = window.VYBZ_LANG || 'fr';
+    if (consecutive && L !== 'fr' && Intl.DateTimeFormat.prototype.formatRange) return new Intl.DateTimeFormat(L, { day: 'numeric', month: 'long', year: 'numeric' }).formatRange(a, b);
     if (consecutive && a.getMonth() === b.getMonth()) return `${a.getDate()}${dates.length === 2 ? ' et ' : ' au '}${b.toLocaleDateString(window.VYBZ_LANG||'fr', { day: 'numeric', month: 'long', year: 'numeric' })}`;
     return dates.map(x => fmtD(x, { day: 'numeric', month: 'short' })).join(', ') + ' ' + b.getFullYear();
   }
