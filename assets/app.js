@@ -769,36 +769,61 @@ const VYBZ = (() => {
     return (s,b,sz)=>{ let w=0; for(const ch of String(s)){ const k=(base(ch)||' ').charCodeAt(0); w+=(k>=32&&k<=126?(b?B:R)[k-32]:556); } return w*sz/1000; }; })();
   const CP={'€':0x80,'‚':0x82,'„':0x84,'…':0x85,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'•':0x95,'–':0x96,'—':0x97,'œ':0x9C,'Œ':0x8C,'−':0x2D,' ':0x20,' ':0x20};
   const pdfStr = s => { let o=''; for(const ch of String(s)){ let c=CP[ch]!=null?CP[ch]:ch.charCodeAt(0); if(c>255) c=63; const x=String.fromCharCode(c); o+=(x==='('||x===')'||x==='\\')?'\\'+x:x; } return '('+o+')'; };
-  function invoicePdf(o,buyer){ buyer=buyer||{}; const ops=[]; const H=842, L=50, Rr=545;
+  function invoicePdf(o,buyer){ buyer=buyer||{}; let ops=[]; const pages=[ops]; const newPage=()=>{ ops=[]; pages.push(ops); }; const H=842, L=44, R=551, W=R-L, K=.5523;
     const col=h=>{ const n=parseInt(h.slice(1),16); return [(n>>16)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' '); };
-    const T=(x,y,s,{b=false,sz=10,c='#17213C',r=false}={})=>{ s=String(s); const xx=r?x-pdfW(s,b,sz):x; ops.push(`BT ${col(c)} rg /${b?'F2':'F1'} ${sz} Tf ${xx.toFixed(2)} ${(H-y).toFixed(2)} Td ${pdfStr(s)} Tj ET`); };
-    const box=(x,y,w,h,c)=>ops.push(`${col(c)} rg ${x} ${H-y-h} ${w} ${h} re f`);
-    const line=(y,c='#DFD3FB')=>ops.push(`${col(c)} RG 0.8 w ${L} ${H-y} m ${Rr} ${H-y} l S`);
+    const F={r:'F1',b:'F2',i:'F3'};
+    const T=(x,y,s,{f='r',sz=10,c='#17213C',al='l',cs=0}={})=>{ s=String(s); const w=pdfW(s,f!=='r',sz)+cs*Math.max(0,s.length-1); const xx=al==='r'?x-w:al==='c'?x-w/2:x; ops.push(`BT ${col(c)} rg /${F[f]} ${sz} Tf ${cs} Tc ${xx.toFixed(2)} ${(H-y).toFixed(2)} Td ${pdfStr(s)} Tj ET`); };
+    const rr=(x,y,w,h,r,fill,stroke,lw=.8)=>{ const X=x,Y=H-y-h; r=Math.min(r,w/2,h/2); const k=r*K;
+      ops.push(`${fill?col(fill)+' rg ':''}${stroke?col(stroke)+' RG '+lw+' w ':''}${X+r} ${Y} m ${X+w-r} ${Y} l ${X+w-r+k} ${Y} ${X+w} ${Y+r-k} ${X+w} ${Y+r} c ${X+w} ${Y+h-r} l ${X+w} ${Y+h-r+k} ${X+w-r+k} ${Y+h} ${X+w-r} ${Y+h} c ${X+r} ${Y+h} l ${X+r-k} ${Y+h} ${X} ${Y+h-r+k} ${X} ${Y+h-r} c ${X} ${Y+r} l ${X} ${Y+r-k} ${X+r-k} ${Y} ${X+r} ${Y} c h ${fill&&stroke?'B':fill?'f':'S'}`); };
+    const circ=(cx,cy,r,fill,stroke,lw=1)=>{ const Y=H-cy,k=r*K; ops.push(`${fill?col(fill)+' rg ':''}${stroke?col(stroke)+' RG '+lw+' w ':''}${cx+r} ${Y} m ${cx+r} ${Y+k} ${cx+k} ${Y+r} ${cx} ${Y+r} c ${cx-k} ${Y+r} ${cx-r} ${Y+k} ${cx-r} ${Y} c ${cx-r} ${Y-k} ${cx-k} ${Y-r} ${cx} ${Y-r} c ${cx+k} ${Y-r} ${cx+r} ${Y-k} ${cx+r} ${Y} c h ${fill&&stroke?'B':fill?'f':'S'}`); };
+    const hl=(x1,x2,y,c='#ECE6FC',lw=.8)=>ops.push(`${col(c)} RG ${lw} w ${x1} ${H-y} m ${x2} ${H-y} l S`);
     const wrap=(s,w,b,sz)=>{ const out=[]; let cur=''; for(const wd of String(s).split(/\s+/)){ const t=cur?cur+' '+wd:wd; if(pdfW(t,b,sz)>w&&cur){ out.push(cur); cur=wd; } else cur=t; } if(cur) out.push(cur); return out.length?out:['']; };
-    const d=new Date(o.date); const ds=isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
-    box(0,0,595,118,'#17213C'); T(L,62,'VYBZ',{b:true,sz:30,c:'#9272E8'}); T(L,84,'Mix fitness & freestyle',{sz:9,c:'#DFD3FB'});
-    T(Rr,58,'FACTURE',{b:true,sz:22,c:'#FFFFFF',r:true}); T(Rr,78,'N° '+o.id,{sz:10,c:'#DFD3FB',r:true}); T(Rr,93,'Date : '+ds,{sz:10,c:'#DFD3FB',r:true});
-    let y=150; T(L,y,'VENDEUR',{b:true,sz:8,c:'#9272E8'}); T(320,y,'CLIENT',{b:true,sz:8,c:'#9272E8'});
+    const d=new Date(o.date), ds=isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}), dl=isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+    const NAVY='#17213C', V='#9272E8', LAV='#DFD3FB', SOFT='#F5F1FE', LINE='#E7E0FB', MUTE='#6B7390';
+    /* En-tête : bandeau marine et vinyle */
+    ops.push(`${col(NAVY)} rg 0 ${H-168} 595 168 re f`);
+    circ(512,46,128,'#1D2849'); [118,106,94,82,70,58].forEach(r=>circ(512,46,r,null,'#27335A',.7)); circ(512,46,34,V); circ(512,46,24,null,'#B39CF0',.8); circ(512,46,5,NAVY);
+    T(L,72,'VYBZ',{f:'i',sz:36,c:V}); T(L+2,92,'STUDIO  ·  MIX FITNESS & FREESTYLE',{f:'b',sz:7.5,c:LAV,cs:1.2});
+    T(L,138,'Facture',{f:'b',sz:26,c:'#FFFFFF'});
+    rr(L+pdfW('Facture',true,26)+14,121,62,22,11,'#2B6B4F'); T(L+pdfW('Facture',true,26)+45,135.5,'PAYÉE',{f:'b',sz:8.5,c:'#BFF3D8',al:'c',cs:.8});
+    /* Infos clés */
+    let y=196; const cw=(W-20)/3;
+    [['N° DE FACTURE',o.id],['DATE',dl||ds],['TOTAL PAYÉ',eur(+o.total||0)]].forEach(([k,v],i)=>{ const x=L+i*(cw+10); rr(x,y,cw,50,12,SOFT); T(x+16,y+20,k,{f:'b',sz:7,c:V,cs:1}); T(x+16,y+38,v,{f:'b',sz:12,c:NAVY}); });
+    /* Vendeur / client */
+    y=270; const pw=(W-14)/2;
     const sl=[SELLER.legal||SELLER.name, SELLER.legal&&SELLER.name?'Nom commercial : '+SELLER.name:'', SELLER.addr, SELLER.siret?'SIRET : '+SELLER.siret:'', SELLER.mail, SELLER.web].filter(Boolean);
     const cl=[buyer.name, buyer.email||o.email].filter(Boolean); if(!cl.length) cl.push('Client');
-    sl.forEach((s,i)=>T(L,y+17+i*14,s,{b:i===0,sz:10})); cl.forEach((s,i)=>T(320,y+17+i*14,s,{b:i===0&&cl.length>1,sz:10}));
-    y+=Math.max(sl.length,cl.length)*14+44;
-    box(L,y-15,Rr-L,24,'#F1ECFD'); T(L+10,y+1,'Désignation',{b:true,sz:9}); T(390,y+1,'Qté',{b:true,sz:9,r:true}); T(465,y+1,'Prix unit.',{b:true,sz:9,r:true}); T(Rr-10,y+1,'Total',{b:true,sz:9,r:true}); y+=30;
-    for(const it of o.items||[]){ const q=+it.qty||1,pu=+it.price||0; const nm=wrap((it.name||it.slug||'Article')+(it.type&&it.type!=='Mix'?' ('+it.type+')':''),270,false,10);
-      nm.forEach((s,i)=>T(L+10,y+i*13,s,{sz:10})); T(390,y,q,{sz:10,r:true}); T(465,y,eur(pu),{sz:10,r:true}); T(Rr-10,y,eur(pu*q),{sz:10,r:true}); y+=nm.length*13+9; line(y-12); }
-    y+=8; const sub=o.sub!=null?+o.sub:(o.items||[]).reduce((a,i)=>a+(+i.price||0)*(+i.qty||1),0);
-    const row=(a,b,o2={})=>{ T(465,y,a,{sz:10,r:true,...o2}); T(Rr-10,y,b,{sz:10,r:true,...o2}); y+=17; };
-    row('Sous-total',eur(sub)); (o.discounts||[]).forEach(x=>row(String(x.label||'Remise'),'−'+eur(+x.amount||0),{c:'#6a4bd8'}));
-    y+=4; box(330,y-16,Rr-330,28,'#9272E8'); T(345,y+2,'TOTAL',{b:true,sz:11,c:'#FFFFFF'}); T(Rr-10,y+2,eur(+o.total||0),{b:true,sz:13,c:'#FFFFFF',r:true}); y+=40;
-    T(L,y,SELLER.vat,{sz:9,c:'#55607a'}); y+=14; T(L,y,'Montant payé le '+ds+(o.code?' · Code promo : '+o.code:''),{sz:9,c:'#55607a'}); y+=14;
-    T(L,y,'Produits numériques livrés par téléchargement dans l\'espace client.',{sz:9,c:'#55607a'});
-    T(297.5-pdfW('VYBZ · '+SELLER.web+' · '+SELLER.mail,false,8)/2,812,'VYBZ · '+SELLER.web+' · '+SELLER.mail,{sz:8,c:'#99999a'});
-    const st=ops.join('\n'); const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    const ph=Math.max(sl.length,cl.length)*15+46;
+    [['DE',sl],['POUR',cl]].forEach(([k,ls],i)=>{ const x=L+i*(pw+14); rr(x,y,pw,ph,12,null,LINE,1); T(x+18,y+24,k,{f:'b',sz:7,c:V,cs:1.2}); ls.forEach((s,j)=>T(x+18,y+44+j*15,s,{f:j===0?'b':'r',sz:j===0?11:9.5,c:j===0?NAVY:MUTE})); });
+    /* Articles */
+    y+=ph+28; const cQ=372, cU=452, cT=R-16;
+    rr(L,y,W,30,10,NAVY); T(L+16,y+19,'ARTICLE',{f:'b',sz:7.5,c:LAV,cs:1}); T(cQ,y+19,'QTÉ',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cU,y+19,'PRIX',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cT,y+19,'TOTAL',{f:'b',sz:7.5,c:LAV,al:'r',cs:1});
+    const thead=()=>{ rr(L,y,W,30,10,NAVY); T(L+16,y+19,'ARTICLE',{f:'b',sz:7.5,c:LAV,cs:1}); T(cQ,y+19,'QTÉ',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cU,y+19,'PRIX',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cT,y+19,'TOTAL',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); y+=30; };
+    y+=30; (o.items||[]).forEach((it,n)=>{ const q=+it.qty||1, pu=+it.price||0; const nm=wrap(it.name||it.slug||'Article',280,true,10.5); const sub=[it.type||'Mix',it.collection].filter(Boolean).join(' · ');
+      const h=Math.max(40,nm.length*13+(sub?12:0)+18); if(y+h>790){ newPage(); y=50; thead(); } if(n%2) rr(L,y,W,h,8,'#FBF9FF');
+      nm.forEach((s,i)=>T(L+16,y+19+i*13,s,{f:'b',sz:10.5,c:NAVY})); if(sub) T(L+16,y+19+nm.length*13,sub,{sz:8.5,c:MUTE});
+      T(cQ,y+19,q,{sz:10,c:NAVY,al:'r'}); T(cU,y+19,eur(pu),{sz:10,c:NAVY,al:'r'}); T(cT,y+19,eur(pu*q),{f:'b',sz:10,c:NAVY,al:'r'}); y+=h; hl(L,R,y); });
+    /* Totaux et paiement */
+    y+=22; { const th0=34+(o.discounts||[]).length*18+50; if(y+Math.max(th0,120)>724){ newPage(); y=50; } }
+    const sub=o.sub!=null?+o.sub:(o.items||[]).reduce((a,i)=>a+(+i.price||0)*(+i.qty||1),0), dc=(o.discounts||[]);
+    const tx=330, tw=R-tx, th=34+dc.length*18+50; rr(tx,y,tw,th,14,SOFT);
+    let ty=y+26; T(tx+18,ty,'Sous-total',{sz:10,c:MUTE}); T(R-18,ty,eur(sub),{sz:10,c:NAVY,al:'r'});
+    dc.forEach(x=>{ ty+=18; T(tx+18,ty,String(x.label||'Remise').slice(0,34),{sz:10,c:V}); T(R-18,ty,'−'+eur(+x.amount||0),{sz:10,c:V,al:'r'}); });
+    rr(tx+8,y+th-50,tw-16,42,10,V); T(tx+22,y+th-24,'TOTAL PAYÉ',{f:'b',sz:8,c:'#FFFFFF',cs:1}); T(R-22,y+th-22.5,eur(+o.total||0),{f:'b',sz:17,c:'#FFFFFF',al:'r'});
+    let ny=y+8; T(L,ny+18,'PAIEMENT',{f:'b',sz:7,c:V,cs:1.2}); T(L,ny+35,'Payé en ligne le '+(dl||ds),{sz:9.5,c:NAVY});
+    if(o.code) T(L,ny+50,'Code promo : '+o.code,{sz:9.5,c:NAVY});
+    T(L,ny+(o.code?74:59),'MENTIONS',{f:'b',sz:7,c:V,cs:1.2}); wrap(SELLER.vat+'. Produits numériques livrés par téléchargement dans l\'espace client.',250,false,8.5).forEach((s,i)=>T(L,ny+(o.code?90:75)+i*12,s,{sz:8.5,c:MUTE}));
+    /* Pied */
+    rr(L,738,W,58,14,NAVY); circ(R-30,767,15,V); circ(R-30,767,4,NAVY);
+    T(L+20,762,'Merci pour ta confiance !',{f:'i',sz:13,c:LAV}); T(L+20,779,'Une question sur ta commande ? '+SELLER.mail,{sz:8.5,c:'#AEB4CF'});
+    T(297.5,816,SELLER.web.toUpperCase(),{f:'b',sz:7,c:'#A9A3C4',al:'c',cs:1.5});
+    if(pages.length>1) pages.forEach((p,i)=>{ ops=p; T(R,816,'Page '+(i+1)+' / '+pages.length,{sz:7.5,c:'#A9A3C4',al:'r'}); if(i) T(L,816,'Facture '+o.id,{sz:7.5,c:'#A9A3C4'}); });
+    const N=pages.length, objs=['<< /Type /Catalog /Pages 2 0 R >>',`<< /Type /Pages /Kids [${pages.map((_,i)=>(7+2*i)+' 0 R').join(' ')}] /Count ${N} >>`,
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
-      `<< /Length ${st.length} >>\nstream\n${st}\nendstream`, `<< /Title ${pdfStr('Facture '+o.id)} /Producer (VYBZ) >>`];
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>', `<< /Title ${pdfStr('Facture '+o.id)} /Producer (VYBZ) >>`];
+    pages.forEach((p,i)=>{ const st=p.join('\n'); objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${8+2*i} 0 R >>`, `<< /Length ${st.length} >>\nstream\n${st}\nendstream`); });
     let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const off=[]; objs.forEach((b,i)=>{ off.push(out.length); out+=`${i+1} 0 obj\n${b}\nendobj\n`; });
-    const xr=out.length; out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xr}\n%%EOF`;
+    const xr=out.length; out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xr}\n%%EOF`;
     const u=new Uint8Array(out.length); for(let i=0;i<out.length;i++) u[i]=out.charCodeAt(i)&255; return new Blob([u],{type:'application/pdf'}); }
   async function saveInvoice(o,buyer){ const blob=invoicePdf(o,buyer), name='Facture-VYBZ-'+String(o.id).replace(/[^\w-]/g,'')+'.pdf';
     const dl=C?await C.use('downloads').catch(()=>null):null; if(dl){ try{ await dl.save({filename:name,data:blob}); return; }catch(e){ if(e&&e.code==='declined') return; } }
