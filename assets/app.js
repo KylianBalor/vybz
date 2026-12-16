@@ -799,7 +799,7 @@ const VYBZ = (() => {
     y+=ph+28; const cQ=372, cU=452, cT=R-16;
     rr(L,y,W,30,10,NAVY); T(L+16,y+19,'ARTICLE',{f:'b',sz:7.5,c:LAV,cs:1}); T(cQ,y+19,'QTÉ',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cU,y+19,'PRIX',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cT,y+19,'TOTAL',{f:'b',sz:7.5,c:LAV,al:'r',cs:1});
     const thead=()=>{ rr(L,y,W,30,10,NAVY); T(L+16,y+19,'ARTICLE',{f:'b',sz:7.5,c:LAV,cs:1}); T(cQ,y+19,'QTÉ',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cU,y+19,'PRIX',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); T(cT,y+19,'TOTAL',{f:'b',sz:7.5,c:LAV,al:'r',cs:1}); y+=30; };
-    y+=30; (o.items||[]).forEach((it,n)=>{ const q=+it.qty||1, pu=+it.price||0; const nm=wrap(it.name||it.slug||'Article',280,true,10.5); const sub=[it.type||'Mix',it.collection].filter(Boolean).join(' · ');
+    y+=30; (o.items||[]).forEach((it,n)=>{ const q=+it.qty||1, pu=+it.price||0; const nm=wrap(it.name||it.slug||'Article',280,true,10.5); const sub=[it.type,it.collection].filter(Boolean).join(' · ');
       const h=Math.max(40,nm.length*13+(sub?12:0)+18); if(y+h>790){ newPage(); y=50; thead(); } if(n%2) rr(L,y,W,h,8,'#FBF9FF');
       nm.forEach((s,i)=>T(L+16,y+19+i*13,s,{f:'b',sz:10.5,c:NAVY})); if(sub) T(L+16,y+19+nm.length*13,sub,{sz:8.5,c:MUTE});
       T(cQ,y+19,q,{sz:10,c:NAVY,al:'r'}); T(cU,y+19,eur(pu),{sz:10,c:NAVY,al:'r'}); T(cT,y+19,eur(pu*q),{f:'b',sz:10,c:NAVY,al:'r'}); y+=h; hl(L,R,y); });
@@ -812,7 +812,7 @@ const VYBZ = (() => {
     rr(tx+8,y+th-50,tw-16,42,10,V); T(tx+22,y+th-24,'TOTAL PAYÉ',{f:'b',sz:8,c:'#FFFFFF',cs:1}); T(R-22,y+th-22.5,eur(+o.total||0),{f:'b',sz:17,c:'#FFFFFF',al:'r'});
     let ny=y+8; T(L,ny+18,'PAIEMENT',{f:'b',sz:7,c:V,cs:1.2}); T(L,ny+35,'Payé en ligne le '+(dl||ds),{sz:9.5,c:NAVY});
     if(o.code) T(L,ny+50,'Code promo : '+o.code,{sz:9.5,c:NAVY});
-    T(L,ny+(o.code?74:59),'MENTIONS',{f:'b',sz:7,c:V,cs:1.2}); wrap(SELLER.vat+'. Produits numériques livrés par téléchargement dans l\'espace client.',250,false,8.5).forEach((s,i)=>T(L,ny+(o.code?90:75)+i*12,s,{sz:8.5,c:MUTE}));
+    T(L,ny+(o.code?74:59),'MENTIONS',{f:'b',sz:7,c:V,cs:1.2}); wrap(SELLER.vat+'. '+(o.note||'Produits numériques livrés par téléchargement dans l\'espace client.'),250,false,8.5).forEach((s,i)=>T(L,ny+(o.code?90:75)+i*12,s,{sz:8.5,c:MUTE}));
     /* Pied */
     rr(L,738,W,58,14,NAVY); circ(R-30,767,15,V); circ(R-30,767,4,NAVY);
     T(L+20,762,'Merci pour ta confiance !',{f:'i',sz:13,c:LAV}); T(L+20,779,'Une question sur ta commande ? '+SELLER.mail,{sz:8.5,c:'#AEB4CF'});

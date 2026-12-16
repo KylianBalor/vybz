@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon compte | VYBZ</title>
 <meta name="claude:search" content="Espace client de VYBZ : connexion, historique des achats avec téléchargement des fichiers achetés, et formulaire de profil. Fond sombre, cartes de commande, accents violets.">
-<link href="assets/fonts.css?v=20261216c" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216c">
+<link href="assets/fonts.css?v=20261216d" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216d">
 <style data-pg>
 /* Espace Custom Mix */
 .cmx{border:1px solid rgba(146,114,232,.3);border-radius:28px;padding:clamp(18px,2.6vw,28px);background:linear-gradient(180deg,#18204a,#121833);margin-bottom:18px}
@@ -63,7 +63,7 @@
 .kpi strong{font:800 26px Poppins;white-space:nowrap}
 .order{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
 .oh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.oh strong{font:800 18px Poppins}.oht{display:flex;align-items:center;gap:12px}.inv{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(146,114,232,.45);background:rgba(146,114,232,.12);color:var(--ink);font:700 12.5px Montserrat;cursor:pointer;transition:background .2s,border-color .2s}.inv:hover{background:rgba(146,114,232,.28);border-color:var(--v)}.inv:disabled{opacity:.6;cursor:default}.oh small{color:var(--mute);font:600 13px Montserrat}
+.oh strong{font:800 18px Poppins}.oht{display:flex;align-items:center;gap:12px}.inv{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(146,114,232,.45);background:rgba(146,114,232,.12);color:var(--ink);font:700 12.5px Montserrat;cursor:pointer;transition:background .2s,border-color .2s}.inv:hover{background:rgba(146,114,232,.28);border-color:var(--v)}.inv:disabled{opacity:.6;cursor:default}.lbb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbs .inv{margin-top:8px}.tcount .inv{margin-top:8px}.cpaidr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}.cpaidr .cpaid{margin:0}.oh small{color:var(--mute);font:600 13px Montserrat}
 .it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}
 .it .cover{border-radius:10px}.it .cover .art b{left:6px;bottom:5px;max-width:calc(100% - 10px)}.it .cover .art em,.it .ribbon{display:none}
 .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -208,8 +208,8 @@
 </div></section>
 <section class="band" style="padding-top:48px"><div class="wrap" id="root"><p class="muted">Connexion en cours...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261216c"></script>
-<script src="assets/app.js?v=20261216c"></script>
+<script src="assets/sb.js?v=20261216d"></script>
+<script src="assets/app.js?v=20261216d"></script>
 <script>
 {
 
@@ -230,8 +230,8 @@ function lbDraw(pane){if(!window.LEARN){pane.innerHTML='<p class="muted">Chargem
   const today=new Date().toISOString().slice(0,10),RD=rdGet();
   pane.innerHTML=`<div class="whead"><h2>Ebooks &amp; formations</h2><span class="muted">${E.length} ebook${E.length>1?'s':''} · ${F.length} formation${F.length>1?'s':''}</span></div>
   ${E.length?`<h3 class="lbh">Mes ebooks</h3><div class="lbg">${E.map(i=>{const x=LE.norm(i.itemId,{title:i.title,level:i.level,kind:'ebook'}),r=RD[i.itemId]||{},n=+r.n||0,sn=Array.isArray(r.s)?Math.min(n,r.s.length):0,end=n&&sn>=n;
-    return `<article class="lbe"><div class="lbcv">${LE.cover(x)}</div><div><b>${esc(i.title)}</b><small>${LE.LV[i.level]||''} · acheté le ${fmt(i.at)}</small>${n?`<div class="lbp"><span><i style="width:${Math.round(sn/n*100)}%"></i></span><em>${end?'Terminé':`${sn} / ${n} chapitres`}</em></div>`:''}<button type="button" class="btn fill" data-read="${esc(i.itemId)}">${!n?'Lire':end?'Relire':'Reprendre'}</button></div></article>`}).join('')}</div>`:''}
-  ${F.length?`<h3 class="lbh">Mes formations</h3><div class="lbf">${F.map(i=>{const d=(i.dates||[]),pst=d.length&&d[d.length-1].date<today;return `<article class="lbo${pst?' past':''}"><div class="lbd">${d.length?`<b>${esc(LE.fmtD(d[0].date,{day:'numeric'}))}</b><small>${esc(LE.fmtD(d[0].date,{month:'short'}))}</small>`:'<b>?</b>'}</div><div class="lbi"><b>${esc(i.title)}</b><small>${esc(d.length?LE.fmtD(d[0].date)+(d.length>1?' (+'+(d.length-1)+' j)':''):'Dates à venir')}${i.city?' · '+esc(i.city):''}</small><small>${(i.people||[]).map(p=>esc(p.first+' '+p.last)).join(', ')}</small></div><span class="lbs">${pst?'Terminée':'Réservée'}<small>${esc(i.order)}</small></span></article>`}).join('')}</div>`:''}`;
+    return `<article class="lbe"><div class="lbcv">${LE.cover(x)}</div><div><b>${esc(i.title)}</b><small>${LE.LV[i.level]||''} · acheté le ${fmt(i.at)}</small>${n?`<div class="lbp"><span><i style="width:${Math.round(sn/n*100)}%"></i></span><em>${end?'Terminé':`${sn} / ${n} chapitres`}</em></div>`:''}<div class="lbb"><button type="button" class="btn fill" data-read="${esc(i.itemId)}">${!n?'Lire':end?'Relire':'Reprendre'}</button>${INVB('lb:'+i.id)}</div></div></article>`}).join('')}</div>`:''}
+  ${F.length?`<h3 class="lbh">Mes formations</h3><div class="lbf">${F.map(i=>{const d=(i.dates||[]),pst=d.length&&d[d.length-1].date<today;return `<article class="lbo${pst?' past':''}"><div class="lbd">${d.length?`<b>${esc(LE.fmtD(d[0].date,{day:'numeric'}))}</b><small>${esc(LE.fmtD(d[0].date,{month:'short'}))}</small>`:'<b>?</b>'}</div><div class="lbi"><b>${esc(i.title)}</b><small>${esc(d.length?LE.fmtD(d[0].date)+(d.length>1?' (+'+(d.length-1)+' j)':''):'Dates à venir')}${i.city?' · '+esc(i.city):''}</small><small>${(i.people||[]).map(p=>esc(p.first+' '+p.last)).join(', ')}</small></div><span class="lbs">${pst?'Terminée':'Réservée'}<small>${esc(i.order)}</small>${INVB('lb:'+i.id)}</span></article>`}).join('')}</div>`:''}`;
   pane.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>reader(b.dataset.read))}
 /* Liseuse : reprend au dernier chapitre ouvert (localStorage vybz-read : {id:{k,n,s[]}}) */
 function rdGet(){try{const o=JSON.parse(localStorage.getItem('vybz-read')||'{}');return o&&typeof o==='object'?o:{}}catch{return {}}}
@@ -274,7 +274,7 @@ function tkDraw(pane){if(!window.EV){pane.innerHTML='<p class="muted">Chargement
       <div class="tstub"><button type="button" class="tq" data-qr="${esc(t.id)}" data-big="${esc(t.id)}" aria-label="Agrandir le QR code"></button><small>N° ${esc(t.id)}</small><span class="tzoom">Toucher pour agrandir</span></div></article>`};
   const block=(g)=>{const ev=g.ev;return `<section class="tev${g.past?' past':''}"><header class="teh"><div class="tvis">${ev?vis(ev):''}</div><div><span class="chip">${esc(ev?ev.kind:'Événement')}</span><h3>${esc(ev?ev.name:g.L[0].eventName)}</h3>
       <p>${ev?`<span>${ICA}${esc(EV.range(ev.dates))}</span>`:''}${ev&&(ev.place||ev.city)?`<span>${ICP}${esc([ev.place,ev.city].filter(Boolean).join(' · '))}</span>`:''}</p>${ev&&!g.past&&ev.dates.length?calBtn(g):''}</div>
-      <div class="tcount"><b>${g.L.length}</b><small>billet${g.L.length>1?'s':''}</small>${ev&&!g.past?`<a class="lnk" href="evenements.html#${esc(ev.id)}">Voir l'événement</a>`:''}</div></header>
+      <div class="tcount"><b>${g.L.length}</b><small>billet${g.L.length>1?'s':''}</small>${ev&&!g.past?`<a class="lnk" href="evenements.html#${esc(ev.id)}">Voir l'événement</a>`:''}${(()=>{const O=[...new Set(g.L.map(t=>String(t.order||t.id)))];return O.map((o,i)=>INVB('tk:'+o,O.length>1?'Facture '+(i+1):'Facture')).join('')})()}</div></header>
       <div class="tkl">${g.L.map(tick).join('')}</div></section>`};
   pane.innerHTML=`<div class="whead"><h2>Mes billets</h2><span class="muted">Présente le QR code à l'entrée de l'événement</span></div>`+up.map(block).join('')+(old.length?`<h3 class="tpast">Événements passés</h3>${old.map(block).join('')}`:'');
   pane.querySelectorAll('[data-qr]').forEach(async el=>{try{el.innerHTML=await EV.qrSvg(EV.qrText(uid,el.dataset.qr),170)}catch{}})}
@@ -308,7 +308,7 @@ function cmDraw(pane){const C=VYBZ.CMIX;
       <div class="cmh2"><div><small>${esc(plan[0])}${opts.length?' + '+esc(opts.join(', ')):''} · ${fmt(q.at)}</small><h3>${esc(q.mx||'Mon Custom Mix')}</h3></div><b class="cst ${st}">${esc(C.st[st])}</b></div>
       <ol class="cstep">${STEPS.map(([k,l],i)=>`<li class="${i<si?'sdn':i===si?'scur':''}"><i>${i<si?'✓':i+1}</i>${l}</li>`).join('')}</ol>
       ${st==='pay'&&!q.paid?`<div class="cpay"><div><b>Ton paiement est ouvert</b><p>VYBZ a vérifié tes fichiers. Règle ta commande pour lancer la création de ton mix.</p><small>Carte, PayPal, Apple Pay ou Google Pay.</small></div><div class="cpr"><strong>${VYBZ.eur(+q.total||0)}</strong><button type="button" class="btn fill" data-paynow>Payer ${VYBZ.eur(+q.total||0)}</button><small>Paiement simulé dans cette version du site.</small></div></div>`:''}
-      ${q.paid?`<p class="cpaid">✓ Payé le ${fmt(q.paid.at)} · ${VYBZ.eur(+q.paid.amount||0)}</p>`:''}
+      ${q.paid?`<div class="cpaidr"><p class="cpaid">✓ Payé le ${fmt(q.paid.at)} · ${VYBZ.eur(+q.paid.amount||0)}</p>${INVB('cm:'+q.id)}</div>`:''}
       ${st==='final'?`<p class="cpaid fin">Custom Mix finalisé${q.validated?' : tu l\'as validé le '+fmt(q.validated):''}. Tes fichiers restent disponibles ici.</p>`:''}
       ${o.note?`<p class="cnote"><b>Message de VYBZ :</b> ${esc(o.note)}</p>`:''}
       <div class="cgrid">
@@ -357,7 +357,7 @@ function draw(){const pane=document.getElementById('pane');if(!pane)return;
   } else if(tab==='achats'){
     const n=orders.reduce((a,o)=>a+o.items.length,0),sum=orders.reduce((a,o)=>a+(+o.total||0),0);
     pane.innerHTML=`<div class="kpis k2"><div class="kpi"><small>Commandes</small><strong>${orders.length}</strong></div><div class="kpi"><small>Articles achetés</small><strong>${n}</strong></div></div>`+
-    (orders.length?[...orders].reverse().map(o=>`<article class="order"><div class="oh"><div><strong>${esc(o.id)}</strong><br><small>${fmt(o.date)} · ${esc(o.status||'payée')}</small></div><div class="oht"><strong>${eur(+o.total||0)}</strong><button type="button" class="inv" data-inv="${esc(o.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Facture</button></div></div>
+    (orders.length?[...orders].reverse().map(o=>`<article class="order"><div class="oh"><div><strong>${esc(o.id)}</strong><br><small>${fmt(o.date)} · ${esc(o.status||'payée')}</small></div><div class="oht"><strong>${eur(+o.total||0)}</strong><button type="button" class="inv" data-inv="sh:${esc(o.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Facture</button></div></div>
       ${o.items.map(i=>{const p=VYBZ.bySlug(i.slug)||VYBZ.normalize(i.slug,{name:i.name});const f=files[i.slug];
         return `<div class="it">${cover(p,160)}<div><strong>${esc(i.name)}</strong>${gone(i.slug)?GONE:''}
         <div class="dl">${dlBtns(i.slug)}</div></div></div>`}).join('')}
@@ -380,7 +380,23 @@ function draw(){const pane=document.getElementById('pane');if(!pane)return;
   }}
 function loadFiles(){const need=[...new Set(orders.flatMap(o=>o.items.map(i=>i.slug)))].filter(s=>files[s]===undefined);
   need.forEach(s=>db.doc('files/'+s).get().then(x=>{const L=x.exists&&Array.isArray(x.data().files)?x.data().files:[];files[s]=L.filter(f=>f&&(/^https:\/\//.test(f.url||'')||Array.isArray(f.chunks)&&f.chunks.length)).map(f=>f.url?{name:String(f.name||'').slice(0,60),url:String(f.url).slice(0,500)}:{name:String(f.name||'Télécharger').slice(0,60),filename:String(f.filename||'mix.mp3').slice(0,120),chunks:f.chunks.map(String).filter(x=>/^[A-Za-z0-9_-]{8,64}$/.test(x)),size:+f.size||0});draw()}).catch(()=>{files[s]=[];draw()}))}
-root.addEventListener('click',async e=>{const b=e.target.closest('[data-inv]');if(!b||b.disabled)return;const o=orders.find(x=>String(x.id)===b.dataset.inv);if(!o)return;b.disabled=true;
+/* Factures : une commande au même format pour la boutique, les billets, les ebooks et formations et le Custom Mix */
+function invOrder(key){const i=key.indexOf(':'),k=key.slice(0,i),id=key.slice(i+1);
+  if(k==='sh'){const o=orders.find(x=>String(x.id)===id);return o&&{...o,items:o.items.map(x=>({...x,type:x.type||'Mix',collection:x.collection||''}))}}
+  if(k==='tk'){const L=TK.filter(t=>String(t.order||t.id)===id);if(!L.length)return null;const base=L.reduce((a,t)=>a+(+t.base||+t.price||0),0),tot=L.reduce((a,t)=>a+(+t.price||0),0);
+    return{id,date:L[0].at||'',email:L[0].email||'',code:L[0].code||'',sub:base,total:tot,discounts:base-tot>.004?[{label:'Remises',amount:Math.round((base-tot)*100)/100}]:[],note:'Billets nominatifs avec QR code, disponibles dans l\'espace client.',
+      items:L.map(t=>{const ev=EVM[t.eventId];return{name:(t.eventName||'Billet')+' · '+(t.tariffLabel||'Billet'),qty:1,price:+t.base||+t.price||0,type:'Billet '+[t.first,t.last].filter(Boolean).join(' '),collection:ev&&ev.dates&&ev.dates.length?EV.range(ev.dates):''}})}}
+  if(k==='lb'){const x=LB.find(z=>String(z.id)===id);if(!x)return null;const q=+x.qty||1,base=+x.base||+x.price||0,tot=+x.price||0,fo=x.kind==='formation';
+    return{id:x.order||x.id,date:x.at||'',email:(x.people&&x.people[0]&&x.people[0].email)||'',code:x.code||'',sub:base,total:tot,discounts:base-tot>.004?[{label:'Remises',amount:Math.round((base-tot)*100)/100}]:[],
+      note:fo?'Formation : places nominatives, détails dans l\'espace client.':'Ebook numérique, à lire dans l\'espace client.',
+      items:[{name:x.title||(fo?'Formation':'Ebook'),qty:q,price:base/q,type:fo?'Formation':'Ebook',collection:fo?(x.people||[]).map(p=>p.first+' '+p.last).join(', '):''}]}}
+  if(k==='cm'){const q=CM.find(z=>String(z.id)===id);if(!q||!q.paid)return null;const C=VYBZ.CMIX,pl=C.plans[q.plan]||C.plans.n;
+    const items=[...(pl[1]>0?[{name:pl[0],qty:1,price:pl[1],type:'Custom Mix',collection:q.mx||''}]:[]),...(q.opts||[]).filter(o=>C.opts[o]).map(o=>({name:C.opts[o][0],qty:1,price:C.opts[o][1],type:'Option Custom Mix'}))];
+    const sub=items.reduce((a,x)=>a+x.price,0),tot=+q.paid.amount||+q.total||0;if(!items.length)items.push({name:'Custom Mix',qty:1,price:tot,type:'Custom Mix'});
+    return{id:'CM-'+String(q.id).replace(/^cm-/i,'').toUpperCase(),date:q.paid.at,email:q.email||'',code:q.code||'',sub:Math.max(sub,tot),total:tot,discounts:sub-tot>.004?[{label:'Remises',amount:Math.round((sub-tot)*100)/100}]:[],note:'Mix créé sur mesure et livré dans l\'espace client.',items}}
+  return null}
+const INVB=(key,lbl='Facture')=>`<button type="button" class="inv" data-inv="${esc(key)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>${esc(lbl)}</button>`;
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-inv]');if(!b||b.disabled)return;const o=invOrder(b.dataset.inv);if(!o)return;b.disabled=true;
   try{const A=VYBZ.acct||{};await VYBZ.saveInvoice(o,{name:[A.firstName,A.lastName].filter(Boolean).join(' '),email:A.email||o.email})}catch{VYBZ.toast('La facture n\'a pas pu être créée. Réessaie.')}b.disabled=false});
 root.addEventListener('click',async e=>{const a=e.target.closest('[data-dl]');if(!a)return;e.preventDefault();const f=(files[a.dataset.dl]||[])[+a.dataset.k];if(!f||a.dataset.busy)return;
   const dl=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);const lbl=a.lastChild;const orig=lbl.textContent;
