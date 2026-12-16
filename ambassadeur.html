@@ -2,12 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script src="assets/lang.js?v=20261216e"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Espace ambassadeur | VYBZ</title>
 <meta name="claude:search" content="Espace ambassadeur VYBZ : connexion par identifiant et mot de passe, codes promo personnels et communauté, codes nouvelles sorties, statistiques de ventes, avantages et rôle de l'ambassadeur. Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261216d" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216d">
+<link href="assets/fonts.css?v=20261216e" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216e">
 <style data-pg>
 
 .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -75,16 +76,16 @@ h2.sec{font-size:26px;margin:6px 0 16px}
 </div></section>
 <section class="band" style="padding-top:40px"><div class="wrap" id="root"><p class="muted">Chargement...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261216d"></script>
-<script src="assets/app.js?v=20261216d"></script>
-<script src="assets/dash.js?v=20261216d"></script>
+<script src="assets/sb.js?v=20261216e"></script>
+<script src="assets/app.js?v=20261216e"></script>
+<script src="assets/dash.js?v=20261216e"></script>
 <script>
 {
 
 const {esc,eur}=VYBZ,root=document.getElementById('root'),$=id=>document.getElementById(id);
 const SK='vybz-amb';let db=null,key=null,me=null,unsub=null,tab=['codes','stats','avantages','role'].includes(location.hash.slice(1))?location.hash.slice(1):'codes',to;
 const ss={get(){try{return sessionStorage.getItem(SK)}catch{return null}},set(v){try{v?sessionStorage.setItem(SK,v):sessionStorage.removeItem(SK)}catch{}}};
-const frD=iso=>iso?new Date(iso.length===10?iso+'T12:00':iso).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+const frD=iso=>iso?new Date(iso.length===10?iso+'T12:00':iso).toLocaleDateString(window.VYBZ_LANG||'fr',{day:'numeric',month:'long',year:'numeric'}):'';
 const I={tag:'<path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/>',
   star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
   bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',cake:'<path d="M4 21v-8h16v8M2 21h20M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.5 4 0M12 13V9M12 6.5V5"/>',

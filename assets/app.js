@@ -153,6 +153,10 @@ const VYBZ = (() => {
   function fmtInputs(root,map){ for(const [id,f] of Object.entries(map)){ const el=root.querySelector(id); if(!el) continue; const ap=()=>{ const a=el.selectionStart,b=el.selectionEnd,v=f===fmtMail?String(el.value).toLowerCase():f(el.value); if(v!==el.value){ el.value=v; try{ el.setSelectionRange(a,b); }catch{} } }; el.addEventListener('input',ap); el.addEventListener('blur',()=>{ el.value=f(el.value).trim(); }); } }
   const EYE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const pwField = (id,label,ac) => `<div class="field"><label for="${id}">${label}</label><div class="pwf"><input id="${id}" type="password" autocomplete="${ac}" required><button type="button" class="pwe" data-eye="${id}" aria-label="Afficher le mot de passe">${EYE}</button></div></div>`;
+  /* Langue du site : gardée sur l'appareil (vybz-lang) et dans le profil (lang) */
+  const LANGS = window.VYBZ_LANGS || [['fr','Français']]; const LANG = window.VYBZ_LANG || 'fr';
+  const langSel = (id,cur=LANG) => `<select id="${id}" class="notranslate" translate="no">${LANGS.map(([c,n])=>`<option value="${c}"${c===cur?' selected':''} lang="${c}">${n}</option>`).join('')}</select>`;
+  function setLang(c,{save=true,reload=true}={}){ if(!LANGS.some(x=>x[0]===c)) return; try{ localStorage.setItem('vybz-lang',c); }catch{} if(save&&acctRef&&prof&&prof.lang!==c) saveAcct({lang:c}).catch(()=>{}); if(reload&&c!==LANG) setTimeout(()=>location.reload(),save?350:0); }
   function authBox(why,fn,mode){ let m=document.getElementById('auth');
     if(!m){ m=document.createElement('div'); m.id='auth'; m.className='atc'; m.innerHTML='<div class="atcp aup" role="dialog" aria-modal="true" aria-labelledby="auT" tabindex="-1"></div>'; document.body.appendChild(m);
       m.addEventListener('mousedown',e=>{ if(e.target===m) close(); }); m.addEventListener('click',e=>{ if(e.target.closest('[data-aux]')) close(); const ey=e.target.closest('[data-eye]'); if(ey){ const i=document.getElementById(ey.dataset.eye); i.type=i.type==='password'?'text':'password'; ey.classList.toggle('on',i.type==='text'); } });
@@ -175,6 +179,7 @@ const VYBZ = (() => {
         <div class="field"><label for="auEm">E-mail</label><input id="auEm" type="email" autocomplete="email" required></div>
         ${pwField('auPw','Mot de passe (8 caractères minimum)','new-password')}
         ${pwField('auPw2','Confirme le mot de passe','new-password')}
+        <div class="field"><label for="auLg">Langue du site</label>${langSel('auLg')}</div>
         <label class="nlbox"><input type="checkbox" id="auNl"><span class="nlt"><b>Recevoir la newsletter VYBZ</b><small>Reçois ton mix gratuitement</small></span><i class="nlv" aria-hidden="true"></i></label>
         <button class="btn fill" type="submit" id="auGo">Créer mon compte</button>
         <p class="auerr" id="auErr" role="alert"></p>
@@ -198,7 +203,7 @@ const VYBZ = (() => {
             try{ await SB.signUp(em,pw,{name:fmtFirst(nm)}); }catch(x){ const ms=String(x&&x.message);
               if(/registered|exists/i.test(ms)){ er.innerHTML='Tu as déjà un compte. <button type="button" class="aulink" data-at2>Connecte-toi</button>'; er.querySelector('[data-at2]').onclick=()=>{ tab='login'; draw(); b.querySelector('#auEm').value=em; }; }
               else er.textContent=x&&x.code==='confirm'?"Ton compte est créé : confirme ton adresse e-mail puis connecte-toi.":/password/i.test(ms)?'Ce mot de passe est trop faible.':'Une erreur est survenue, réessaie.'; return; }
-            await initAcct(); await saveAcct({firstName:fmtFirst(nm),lastName:fmtLast(v('#auLn')),email:em,newsletter:b.querySelector('#auNl').checked,createdAt:Date.now()}); acct=prof; notify(); badge();
+            await initAcct(); const lg=b.querySelector('#auLg').value; await saveAcct({firstName:fmtFirst(nm),lastName:fmtLast(v('#auLn')),email:em,newsletter:b.querySelector('#auNl').checked,lang:lg,createdAt:Date.now()}); acct=prof; notify(); badge(); setLang(lg,{save:false});
             close(); toast(`Bienvenue ${esc(fmtFirst(nm))}, ton compte est créé`); if(fn) fn(); sbReload(); return; }
           if(tab==='login'){ if(!pw){ er.textContent='Indique ton mot de passe.'; return; } go.textContent='Connexion…';
             if(!auth){ er.innerHTML='Aucun compte trouvé avec cet e-mail. <button type="button" class="aulink" data-at2>Crée ton compte</button>'; er.querySelector('[data-at2]').onclick=()=>{ tab='signup'; draw(); b.querySelector('#auEm').value=em; }; return; }
@@ -209,7 +214,7 @@ const VYBZ = (() => {
             if(!v('#auFn')){ er.textContent='Indique ton prénom.'; return; } if(pw.length<8){ er.textContent='Le mot de passe doit faire au moins 8 caractères.'; return; } if(pw!==b.querySelector('#auPw2').value){ er.textContent='Les deux mots de passe ne correspondent pas.'; return; }
             go.textContent='Création…'; const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
             const a={email:em,salt,hash:await pwHash(pw,salt),at:Date.now()};
-            await saveAcct({firstName:fmtFirst(v('#auFn')),lastName:fmtLast(v('#auLn')),email:em,newsletter:b.querySelector('#auNl').checked,createdAt:(prof&&prof.createdAt)||Date.now()});
+            const lg=b.querySelector('#auLg').value; await saveAcct({firstName:fmtFirst(v('#auFn')),lastName:fmtLast(v('#auLn')),email:em,newsletter:b.querySelector('#auNl').checked,lang:lg,createdAt:(prof&&prof.createdAt)||Date.now()}); setLang(lg,{save:false});
             await authRef.set(a); auth=a; login(); close(); toast(`Bienvenue ${esc(fmtFirst(v('#auFn')))}, ton compte est créé`); if(fn) fn(); }
         }catch{ er.textContent='Une erreur est survenue, réessaie.'; }
         finally{ go.disabled=false; go.textContent=lbl; } };
@@ -230,6 +235,7 @@ const VYBZ = (() => {
     else { try{ const [ps,as]=await Promise.all([acctRef.get(),authRef.get()]); prof=ps.exists?ps.data():null; auth=as.exists?as.data():null; }catch{}
       acct = prof&&auth&&lsStr('vybz-sess')===uid ? prof : null; }
     if(acct) loadUser(); else { owned.clear(); wishS.clear(); lsSet('vybz-owned',[]); lsSet('vybz-wish',[]); }
+    if(acct&&prof&&prof.lang&&prof.lang!==LANG&&!/admin\.html$/.test(location.pathname)) setLang(prof.lang,{save:false});
     acctDone(); notify(); badge(); }
   if (C) initAcct().catch(()=>acctDone());
   /* Espace ambassadeur : clé dérivée de l'identifiant et du mot de passe (PBKDF2) */
@@ -675,7 +681,7 @@ const VYBZ = (() => {
     const menu=document.getElementById('menu'); if(menu) menu.classList.remove('open');
     if(push) history.pushState({vybz:1},'',u.href);
     curPath=u.pathname; here=u.pathname.split('/').pop()||'index.html';
-    document.title=doc.title;
+    document.title=window.VYBZ_T?window.VYBZ_T(doc.title):doc.title;
     document.querySelectorAll('head style[data-pg]').forEach(x=>x.remove()); doc.querySelectorAll('head style[data-pg]').forEach(x=>document.head.appendChild(document.importNode(x,true)));
     const om=document.querySelector('main'), im=document.importNode(nm,true); om.replaceWith(im); applyMods();
     document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===here));
@@ -861,5 +867,5 @@ const VYBZ = (() => {
   }
   document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',boot) : boot();
 
-  return {invoicePdf, saveInvoice, lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, modV, get role(){return ROLE}, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
+  return {LANGS, LANG, langSel, setLang, invoicePdf, saveInvoice, lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, modV, get role(){return ROLE}, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
 })();

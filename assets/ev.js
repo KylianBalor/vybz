@@ -30,14 +30,14 @@ window.EV = (() => {
     };
   }
   const dt = iso => new Date(iso + 'T12:00');
-  const fmtD = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => { if (!isD(iso)) return ''; const r = dt(iso).toLocaleDateString('fr-FR', o); return o.weekday ? r.charAt(0).toUpperCase() + r.slice(1) : r; };
+  const fmtD = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => { if (!isD(iso)) return ''; const r = dt(iso).toLocaleDateString(window.VYBZ_LANG||'fr', o); return o.weekday ? r.charAt(0).toUpperCase() + r.slice(1) : r; };
   const fmtLong = iso => fmtD(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   function range(dates) {
     if (!dates.length) return 'Dates à venir';
     if (dates.length === 1) return fmtD(dates[0], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const a = dt(dates[0]), b = dt(dates[dates.length - 1]);
     const consecutive = dates.every((x, i) => !i || (dt(x) - dt(dates[i - 1])) === 864e5);
-    if (consecutive && a.getMonth() === b.getMonth()) return `${a.getDate()}${dates.length === 2 ? ' et ' : ' au '}${b.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    if (consecutive && a.getMonth() === b.getMonth()) return `${a.getDate()}${dates.length === 2 ? ' et ' : ' au '}${b.toLocaleDateString(window.VYBZ_LANG||'fr', { day: 'numeric', month: 'long', year: 'numeric' })}`;
     return dates.map(x => fmtD(x, { day: 'numeric', month: 'short' })).join(', ') + ' ' + b.getFullYear();
   }
   const fmtH = t => t ? t.replace(':', 'h') : '';

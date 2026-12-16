@@ -2,12 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script src="assets/lang.js?v=20261216e"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon compte | VYBZ</title>
 <meta name="claude:search" content="Espace client de VYBZ : connexion, historique des achats avec téléchargement des fichiers achetés, et formulaire de profil. Fond sombre, cartes de commande, accents violets.">
-<link href="assets/fonts.css?v=20261216d" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216d">
+<link href="assets/fonts.css?v=20261216e" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216e">
 <style data-pg>
 /* Espace Custom Mix */
 .cmx{border:1px solid rgba(146,114,232,.3);border-radius:28px;padding:clamp(18px,2.6vw,28px);background:linear-gradient(180deg,#18204a,#121833);margin-bottom:18px}
@@ -208,8 +209,8 @@
 </div></section>
 <section class="band" style="padding-top:48px"><div class="wrap" id="root"><p class="muted">Connexion en cours...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261216d"></script>
-<script src="assets/app.js?v=20261216d"></script>
+<script src="assets/sb.js?v=20261216e"></script>
+<script src="assets/app.js?v=20261216e"></script>
 <script>
 {
 
@@ -219,7 +220,7 @@ const gone=sl=>{const p=VYBZ.bySlug(sl);return VYBZ.fromDb&&(!p||p.status==='hid
 const GONE='<span class="gtag" title="Ce mix n\'est plus vendu sur la boutique. Tu gardes tes fichiers.">Retiré de la boutique</span>';
 const fmtPh=v=>{let d=String(v||'').replace(/^\s*(\+|00)\s*33\s*0?/,'0').replace(/\D/g,'');if(/^33/.test(d))d='0'+d.slice(2);return d.slice(0,10).replace(/(\d{2})(?=\d)/g,'$1 ')};
 document.addEventListener('input',e=>{if(e.target.id!=='ph')return;const el=e.target,end=el.selectionStart===el.value.length;el.value=fmtPh(el.value);if(end)el.selectionStart=el.selectionEnd=el.value.length});
-const fmt=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const fmt=d=>new Date(d).toLocaleDateString(window.VYBZ_LANG||'fr',{day:'numeric',month:'long',year:'numeric'});
 function rlk(){const el=document.getElementById('rlk');if(!el)return;const R=VYBZ.role||{};const h=[R.admin?['admin.html','Espace admin']:0,R.amb?['ambassadeur.html','Espace ambassadeur']:0,R.partner?['partenaire.html','Espace partenaire']:0].filter(Boolean).map(([u,l])=>`<a class="slk" href="${u}"><i aria-hidden="true">${l.split(' ')[1][0].toUpperCase()}</i>${l}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`).join('');const H=h?'<small>Mes espaces</small>'+h:'';if(el.innerHTML!==H)el.innerHTML=H}
 function shell(){root.innerHTML=`<div class="acc"><nav class="side" role="tablist"><button role="tab" data-tab="mix" aria-selected="${tab==='mix'}">Mes mix<span class="tb">${VYBZ.owned.size}</span></button><button role="tab" data-tab="souhaits" aria-selected="${tab==='souhaits'}">Liste de souhaits<span class="tb">${VYBZ.wish.list().length}</span></button><button role="tab" data-tab="custom" aria-selected="${tab==='custom'}" data-mod="cmix">Custom Mix${CM.length?`<span class="tb">${CM.length}</span>`:''}</button><button role="tab" data-tab="billets" aria-selected="${tab==='billets'}" data-mod="events">Mes billets${TK.length?`<span class="tb">${TK.length}</span>`:''}</button><button role="tab" data-tab="formations" aria-selected="${tab==='formations'}" data-mod="learn">Ebooks &amp; formations${LB.length?`<span class="tb">${LB.length}</span>`:''}</button><button role="tab" data-tab="achats" aria-selected="${tab==='achats'}">Mes commandes</button><button role="tab" data-tab="profil" aria-selected="${tab==='profil'}">Mon profil</button><div class="sfx"><div id="rlk"></div><div class="sbt"><a class="sbk" href="boutique.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Boutique</a><button type="button" id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Déconnexion</button></div></div></nav><div id="pane"></div></div>`;
   root.querySelector('.side').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;history.replaceState(null,'','#'+tab);shell();draw();try{rlk()}catch{}};root.querySelector('#logout').onclick=()=>VYBZ.logout();VYBZ.applyMods&&VYBZ.applyMods();setTimeout(()=>{try{rlk()}catch{}},0)}
@@ -367,15 +368,16 @@ function draw(){const pane=document.getElementById('pane');if(!pane)return;
       <div class="row2"><div class="field"><label for="fn">Prénom</label><input id="fn" autocomplete="given-name"></div><div class="field"><label for="ln">Nom</label><input id="ln" autocomplete="family-name"></div></div>
       <div class="field"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email"></div>
       <div class="field"><label for="ph">Téléphone</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="14" placeholder="06 12 34 56 78"></div>
+      <div class="field"><label for="lg">Langue du site</label>${VYBZ.langSel('lg')}</div>
       <label class="nlbox" style="margin-bottom:18px"><input type="checkbox" id="nl"><span class="nlt"><b>Recevoir la newsletter VYBZ</b><small>Reçois ton mix gratuitement</small></span><i class="nlv" aria-hidden="true"></i></label>
       <label class="nlbox coachb" style="margin-bottom:18px"><input type="checkbox" id="coach"><span class="nlt"><b>Je suis coach</b><small>Reçois un code promo VYBZ sur tes billets d'événements</small></span></label>
       <button class="btn fill" type="submit">Enregistrer</button><div class="ok" id="pok" role="status"></div></form>`;
     db.doc('data/users/'+uid+'/profile').get().then(s=>{const d=s.exists?s.data():{};const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||''};
-      set('fn',d.firstName||(me&&me.name||'').split(' ')[0]);set('ln',d.lastName);set('em',d.email||(me&&me.email));set('ph',fmtPh(d.phone||''));const nl=document.getElementById('nl');if(nl)nl.checked=!!d.newsletter;const co=document.getElementById('coach');if(co)co.checked=!!d.coach}).catch(()=>{});
+      set('fn',d.firstName||(me&&me.name||'').split(' ')[0]);set('ln',d.lastName);set('em',d.email||(me&&me.email));set('ph',fmtPh(d.phone||''));const nl=document.getElementById('nl');if(nl)nl.checked=!!d.newsletter;const co=document.getElementById('coach');if(co)co.checked=!!d.coach;const lg=document.getElementById('lg');if(lg&&d.lang)lg.value=d.lang}).catch(()=>{});
     VYBZ.fmtInputs(document.getElementById('pf'),{'#fn':VYBZ.fmtFirst,'#ln':VYBZ.fmtLast,'#em':VYBZ.fmtMail});
     document.getElementById('pf').addEventListener('submit',async e=>{e.preventDefault();const v0=id=>document.getElementById(id).value.trim().slice(0,120),F={fn:VYBZ.fmtFirst,ln:VYBZ.fmtLast,em:VYBZ.fmtMail},v=id=>F[id]?F[id](v0(id)).trim():v0(id);const ok=document.getElementById('pok');
       const em=v('em');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ok.textContent='Adresse e-mail invalide.';return}
-      try{await db.doc('data/users/'+uid+'/profile').set({firstName:v('fn'),lastName:v('ln'),email:em,phone:fmtPh(v('ph')),newsletter:document.getElementById('nl').checked,coach:document.getElementById('coach').checked});if(em)await VYBZ.setAuthEmail(em);ok.textContent='Informations enregistrées.'}
+      try{await db.doc('data/users/'+uid+'/profile').set({firstName:v('fn'),lastName:v('ln'),email:em,phone:fmtPh(v('ph')),newsletter:document.getElementById('nl').checked,coach:document.getElementById('coach').checked,lang:document.getElementById('lg').value});VYBZ.setLang(document.getElementById('lg').value,{save:false});if(em)await VYBZ.setAuthEmail(em);ok.textContent='Informations enregistrées.'}
       catch{ok.textContent="L'enregistrement a échoué."}});
   }}
 function loadFiles(){const need=[...new Set(orders.flatMap(o=>o.items.map(i=>i.slug)))].filter(s=>files[s]===undefined);

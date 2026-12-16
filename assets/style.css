@@ -1,3 +1,5 @@
+html.i18n-wait body{visibility:hidden}
+[style*="left:-9999px"]{left:0!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
 /* VOICE: énergique, salle de sport la nuit, son qui cogne, mais propre et premium.
    IDEA: une pochette de mix / un écran de platine : égaliseur vivant, pistes, BPM.
    PICTURE: le danseur VYBZ dans un cadre violet, barres d'égaliseur qui pulsent.

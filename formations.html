@@ -2,12 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script src="assets/lang.js?v=20261216e"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ebooks &amp; formations | VYBZ</title>
 <meta name="claude:search" content="Page Ebooks et formations VYBZ : ebooks payants par niveau (1, 2, 3) sur la création de mix, formations avec date, lieu et niveau, achat et lecture dans l'espace membre.">
-<link href="assets/fonts.css?v=20261216d" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261216d">
+<link href="assets/fonts.css?v=20261216e" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216e">
 <style data-pg>
 /* Ebooks & formations : page refaite de zéro le 2026-12-15 (classes lx…). Couvertures .lcv : assets/style.css. */
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -215,8 +216,8 @@ html.has-dock .lxbar{bottom:96px}
 <main>
 <div id="lr"></div>
 </main>
-<script src="assets/sb.js?v=20261216d"></script>
-<script src="assets/app.js?v=20261216d"></script>
+<script src="assets/sb.js?v=20261216e"></script>
+<script src="assets/app.js?v=20261216e"></script>
 <script>
 (()=>{const root=document.getElementById('lr'),esc=VYBZ.esc,eur=VYBZ.eur;
 let LE=null,db=null,uid=null,L=[],S={},OWN=new Set(),live=true,cur=null,n=1,CODE='',CT='',PP=[],AG=false,EX=false,PM=false,CC={},obs=null,unL=()=>{};
@@ -237,11 +238,11 @@ const isOld=x=>x.kind==='formation'&&(LE.past(x)||x.status==='done');
 const stOf=x=>{const fo=x.kind==='formation';return !fo&&OWN.has(x.id)?'own':isOld(x)||x.status==='done'?'done':x.status==='soon'?'soon':fo&&LE.left(x,S)<=0?'full':'buy'};
 const D0=x=>x.dates[0]?new Date(x.dates[0].date+'T12:00'):null,D1=x=>x.dates.length>1?new Date(x.dates[x.dates.length-1].date+'T12:00'):null;
 const cut=s=>String(s).replace('.','');
-const wk=d=>cut(d.toLocaleDateString('fr-FR',{weekday:'short'})),mon=d=>cut(d.toLocaleDateString('fr-FR',{month:'short'}));
-const dS=(d,y)=>d.toLocaleDateString('fr-FR',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
+const wk=d=>cut(d.toLocaleDateString(window.VYBZ_LANG||'fr',{weekday:'short'})),mon=d=>cut(d.toLocaleDateString(window.VYBZ_LANG||'fr',{month:'short'}));
+const dS=(d,y)=>d.toLocaleDateString(window.VYBZ_LANG||'fr',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
 const sameM=(a,b)=>a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear();
 const rngS=x=>{const a=D0(x),b=D1(x);return !a?'À venir':!b?dS(a,1):sameM(a,b)?`${a.getDate()} → ${dS(b,1)}`:`${dS(a)} → ${dS(b,1)}`};
-const rngL=x=>{const a=D0(x),b=D1(x);return !a?'Dates à venir':!b?LE.fmtD(x.dates[0].date):sameM(a,b)?`${a.getDate()} → ${b.getDate()} ${b.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}`:LE.range(x)};
+const rngL=x=>{const a=D0(x),b=D1(x);return !a?'Dates à venir':!b?LE.fmtD(x.dates[0].date):sameM(a,b)?`${a.getDate()} → ${b.getDate()} ${b.toLocaleDateString(window.VYBZ_LANG||'fr',{month:'long',year:'numeric'})}`:LE.range(x)};
 const where=x=>x.format==='online'?'En ligne':[x.place,x.city].filter(Boolean).join(' · ')||'Lieu à venir';
 const hh=t=>esc(String(t).replace(/^0/,'').replace(':','h').replace(/h00$/,'h'));
 const hrs=d=>d.start?hh(d.start)+(d.end?' → '+hh(d.end):''):'Horaires à venir';

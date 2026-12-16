@@ -41,7 +41,7 @@
   async function sold(db){const m={};if(!db)return m;try{const s=await db.collection('learnsales').get();s.docs.forEach(d=>{const f=d.data()&&d.data().f;if(f&&typeof f==='object')for(const k in f)m[k]=(m[k]||0)+(+f[k]||0)})}catch{}return m}
   const left=(x,S)=>x.capacity?Math.max(0,x.capacity-(S[x.id]||0)):99;
   const past=x=>x.kind==='formation'&&x.dates.length&&x.dates[x.dates.length-1].date<new Date().toISOString().slice(0,10);
-  const fmtD=(d,o)=>{const x=new Date(d+'T12:00');if(isNaN(x))return d;const s=x.toLocaleDateString('fr-FR',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)};
+  const fmtD=(d,o)=>{const x=new Date(d+'T12:00');if(isNaN(x))return d;const s=x.toLocaleDateString(window.VYBZ_LANG||'fr',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)};
   const range=x=>!x.dates.length?'Dates à venir':x.dates.length===1?fmtD(x.dates[0].date):fmtD(x.dates[0].date,{day:'numeric',month:'long'})+' → '+fmtD(x.dates[x.dates.length-1].date,{day:'numeric',month:'long',year:'numeric'});
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const okImg=u=>/^(https:\/\/|\/_blob\/|assets\/)/.test(u||'');
