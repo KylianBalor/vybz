@@ -273,8 +273,6 @@ const VYBZ = (() => {
   const cHash = s => { let h=5381; for(const ch of String(s)) h=((h*33)^ch.charCodeAt(0))>>>0; return h.toString(36); };
   const eur = n => n.toFixed(2).replace('.',',')+' €';
   const esc = s => String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  /* petite version floue (≈1 Ko) affichée tout de suite, en attendant la vraie pochette */
-  const lqUrl = p => p.img && /^[0-9a-f]{32}~mv2\.\w+$/.test(p.img) ? `${W}${p.img}/v1/fill/w_24,h_24,al_c,q_40,blur_2/${p.slug}.jpg` : '';
   const imgUrl = (p,w=600) => !p.img ? '' : /^(https:\/\/|\/_blob\/)/.test(p.img) ? p.img : /^[0-9a-f]{32}~mv2\.\w+$/.test(p.img) ? `${W}${p.img}/v1/fill/w_${w},h_${w},al_c,q_85/${p.slug}.jpg` : '';
   const short = p => p.name.replace(/ ?- ?SUMMER MIX/,'').replace('FINAL ','');
 
@@ -283,10 +281,13 @@ const VYBZ = (() => {
   const PAL = [['#9272E8','#17213C','#DFD3FB'],['#17213C','#9272E8','#DFD3FB'],['#DFD3FB','#9272E8','#17213C'],['#2a2350','#DFD3FB','#9272E8'],['#17213C','#111118','#b9a6f5']];
   const cvar = p => { if(Number.isFinite(+p.i)) return ((+p.i%5)+5)%5; let h=0; for(const ch of String(p.slug)) h=(h*31+ch.charCodeAt(0))>>>0; return h%5; };
   const ccol = p => { const v=cvar(p); return [...PAL[v],v]; };
-  const cover = (p,w) => { const [k1,k2,k3,v]=ccol(p); return `<div class="cover cv${v}${p.type==='Final'?' isfin':''}" style="--c1:${esc(k1)};--c2:${esc(k2)};--c3:${esc(k3)};--ct:${lum(k1)>.45?'#17213C':'#fff'};--ln:${lum(k1)>.45?'rgba(23,33,60,.13)':'rgba(255,255,255,.07)'};--n:${Math.max(4,...short(p).split(/\s+/).map(x=>x.length))}">
+  /* Pochettes sans clignotement : tant que la photo charge, on montre un fond uni (pas le vinyle dessiné, qui serait remplacé d'un coup), puis un seul fondu.
+     Une photo déjà vue dans la session s'affiche directement, sans fondu. */
+  const IMGS = new Set(); try{ JSON.parse(sessionStorage.getItem('vybz-img')||'[]').forEach(x=>IMGS.add(x)); }catch{}
+  const imgOk = im => { im.classList.add('ld'); const u=im.getAttribute('src'); if(u&&!IMGS.has(u)){ IMGS.add(u); try{ sessionStorage.setItem('vybz-img',JSON.stringify([...IMGS].slice(-300))); }catch{} } };
+  const cover = (p,w) => { const [k1,k2,k3,v]=ccol(p), u=imgUrl(p,w), seen=u&&IMGS.has(u); return `<div class="cover cv${v}${p.type==='Final'?' isfin':''}${u?' wi':''}" style="--c1:${esc(k1)};--c2:${esc(k2)};--c3:${esc(k3)};--ct:${lum(k1)>.45?'#17213C':'#fff'};--ln:${lum(k1)>.45?'rgba(23,33,60,.13)':'rgba(255,255,255,.07)'};--n:${Math.max(4,...short(p).split(/\s+/).map(x=>x.length))}">
     <div class="art"><em>VYBZ${p.type==='Final'?(p.info&&p.info.bpm?' · '+esc(p.info.bpm)+' BPM':''):p.col?' · '+esc(p.col):''}</em><b>${p.type==='Final'?'<small class="fl">FINAL</small>':''}${esc(short(p))}</b></div>
-    ${lqUrl(p)?`<i class="lq" aria-hidden="true" style="background-image:url('${esc(lqUrl(p))}')"></i>`:''}
-    ${imgUrl(p,w)?`<img src="${esc(imgUrl(p,w))}" alt="Pochette ${esc(p.name)}" loading="lazy" decoding="async" onload="this.classList.add('ld')" onerror="this.remove()">`:''}
+    ${u?`<img src="${esc(u)}" alt="Pochette ${esc(p.name)}"${seen?' class="ld nf"':' loading="lazy"'} decoding="async" onload="VYBZ.imgOk(this)" onerror="this.parentNode.classList.remove('wi');this.remove()">`:''}
     ${p.rib?`<span class="ribbon">${esc(p.rib)}</span>`:''}${owned.has(p.slug)?'<span class="bought"><i aria-hidden="true">✓</i>ACHETÉ</span>':''}</div>`; };
 
   /* Styles musicaux d'un mix : tags + champ « style » de l'admin */
@@ -898,5 +899,5 @@ const VYBZ = (() => {
   }
   document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',boot) : boot();
 
-  return {LANGS, LANG, langSel, setLang, invoicePdf, saveInvoice, lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, modV, get role(){return ROLE}, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
+  return {imgOk, LANGS, LANG, langSel, setLang, invoicePdf, saveInvoice, lib, TKUSED, upTxt, cmixPrice, areaPrice, AREAS, inArea, get MODS(){return MODS}, modOn, modV, get role(){return ROLE}, applyMods, upFile, dlFile, normFile, fmtSize, CMIX, ENERGY, relISO, isSale, fmtWhen, nowS, packsPausedBy, live0, priceHtml, applySales, fmtFirst, fmtLast, fmtMail, fmtInputs, get acct(){return acct}, get hasAuth(){return !!auth}, acctP, needAcct, authBox, saveAcct, setAuthEmail, logout, styles, owned, wish, heart, confirmBox, coverBlob, tagMp3, player, pui, trackOf, go, fmtT, okPk, onLeave:leave, get P(){return P}, get PROMOS(){return PROMOS}, PACKS_SEED, normPromo, ambKey, cHash, packInfo, packWidget, live, eligible, dbP, userP, today, list, ready, normalize, SEED, get fromDb(){return fromDb}, bySlug, eur, esc, cover, card, cart, toast, imgUrl, W, badge};
 })();
