@@ -63,6 +63,7 @@ p{margin:0}
 .cover .art{position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,var(--c2) 0 22%,transparent 23%),repeating-radial-gradient(circle at 70% 25%,transparent 0 18px,var(--ln,rgba(255,255,255,.06)) 19px 20px),var(--c1)}
 .cover .art b{position:absolute;left:16px;bottom:14px;font:italic 900 clamp(24px,3vw,34px)/.9 Poppins;color:#fff;letter-spacing:-.04em;text-transform:uppercase;max-width:85%}
 .cover .art em{position:absolute;left:16px;top:14px;font:700 11px Montserrat;color:#fff;opacity:.8;font-style:normal}
+.cover .lq{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(10px);transform:scale(1.15);opacity:.9}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:transform .5s,opacity .3s}
 /* la pochette apparaît en fondu une fois chargée (plus d'image qui se dessine par morceaux) */
 .cover img.ld{opacity:1}
@@ -576,3 +577,6 @@ html::-webkit-scrollbar-thumb{background:rgba(146,114,232,.6);border:3px solid #
 .lcvi small{display:block;font:500 4.3cqw/1.3 Poppins,sans-serif;opacity:.78;margin-top:2.6cqw}
 .lcv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
 .lcv.k-formation{border-radius:6%/4.5%}.lcv.k-formation .lcvi{padding-left:9cqw}
+
+/* Titres avec un mot en dégradé (texte découpé dans le fond) : de la marge en bas et à droite pour que les jambages (p, q, g, y) et l'italique ne soient jamais coupés */
+:is(h1,h2,h3,h4) em{padding-bottom:.18em;padding-right:.1em;margin-right:-.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

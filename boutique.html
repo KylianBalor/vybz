@@ -3,13 +3,13 @@
 <head>
 <link rel="preconnect" href="https://static.wixstatic.com">
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218k"></script>
+<script src="assets/lang.js?v=20261218l"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boutique VYBZ</title>
 <meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection, énergie et style, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
-<link href="assets/fonts.css?v=20261218k" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218k">
+<link href="assets/fonts.css?v=20261218l" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261218l">
 <style data-pg>
 
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -52,9 +52,12 @@
 .rpv .cover{border-radius:26px}.rpv .cover .ribbon,.rpv .cover:not(.isfin) .art em{display:none}
 .rp .cover img,.rp .cover .art::before{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .rp:hover .cover img{transform:scale(1.06)}.rp:hover .cover .art::before{transform:rotate(25deg)}
-.rpm{position:absolute;z-index:3;left:12px;top:12px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#d9ccff 0,#9272E8 calc(var(--m)*1%),rgba(223,211,251,.2) 0);box-shadow:0 10px 22px -8px rgba(0,0,0,.75);pointer-events:none}
-.rpm::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(11,14,32,.94)}
-.rpm b{position:relative;font:900 16px/1 Poppins;letter-spacing:-.03em;color:#fff}.rpm b i{font:800 9px Montserrat;font-style:normal;color:var(--lav);margin-left:1px;vertical-align:4px}
+.rpm{position:absolute;z-index:3;left:12px;top:12px;display:flex;align-items:baseline;gap:6px;padding:8px 12px 11px;border-radius:14px;background:rgba(11,14,32,.6);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(223,211,251,.22);box-shadow:0 12px 26px -10px rgba(0,0,0,.7);pointer-events:none}
+.rpm b{font:900 18px/1 Poppins;letter-spacing:-.03em;color:#fff}
+.rpm b i{font:800 11px Montserrat;font-style:normal;color:var(--lav);margin-left:2px}
+.rpm small{font:700 10px/1 Montserrat;letter-spacing:.1em;text-transform:uppercase;color:rgba(223,211,251,.8)}
+.rpm u{position:absolute;left:12px;right:12px;bottom:5px;height:3px;border-radius:3px;background:rgba(223,211,251,.16);overflow:hidden}
+.rpm u::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--m)*1%);border-radius:inherit;background:linear-gradient(90deg,#9272E8,#DFD3FB);box-shadow:0 0 8px rgba(223,211,251,.6)}
 .rp .wish{left:auto;right:12px;top:12px}
 .rp .cplay{right:12px;bottom:12px;width:46px;height:46px;border:0;background:linear-gradient(140deg,#b7a0f8,#9272E8 45%,#6f4bdc);box-shadow:0 12px 26px -10px rgba(146,114,232,.95)}
 .rp .cplay,.rp .wish{transition:opacity .4s ease,transform .4s cubic-bezier(.22,.7,.2,1),background .25s,color .25s}
@@ -193,7 +196,7 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
 .shop .grid .card .add{margin:12px 0 0}
 @media (max-width:900px){.filters{padding:20px}.bar{border-radius:24px}}
 @media (max-width:760px){.shop .grid .card .meta h3{font-size:15px}.bar{padding:6px}}
-@media (max-width:600px){.reco{padding:22px 14px 24px;border-radius:28px;margin-left:-6px;margin-right:-6px}.rgrid{gap:24px 12px}.rpv,.rpv .cover{border-radius:18px}.rpm{left:8px;top:8px;width:42px;height:42px}.rpm::before{inset:3px}.rpm b{font-size:13px}.rpm b i{font-size:8px;vertical-align:3px}.rp .wish{right:8px;top:8px}.rp .cplay{right:8px;bottom:8px;width:40px;height:40px}.rpy{margin-top:12px;font-size:11px;gap:6px;align-items:flex-start;min-height:2.6em}.rpy svg{width:12px;height:12px;margin-top:1px}.rpy span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.rp h3{font-size:15px}.rp>small{font-size:12px;margin-top:6px}.rpr{font-size:18px}.rsub{font-size:14px}.rtl span{font-size:12px;padding:8px 12px}}
+@media (max-width:600px){.reco{padding:22px 14px 24px;border-radius:28px;margin-left:-6px;margin-right:-6px}.rgrid{gap:24px 12px}.rpv,.rpv .cover{border-radius:18px}.rpm{left:8px;top:8px;padding:6px 9px 9px;gap:4px;border-radius:11px}.rpm b{font-size:14px}.rpm b i{font-size:9px}.rpm small{display:none}.rpm u{left:9px;right:9px;bottom:4px}.rp .wish{right:8px;top:8px}.rp .cplay{right:8px;bottom:8px;width:40px;height:40px}.rpy{margin-top:12px;font-size:11px;gap:6px;align-items:flex-start;min-height:2.6em}.rpy svg{width:12px;height:12px;margin-top:1px}.rpy span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.rp h3{font-size:15px}.rp>small{font-size:12px;margin-top:6px}.rpr{font-size:18px}.rsub{font-size:14px}.rtl span{font-size:12px;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -220,7 +223,7 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="q" placeholder="Rechercher un mix…"></label>
       <label><span style="position:absolute;left:-9999px">Trier par</span>
-      <span class="selw"><select class="sort" id="sort"><option value="r">Recommandé</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="n">Nom A à Z</option><option value="na">Non achetés d'abord</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></label>
+      <span class="selw"><select class="sort" id="sort"><option value="d">Dernière sortie</option><option value="r">Recommandé pour toi</option><option value="na">Non achetés d'abord</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></label>
       <button class="btn ghost ftoggle" id="ft" type="button" aria-expanded="false">Filtres</button>
     </div>
     <p class="count" id="count" hidden></p>
@@ -239,13 +242,13 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
   </section>
 </div></section>
 </main>
-<script src="assets/sb.js?v=20261218k"></script>
-<script src="assets/app.js?v=20261218k"></script>
+<script src="assets/sb.js?v=20261218l"></script>
+<script src="assets/app.js?v=20261218l"></script>
 <script>
 {
 
 const {card}=VYBZ;
-const st={t:new Set(),c:new Set(),g:new Set(),e:new Set(),pm:18,q:'',s:'r'};let pg=1;const PER=20;
+const st={t:new Set(),c:new Set(),g:new Set(),e:new Set(),pm:18,q:'',s:'d'};let pg=1;const PER=20;
 const uniq=f=>[...new Set(VYBZ.list().flatMap(f).filter(Boolean))];
 function opts(id,arr,set,key){const el=document.getElementById(id);
   el.innerHTML=arr.map(v=>`<label class="opt"><input type="checkbox" value="${VYBZ.esc(v)}" ${set.has(v)?'checked':''}> ${VYBZ.esc(v)} <small style="margin-left:auto">${VYBZ.list().filter(p=>key(p).includes(v)).length}</small></label>`).join('');
@@ -281,9 +284,8 @@ function shw(){const el=document.getElementById('shw');if(!el)return;const L=VYB
   el.innerHTML='<div class="shwi">'+Array.from({length:C},(_,c)=>'<div class="shwc">'+Array.from({length:R},(_,r)=>VYBZ.cover(L[n>=C*R?r*C+c:(c+sd*r)%n],500)).join('')+'</div>').join('')+'</div>'}
 function draw(){try{shc();shw()}catch{}
   let l=VYBZ.list().filter(p=>(!st.t.size||st.t.has(p.type))&&(!st.c.size||st.c.has(p.col))&&(!st.e.size||st.e.has(p.info.energy))&&(!st.g.size||VYBZ.styles(p).some(t=>st.g.has(t)))&&p.price<=st.pm&&(!st.q||(p.name+' '+p.col+' '+p.type+' '+p.tags.join(' ')).toLowerCase().includes(st.q)));
-  if(st.s==='pa')l=[...l].sort((a,b)=>a.price-b.price||a.i-b.i);
-  if(st.s==='pd')l=[...l].sort((a,b)=>b.price-a.price||a.i-b.i);
-  if(st.s==='n')l=[...l].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  if(st.s==='d')l=[...l].sort((a,b)=>a.i-b.i);
+  if(st.s==='r'){const sc=tasteScore();l=[...l].sort((a,b)=>sc(b)-sc(a)||a.i-b.i)}
   if(st.s==='na')l=[...l].sort((a,b)=>VYBZ.owned.has(a.slug)-VYBZ.owned.has(b.slug)||a.i-b.i);
   const pages=Math.max(1,Math.ceil(l.length/PER));pg=Math.min(pg,pages);const from=(pg-1)*PER,view=l.slice(from,from+PER);
   document.getElementById('count').textContent=l.length+' article'+(l.length>1?'s':'');
@@ -298,12 +300,21 @@ function draw(){try{shc();shw()}catch{}
 /* Après un filtre ou un changement de page, on remonte sur la première rangée de mix si elle est sortie de l'écran */
 function up(force){const g=document.getElementById('grid'),t=g.getBoundingClientRect().top;if(force||t<96)scrollTo({top:Math.max(0,t+scrollY-110),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 document.getElementById('pager').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;pg=+b.dataset.pg;draw();up(true)};
+/* « Dernière sortie » = ordre de la boutique (le plus récent en premier, comme les dernières sorties de l'accueil) */
+/* Tri « Recommandé pour toi » : même calcul de goûts que « Sélectionné pour toi » (achats, souhaits, panier) ; mix achetés en dernier */
+function tasteScore(){const own=VYBZ.owned,wl=VYBZ.wish.list(),ct=Object.keys(VYBZ.cart.get());
+  const hist=[...[...own].map(s=>[s,3]),...wl.map(s=>[s,2]),...ct.map(s=>[s,1.5])].map(([s,w])=>[VYBZ.bySlug(s),w]).filter(x=>x[0]);
+  const W={st:{},ty:{},co:{}};let bs=0,bw=0;
+  for(const [p,w] of hist){VYBZ.styles(p).forEach(x=>W.st[x]=(W.st[x]||0)+w);W.ty[p.type]=(W.ty[p.type]||0)+w;if(p.col)W.co[p.col]=(W.co[p.col]||0)+w;if(+p.info.bpm){bs+=p.info.bpm*w;bw+=w}}
+  const bpm=bw?bs/bw:0;
+  return p=>{if(own.has(p.slug))return -1e6;let sc=0;VYBZ.styles(p).forEach(x=>sc+=(W.st[x]||0)*1.2);if(p.col)sc+=(W.co[p.col]||0)*1.6;sc+=W.ty[p.type]||0;
+    if(bpm&&+p.info.bpm){const d=Math.abs(p.info.bpm-bpm);if(d<=8)sc+=2.5-d*.25}if(p.ext)sc+=.3;return sc}}
 /* Sélectionné pour toi : on apprend les goûts à partir des achats, de la liste de souhaits et du panier (styles, type, collection, BPM), puis on note chaque mix */
 const SPK='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>';
 const rpAdd=p=>{const o=VYBZ.owned.has(p.slug),c=VYBZ.cart.has(p.slug);return o?'<span class="rpa own">✓ <span>Acheté</span></span>':`<button type="button" class="rpa${c?' in':''}" data-add="${VYBZ.esc(p.slug)}" aria-label="${c?VYBZ.esc(p.name)+' est dans ton panier, voir le panier':'Ajouter '+VYBZ.esc(p.name)+' au panier'}">${c?'✓ <span>Au panier</span>':'+ <span>Ajouter</span>'}</button>`};
 function rp(p,why,m){const e=VYBZ.esc,[k,v]=why;
   return `<article class="rp"><div class="rpw"><a class="rpv" href="produit.html#${e(p.slug)}" tabindex="-1" aria-hidden="true">${VYBZ.cover(p,500)}</a>
-      ${m?`<span class="rpm" style="--m:${m}" title="${m} % : proche de tes goûts"><b>${m}<i>%</i></b></span>`:''}${VYBZ.heart(p)}
+      ${m?`<span class="rpm" style="--m:${m}" title="${m} % : proche de tes goûts"><b>${m}<i>%</i></b><small>pour toi</small><u></u></span>`:''}${VYBZ.heart(p)}
       ${p.ext?`<button type="button" class="cplay" data-play="${e(p.slug)}" data-n="${e(p.name)}" aria-label="Écouter l'extrait de ${e(p.name)}"><svg class="i-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>`:''}</div>
     <p class="rpy">${SPK}<span>${e(k)}${v?` : <b>${e(v)}</b>`:''}</span></p>
     <h3><a href="produit.html#${e(p.slug)}">${e(p.name)}</a></h3><small>${e([p.type,p.col].filter(Boolean).join(' · '))}</small>

@@ -273,6 +273,8 @@ const VYBZ = (() => {
   const cHash = s => { let h=5381; for(const ch of String(s)) h=((h*33)^ch.charCodeAt(0))>>>0; return h.toString(36); };
   const eur = n => n.toFixed(2).replace('.',',')+' €';
   const esc = s => String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  /* petite version floue (≈1 Ko) affichée tout de suite, en attendant la vraie pochette */
+  const lqUrl = p => p.img && /^[0-9a-f]{32}~mv2\.\w+$/.test(p.img) ? `${W}${p.img}/v1/fill/w_24,h_24,al_c,q_40,blur_2/${p.slug}.jpg` : '';
   const imgUrl = (p,w=600) => !p.img ? '' : /^(https:\/\/|\/_blob\/)/.test(p.img) ? p.img : /^[0-9a-f]{32}~mv2\.\w+$/.test(p.img) ? `${W}${p.img}/v1/fill/w_${w},h_${w},al_c,q_85/${p.slug}.jpg` : '';
   const short = p => p.name.replace(/ ?- ?SUMMER MIX/,'').replace('FINAL ','');
 
@@ -283,6 +285,7 @@ const VYBZ = (() => {
   const ccol = p => { const v=cvar(p); return [...PAL[v],v]; };
   const cover = (p,w) => { const [k1,k2,k3,v]=ccol(p); return `<div class="cover cv${v}${p.type==='Final'?' isfin':''}" style="--c1:${esc(k1)};--c2:${esc(k2)};--c3:${esc(k3)};--ct:${lum(k1)>.45?'#17213C':'#fff'};--ln:${lum(k1)>.45?'rgba(23,33,60,.13)':'rgba(255,255,255,.07)'};--n:${Math.max(4,...short(p).split(/\s+/).map(x=>x.length))}">
     <div class="art"><em>VYBZ${p.type==='Final'?(p.info&&p.info.bpm?' · '+esc(p.info.bpm)+' BPM':''):p.col?' · '+esc(p.col):''}</em><b>${p.type==='Final'?'<small class="fl">FINAL</small>':''}${esc(short(p))}</b></div>
+    ${lqUrl(p)?`<i class="lq" aria-hidden="true" style="background-image:url('${esc(lqUrl(p))}')"></i>`:''}
     ${imgUrl(p,w)?`<img src="${esc(imgUrl(p,w))}" alt="Pochette ${esc(p.name)}" loading="lazy" decoding="async" onload="this.classList.add('ld')" onerror="this.remove()">`:''}
     ${p.rib?`<span class="ribbon">${esc(p.rib)}</span>`:''}${owned.has(p.slug)?'<span class="bought"><i aria-hidden="true">✓</i>ACHETÉ</span>':''}</div>`; };
 

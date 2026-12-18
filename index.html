@@ -3,13 +3,13 @@
 <head>
 <link rel="preconnect" href="https://static.wixstatic.com">
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218k"></script>
+<script src="assets/lang.js?v=20261218l"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VYBZ Studio</title>
 <meta name="claude:search" content="Site de VYBZ, studio de mix musicaux pour le fitness et le freestyle : dernières sorties, mix personnalisés, newsletter. Look sombre et énergique, violet et lavande, typographie Poppins massive, égaliseur animé.">
-<link href="assets/fonts.css?v=20261218k" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218k">
+<link href="assets/fonts.css?v=20261218l" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261218l">
 <style data-pg>
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:clamp(30px,4vw,56px) 0 clamp(36px,4.5vw,60px)}
@@ -153,7 +153,7 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 .pchip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(11,15,29,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(223,211,251,.22);font:700 13px Montserrat;color:#e7e2fb;white-space:nowrap}
 .pchip b{font:900 16px Poppins;color:#fff}.pchip i{width:8px;height:8px;border-radius:50%;background:#8ef0b8;box-shadow:0 0 0 4px rgba(142,240,184,.2)}
 .pchip.c1{top:9%;left:7%}.pchip.c2{top:22%;right:7%}.pchip.c3{bottom:9%;left:50%;transform:translateX(-50%)}
-.brand h2{font-size:clamp(34px,4.6vw,58px);line-height:1}.brand h2 em{display:block;font-style:italic;background:linear-gradient(90deg,#9272E8,#DFD3FB);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.brand h2{font-size:clamp(34px,4.6vw,58px);line-height:1}.brand h2 em{display:block;margin-bottom:-.18em;font-style:italic;background:linear-gradient(90deg,#9272E8,#DFD3FB);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .brand .lead{margin:20px 0 24px}
 .pillars{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
 .pillars li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,transform .2s}
@@ -245,8 +245,10 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 .bp.b3{grid-column:span 4}
 .bp.b2{grid-column:span 7;justify-content:flex-start}
 /* tuile 1 : tampon */
-.bst{position:absolute;z-index:0;right:14px;top:14px;width:min(128px,48%);aspect-ratio:1;transition:transform .9s cubic-bezier(.22,.7,.2,1)}
-.bp.b1:hover .bst{transform:rotate(6deg)}
+/* badge centré en haut de la carte, dans le flux : la carte s'agrandit au besoin, il ne passe jamais sous le titre */
+.bst{position:relative;z-index:0;flex:none;align-self:center;width:min(140px,72%);aspect-ratio:1;margin:0 auto;transition:transform .9s cubic-bezier(.22,.7,.2,1)}
+.bp.b1 .bst{margin-bottom:auto}.bp.b1 .bst+h3{margin-top:18px}
+.bp.b1:hover .bst{transform:rotate(8deg)}
 /* tuile 3 : table de mixage */
 .bfd{position:absolute;z-index:0;left:clamp(20px,2vw,28px);right:clamp(20px,2vw,28px);top:clamp(20px,2vw,26px);height:42%;display:flex;justify-content:space-between;align-items:stretch;gap:6px}
 .bfd i{position:relative;flex:1;max-width:34px;border-radius:999px;background:linear-gradient(180deg,rgba(223,211,251,.1),rgba(223,211,251,.04));border:1px solid rgba(223,211,251,.1)}
@@ -268,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 @keyframes bpk{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
 .bcx{position:absolute;z-index:1;left:0;right:0;bottom:0;height:40px;padding:0 clamp(20px,2vw,28px);align-items:center;border-top:1px solid rgba(223,211,251,.09);display:flex;justify-content:space-between;font:700 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:rgba(223,211,251,.5)}
 @media (max-width:960px){.bhd{grid-template-columns:1fr}.bhd .btn{justify-self:start;margin-top:8px}.bgrid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(230px,auto)}.bph{grid-column:1/-1;grid-row:auto;min-height:300px}.bp.b1,.bp.b3{grid-column:span 3}.bp.b2{grid-column:1/-1}}
-@media (max-width:560px){.bgrid{gap:12px;grid-auto-rows:minmax(210px,auto)}.bph,.bp{border-radius:26px}.bph{min-height:250px}.bp.b1,.bp.b3{grid-column:1/-1}.bp.b1{min-height:200px}.bst{width:116px}.bp.b2{min-height:264px}.bcv{height:calc(58% - 40px)}.bfd{height:38%}.btags span{font-size:10.5px;padding:8px 12px}}
+@media (max-width:560px){.bgrid{gap:12px;grid-auto-rows:minmax(210px,auto)}.bph,.bp{border-radius:26px}.bph{min-height:250px}.bp.b1,.bp.b3{grid-column:1/-1}.bp.b1{min-height:200px}.bst{position:absolute;width:116px;right:14px;top:14px;margin:0}.bp.b1 .bst+h3{margin-top:0}.bp.b2{min-height:264px}.bcv{height:calc(58% - 40px)}.bfd{height:38%}.btags span{font-size:10.5px;padding:8px 12px}}
 @media (hover:none){.bp:hover{transform:none}}
 </style>
 </head>
@@ -380,7 +382,7 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
       <div class="bph"><div class="rings" aria-hidden="true"></div><img src="https://static.wixstatic.com/media/6c73aa_36908be40d1442a4aaccdbcf8b22b9ad~mv2.jpg/v1/fill/w_1200,h_960,al_c,q_85/brand.jpg" alt="Univers VYBZ" loading="lazy" onerror="this.remove()"><span class="word">VYBZ</span>
         <div class="btags" aria-hidden="true"><span>FITNESS</span><span>MUSIC</span><span>GOOD VYBZ</span></div></div>
       <article class="bp b1">
-        <svg class="bst" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="bstt" d="M18.5 80a61.5 61.5 0 0 1 123 0"/><path id="bstb" d="M18.5 80a61.5 61.5 0 0 0 123 0"/></defs><circle cx="80" cy="80" r="78" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><circle cx="80" cy="80" r="45" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="2 5"/><g font-family="Montserrat,sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.4" fill="#fff" dominant-baseline="central" text-anchor="middle"><text><textPath href="#bstt" startOffset="50%">PENSÉ PAR DES COACHS</textPath></text><text><textPath href="#bstb" startOffset="50%">TESTÉ EN COURS</textPath></text><text x="18.5" y="80" font-size="9">✦</text><text x="141.5" y="80" font-size="9">✦</text></g><circle cx="80" cy="80" r="30" fill="#fff"/><path d="M67 81l9 9 18-19" fill="none" stroke="#6a4bd8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="bst" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="bstt" d="M18.5 80a61.5 61.5 0 0 1 123 0"/><path id="bstb" d="M18.5 80a61.5 61.5 0 0 0 123 0"/></defs><circle cx="80" cy="80" r="78" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><circle cx="80" cy="80" r="45" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="2 5"/><g font-family="Montserrat,sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.1" fill="#fff" dominant-baseline="central" text-anchor="middle"><text><textPath href="#bstt" startOffset="50%">PENSÉ PAR DES COACHS</textPath></text><text><textPath href="#bstb" startOffset="50%">TESTÉ EN COURS</textPath></text><text x="18.5" y="80" font-size="9">✦</text><text x="141.5" y="80" font-size="9">✦</text></g><circle cx="80" cy="80" r="30" fill="#fff"/><path d="M67 81l9 9 18-19" fill="none" stroke="#6a4bd8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>Par des coachs</h3><p>Chaque mix est testé en cours avant sa sortie.</p></article>
       <article class="bp b3">
         <div class="bfd" aria-hidden="true"><i style="--p:46%;--q:70%"></i><i style="--p:72%;--q:52%"></i><i style="--p:58%;--q:84%"></i><i style="--p:88%;--q:64%"></i><i style="--p:64%;--q:90%"></i><i style="--p:40%;--q:58%"></i><i style="--p:78%;--q:46%"></i></div>
@@ -458,8 +460,8 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 </section>
 </main>
 
-<script src="assets/sb.js?v=20261218k"></script>
-<script src="assets/app.js?v=20261218k"></script>
+<script src="assets/sb.js?v=20261218l"></script>
+<script src="assets/app.js?v=20261218l"></script>
 <script>
 {
 
