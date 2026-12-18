@@ -96,7 +96,7 @@ p{margin:0}
 /* MARQUEE */
 .marq{position:relative;background:var(--v);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.2deg);margin:0 -6vw}
 .marq>div{position:relative;height:1.1em;font:italic 900 clamp(26px,3.4vw,42px)/1.1 Poppins;letter-spacing:-.02em}
-.marq span{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:48px;padding-right:48px;will-change:transform}
+.marq span{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:48px;padding-right:48px;will-change:transform;backface-visibility:hidden}
 .marq span::after{content:"✦";color:var(--navy);font-style:normal;font-size:.8em}
 
 /* FOOTER */
