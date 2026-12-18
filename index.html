@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218c"></script>
+<script src="assets/lang.js?v=20261218d"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VYBZ Studio</title>
 <meta name="claude:search" content="Site de VYBZ, studio de mix musicaux pour le fitness et le freestyle : dernières sorties, mix personnalisés, newsletter. Look sombre et énergique, violet et lavande, typographie Poppins massive, égaliseur animé.">
-<link href="assets/fonts.css?v=20261218c" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218c">
+<link href="assets/fonts.css?v=20261218d" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261218d">
 <style data-pg>
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:clamp(30px,4vw,56px) 0 clamp(36px,4.5vw,60px)}
@@ -217,7 +217,7 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 /* Marque (3e version, 2026-12-15 soir) : grille de tuiles illustrées */
 .brand .wrap{display:block}
 .bhd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:end;margin-bottom:clamp(24px,3vw,38px)}
-.bhd h2{margin:0;font-size:clamp(32px,4.4vw,56px)}.brand .bhd h2 em{display:inline}
+.bhd h2{margin:0;font-size:clamp(32px,4.4vw,56px)}.brand .bhd h2 em{display:inline;padding:0 .1em .18em .05em;margin-left:-.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bhd .lead{margin:14px 0 0;max-width:62ch}
 .bhd .btn{align-self:end;white-space:nowrap}
 .bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(252px,auto);gap:16px}
@@ -453,8 +453,8 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 </section>
 </main>
 
-<script src="assets/sb.js?v=20261218c"></script>
-<script src="assets/app.js?v=20261218c"></script>
+<script src="assets/sb.js?v=20261218d"></script>
+<script src="assets/app.js?v=20261218d"></script>
 <script>
 {
 
@@ -485,8 +485,9 @@ const end=()=>{if(sx===null)return;sx=null;if(!drag)return;const c=rail.children
 car.addEventListener('pointerup',end);car.addEventListener('pointercancel',end);
 car.addEventListener('click',e=>{if(Math.abs(dx)>8){e.preventDefault();e.stopPropagation();dx=0}},true);
 
-const words=['MUSIC','FITNESS','FREESTYLE','MIX','ÉNERGIE','RYTHME'];
-document.getElementById('marq').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join('');
+/* Bandeau défilant : deux groupes identiques, on décale d'un groupe exactement (-50 %) pour une boucle sans saut */
+const words=['MUSIQUE','FITNESS','FREESTYLE','MIX','ÉNERGIE','RYTHME'],grp=`<div class="mqg">${[...words,...words].map(w=>`<span>${w}</span>`).join('')}</div>`;
+document.getElementById('marq').innerHTML=grp+grp;
 
 /* Lecteur de l'accueil : automatiquement le dernier mix dont l'extrait a été envoyé. Le son passe par le lecteur du site : il continue sur les autres pages. */
 const g=id=>document.getElementById(id),stage=g('stage'),halo=stage.querySelector('.halo');

@@ -94,9 +94,13 @@ p{margin:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px)}
 
 /* MARQUEE */
-.marq{background:var(--v);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.2deg);margin:0 -2vw}
-.marq div{display:inline-flex;gap:48px;animation:slide 26s linear infinite;font:italic 900 clamp(26px,3.4vw,42px)/1 Poppins;letter-spacing:-.02em}
-.marq span::after{content:"✦";margin-left:48px;color:var(--navy);font-style:normal}
+.marq{position:relative;background:var(--v);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.2deg);margin:0 -6vw;contain:paint}
+.marq>div{display:flex;width:max-content;animation:mqs 32s linear infinite;will-change:transform;font:italic 900 clamp(26px,3.4vw,42px)/1.1 Poppins;letter-spacing:-.02em}
+.marq .mqg{display:flex;flex:none;align-items:center;gap:48px;padding-right:48px}
+.marq span{display:inline-flex;align-items:center;gap:48px;padding-right:.06em}
+.marq span::after{content:"✦";color:var(--navy);font-style:normal;font-size:.8em}
+@keyframes mqs{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.marq>div{animation-duration:90s}}
 
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:64px 0 28px;margin-top:clamp(40px,5vw,72px)}
