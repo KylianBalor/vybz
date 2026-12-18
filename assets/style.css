@@ -94,8 +94,8 @@ p{margin:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px)}
 
 /* MARQUEE */
-.marq{position:relative;background:var(--v);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.2deg);margin:0 -6vw;contain:paint}
-.marq>div{display:flex;width:max-content;animation:mqs 32s linear infinite;will-change:transform;font:italic 900 clamp(26px,3.4vw,42px)/1.1 Poppins;letter-spacing:-.02em}
+.marq{position:relative;background:var(--v);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.2deg);margin:0 -6vw}
+.marq>div{display:flex;width:max-content;animation:mqs 46s linear infinite;font:italic 900 clamp(26px,3.4vw,42px)/1.1 Poppins;letter-spacing:-.02em}
 .marq .mqg{display:flex;flex:none;align-items:center;gap:48px;padding-right:48px}
 .marq span{display:inline-flex;align-items:center;gap:48px;padding-right:.06em}
 .marq span::after{content:"✦";color:var(--navy);font-style:normal;font-size:.8em}
