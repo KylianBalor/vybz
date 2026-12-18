@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<link rel="preconnect" href="https://static.wixstatic.com">
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218j"></script>
+<script src="assets/lang.js?v=20261218k"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boutique VYBZ</title>
 <meta name="claude:search" content="Boutique de VYBZ : tous les mix fitness et freestyle, finaux et packs. On filtre par type, collection, énergie et style, on recherche et on ajoute au panier. Fond sombre, cartes de pochettes violettes.">
-<link href="assets/fonts.css?v=20261218j" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218j">
+<link href="assets/fonts.css?v=20261218k" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261218k">
 <style data-pg>
 
 .wide{max-width:none;padding-left:clamp(16px,2.6vw,40px);padding-right:clamp(16px,2.6vw,40px)}
@@ -205,7 +206,7 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
     <div class="shc" id="shc"></div></div>
   <div class="pkw" id="pkw" hidden><div class="pkwh"><span class="pkwi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><div><b>Moins cher en pack</b><small id="pknote">Remise automatique dans ton panier, hors finaux.</small></div></div><div class="packs" id="packs"></div></div>
 </div></div></section>
-<section class="band" style="padding-top:32px"><div class="wrap wide"><div class="shop">
+<section class="band" style="padding-top:32px;padding-bottom:0"><div class="wrap wide"><div class="shop">
   <aside class="filters" id="filters" aria-label="Filtres"><div class="fhd"><b>Filtres</b><button class="frs" id="reset" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Réinitialiser</button></div>
     <div class="fsec" data-k="t"><h4>Type d'article</h4><div class="fb"><div id="fType"></div></div></div>
     <div class="fsec" data-k="c"><h4>Collection</h4><div class="fb"><div id="fCol"></div></div></div>
@@ -238,8 +239,8 @@ select.sort{min-height:52px;border-radius:999px;border:1px solid var(--line);bac
   </section>
 </div></section>
 </main>
-<script src="assets/sb.js?v=20261218j"></script>
-<script src="assets/app.js?v=20261218j"></script>
+<script src="assets/sb.js?v=20261218k"></script>
+<script src="assets/app.js?v=20261218k"></script>
 <script>
 {
 
@@ -287,7 +288,7 @@ function draw(){try{shc();shw()}catch{}
   const pages=Math.max(1,Math.ceil(l.length/PER));pg=Math.min(pg,pages);const from=(pg-1)*PER,view=l.slice(from,from+PER);
   document.getElementById('count').textContent=l.length+' article'+(l.length>1?'s':'');
   {const on=!!(st.t.size||st.c.size||st.e.size||st.g.size||st.q||st.pm<+document.getElementById('pm').max);const rb=document.getElementById('reset');rb.classList.toggle('show',on);rb.tabIndex=on?0:-1;rb.setAttribute('aria-hidden',on?'false':'true')}
-  document.getElementById('grid').innerHTML=l.length?view.map(card).join(''):'<div class="empty" style="grid-column:1/-1">Aucun mix ne correspond. Essaie un autre filtre.</div>';
+  {const G=document.getElementById('grid'),h=l.length?view.map((p,i)=>i<8?card(p).replace('loading="lazy"','loading="eager" fetchpriority="high"'):card(p)).join(''):'<div class="empty" style="grid-column:1/-1">Aucun mix ne correspond. Essaie un autre filtre.</div>';if(G._h!==h){G._h=h;G.innerHTML=h}}
   const nums=[];for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-pg)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…');
   const ch=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   document.getElementById('pager').innerHTML=pages>1?`<button type="button" data-pg="${pg-1}" ${pg<=1?'disabled':''} aria-label="Page précédente">${ch('M15 18l-6-6 6-6')}</button>${nums.map(n=>n==='…'?'<span class="gap">…</span>':`<button type="button" data-pg="${n}" ${n===pg?'aria-current="page"':''}>${n}</button>`).join('')}<button type="button" data-pg="${pg+1}" ${pg>=pages?'disabled':''} aria-label="Page suivante">${ch('M9 6l6 6-6 6')}</button>`:'';
@@ -308,8 +309,8 @@ function rp(p,why,m){const e=VYBZ.esc,[k,v]=why;
     <h3><a href="produit.html#${e(p.slug)}">${e(p.name)}</a></h3><small>${e([p.type,p.col].filter(Boolean).join(' · '))}</small>
     <div class="rpf">${VYBZ.priceHtml(p,'rpr')}${p.info.soon?'':rpAdd(p)}</div></article>`}
 window.addEventListener('vybz-cart',()=>document.querySelectorAll('#rgrid .rpa[data-add]').forEach(b=>{const p=VYBZ.bySlug(b.dataset.add);if(!p)return;const t=document.createElement('div');t.innerHTML=rpAdd(p);if(t.firstChild.className!==b.className)b.replaceWith(t.firstChild)}));
-function recoFallback(){const L=VYBZ.list().filter(p=>p.status!=='hidden'&&p.type!=='Final').slice(0,4);const r=document.getElementById('reco');r.hidden=!L.length;
-  document.getElementById('recoS').textContent='Nos dernières sorties.';document.getElementById('taste').innerHTML='';document.getElementById('rgrid').innerHTML=L.map(p=>rp(p,['Dernière sortie',''],0)).join('')}
+function recoFallback(){const L=VYBZ.list().filter(p=>p.status!=='hidden'&&p.type!=='Final'&&!VYBZ.owned.has(p.slug)).slice(0,4);const r=document.getElementById('reco');r.hidden=!L.length;
+  document.getElementById('recoS').textContent='Nos dernières sorties.';document.getElementById('taste').innerHTML='';{const G=document.getElementById('rgrid'),h=L.map(p=>rp(p,['Dernière sortie',''],0)).join('');if(G._h!==h){G._h=h;G.innerHTML=h}}}
 function reco(){const L=VYBZ.list().filter(p=>p.status==='on'&&!p.info.soon),own=VYBZ.owned,wl=VYBZ.wish.list(),ct=Object.keys(VYBZ.cart.get());
   const hist=[...[...own].map(s=>[s,3]),...wl.map(s=>[s,2]),...ct.map(s=>[s,1.5])].map(([s,w])=>[VYBZ.bySlug(s),w]).filter(x=>x[0]);
   const W={st:{},ty:{},co:{}};let bs=0,bw=0;
@@ -325,16 +326,18 @@ function reco(){const L=VYBZ.list().filter(p=>p.status==='on'&&!p.info.soon),own
     const mx=Math.max(1,...out.map(x=>x.sc)),pick=[],used={},cols={};
     while(pick.length<4&&out.length){out.forEach(x=>x.adj=x.sc*Math.pow(.72,cols[x.p.col||'-']||0));out.sort((a,b)=>b.adj-a.adj||a.p.i-b.p.i);const x=out.shift();cols[x.p.col||'-']=(cols[x.p.col||'-']||0)+1;
       const w=x.r.find(r=>(used[r[1]+r[2]]||0)<2)||x.r[0]||[0,'Nouveauté',''];used[w[1]+w[2]]=(used[w[1]+w[2]]||0)+1;pick.push({p:x.p,why:[w[1],w[2]],m:Math.max(52,Math.min(98,Math.round(50+x.adj/mx*48)))})}
+    /* jamais de mix déjà acheté ; s'il manque des mix, on complète avec les dernières sorties non achetées */
+    for(const p of L)if(pick.length<4&&p.type!=='Final'&&!own.has(p.slug)&&!pick.some(x=>x.p.slug===p.slug))pick.push({p,why:['Dernière sortie',''],m:0});
     out=pick;
     const top=Object.entries(W.st).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]),tc=Object.entries(W.co).sort((a,b)=>b[1]-a[1])[0];
     document.getElementById('taste').innerHTML=top.length||tc?`<small>Tes goûts</small><div class="rtl">${top.map((x,k)=>`<span${k?'':' class="t1"'}>${VYBZ.esc(x)}</span>`).join('')}${tc?`<span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>${VYBZ.esc(tc[0])}</span>`:''}</div>`:'';
     document.getElementById('recoS').textContent='Une sélection faite à partir de tes achats, de ta liste de souhaits et de ton panier.';}
-  else{out=L.filter(p=>p.type!=='Final').slice(0,4).map(p=>({p,why:['Dernière sortie',''],m:0}));
+  else{out=L.filter(p=>p.type!=='Final'&&!own.has(p.slug)).slice(0,4).map(p=>({p,why:['Dernière sortie',''],m:0}));
     document.getElementById('taste').innerHTML='<p class="rtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>Ajoute des mix à ta <b>liste de souhaits</b> ou à ton panier : la sélection s\'adaptera à tes goûts.</span></p>';
     document.getElementById('recoS').textContent='Nos dernières sorties, en attendant de mieux connaître tes goûts.';}
   if(!out.length)return recoFallback();
   document.getElementById('reco').hidden=false;
-  document.getElementById('rgrid').innerHTML=out.map(x=>rp(x.p,x.why,x.m)).join('');
+  {const G=document.getElementById('rgrid'),h=out.map(x=>rp(x.p,x.why,x.m)).join('');if(G._h!==h){G._h=h;G.innerHTML=h}}
 }
 {const m=location.hash.match(/^#style=(.+)$/);if(m)st.g.add(decodeURIComponent(m[1]))}
 {const m=location.hash.match(/^#energie=(.+)$/);if(m)st.e.add(decodeURIComponent(m[1]))}
