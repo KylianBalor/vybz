@@ -9,9 +9,15 @@
   const SB_KEY = 'sb_publishable_R36LlHpiz0CHIHrBCEDjYQ_HnB2tYJo';
   const BUCKET = 'assets';
   const here = (document.currentScript && document.currentScript.src) || location.href;
+  /* Lien reçu par e-mail (mot de passe oublié) : jetons dans l'adresse. On les garde puis on les retire de l'adresse tout de suite. */
+  const H0 = /access_token=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+  if (!H0 && /error_code=/.test(location.hash)) { try { sessionStorage.setItem('vybz-recov-err', '1'); history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
+  if (H0) { try { if (H0.get('type') === 'recovery') sessionStorage.setItem('vybz-recov', '1'); } catch (e) {} try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   let clientP = null;
   const client = () => clientP || (clientP = new Promise((ok, ko) => {
-    const done = () => { try { ok(window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'vybz-sb' } })); } catch (e) { ko(e); } };
+    const done = async () => { try { const c = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'vybz-sb', detectSessionInUrl: false } });
+      if (H0 && H0.get('access_token') && H0.get('refresh_token')) { try { await c.auth.setSession({ access_token: H0.get('access_token'), refresh_token: H0.get('refresh_token') }); } catch (e) {} }
+      ok(c); } catch (e) { ko(e); } };
     if (window.supabase && window.supabase.createClient) return done();
     const s = document.createElement('script'); s.src = new URL('supabase.js', here).href; s.onload = done; s.onerror = () => { clientP = null; ko(new Error('supabase')); };
     document.head.appendChild(s);
@@ -95,7 +101,7 @@
     signUp: async (email, password, meta) => { const sb = await client(); const { data, error } = await sb.auth.signUp({ email, password, options: { data: meta || {} } }); if (error) throw error;
       if (!data.session) throw Object.assign(new Error('confirm'), { code: 'confirm' }); adminP = null; kickAll(); return data.user; },
     signOut: async () => { const sb = await client(); try { await sb.auth.signOut(); } catch (e) {} try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} adminP = null; kickAll(); },
-    reset: async email => { const sb = await client(); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/compte.html#mdp' }); if (error) throw error; },
+    reset: async email => { const sb = await client(); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/compte.html' }); if (error) throw error; },
     newPassword: async password => { const sb = await client(); const { error } = await sb.auth.updateUser({ password }); if (error) throw error; },
     onRecovery: async fn => { const sb = await client(); sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn(); }); },
     /* Version des règles de la base (supabase/schema.sql). 0 = base plus ancienne que cette fonction ; null = inconnu (réseau). */

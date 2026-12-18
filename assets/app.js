@@ -157,6 +157,20 @@ const VYBZ = (() => {
   const LANGS = window.VYBZ_LANGS || [['fr','Français']]; const LANG = window.VYBZ_LANG || 'fr';
   const langSel = (id,cur=LANG) => `<select id="${id}" class="notranslate" translate="no">${LANGS.map(([c,n])=>`<option value="${c}"${c===cur?' selected':''} lang="${c}">${n}</option>`).join('')}</select>`;
   function setLang(c,{save=true,reload=true}={}){ if(!LANGS.some(x=>x[0]===c)) return; try{ localStorage.setItem('vybz-lang',c); }catch{} if(save&&acctRef&&prof&&prof.lang!==c) saveAcct({lang:c}).catch(()=>{}); if(reload&&c!==LANG) setTimeout(()=>location.reload(),save?350:0); }
+  /* Mot de passe oublié : e-mail Supabase avec un lien ; au retour (type=recovery), choix du nouveau mot de passe */
+  async function recover(b,tab,er,go,close){ const ok=b.querySelector('#auOk'); er.textContent=''; if(ok) ok.textContent='';
+    if(!SB){ er.textContent='Disponible sur la version en ligne du site.'; return; }
+    const lbl=go.textContent; go.disabled=true;
+    try{
+      if(tab==='forgot'){ const em=b.querySelector('#auEm').value.trim().toLowerCase(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ er.textContent='Adresse e-mail invalide.'; return; }
+        go.textContent='Envoi…';
+        try{ await SB.reset(em); }catch(x){ const ms=String(x&&(x.code||x.message)); er.textContent=/rate|limit|seconds/i.test(ms)?'Trop de demandes : attends quelques minutes avant de réessayer.':"L'e-mail n'a pas pu être envoyé. Réessaie plus tard."; return; }
+        ok.textContent=`C'est envoyé ! Si un compte existe avec ${em}, tu vas recevoir un e-mail avec un lien. Pense à regarder dans tes spams.`; return; }
+      const pw=b.querySelector('#auPw').value; if(pw.length<8){ er.textContent='Le mot de passe doit faire au moins 8 caractères.'; return; } if(pw!==b.querySelector('#auPw2').value){ er.textContent='Les deux mots de passe ne correspondent pas.'; return; }
+      go.textContent='Enregistrement…';
+      try{ await SB.newPassword(pw); }catch(x){ const ms=String(x&&x.message); er.textContent=/different|same/i.test(ms)?"Choisis un mot de passe différent de l'ancien.":/session|expired|missing/i.test(ms)?'Le lien a expiré : refais une demande de mot de passe oublié.':/weak|password/i.test(ms)?'Ce mot de passe est trop faible.':'Une erreur est survenue, réessaie.'; return; }
+      try{ sessionStorage.removeItem('vybz-recov'); }catch{} login(); close(); toast('Ton mot de passe est changé, tu es connecté.');
+    } finally { go.disabled=false; if(go.textContent!==lbl) go.textContent=lbl; } }
   function authBox(why,fn,mode){ let m=document.getElementById('auth');
     if(!m){ m=document.createElement('div'); m.id='auth'; m.className='atc'; m.innerHTML='<div class="atcp aup" role="dialog" aria-modal="true" aria-labelledby="auT" tabindex="-1"></div>'; document.body.appendChild(m);
       m.addEventListener('mousedown',e=>{ if(e.target===m) close(); }); m.addEventListener('click',e=>{ if(e.target.closest('[data-aux]')) close(); const ey=e.target.closest('[data-eye]'); if(ey){ const i=document.getElementById(ey.dataset.eye); i.type=i.type==='password'?'text':'password'; ey.classList.toggle('on',i.type==='text'); } });
@@ -165,12 +179,22 @@ const VYBZ = (() => {
     const b=m.firstChild; let tab=mode||(SB||auth?'login':'signup');
     const draw=()=>{ b.innerHTML=`<button type="button" class="aux" data-aux aria-label="Fermer">✕</button><div class="aus">
       <div class="aulogo" aria-hidden="true">VYBZ</div>
-      <h3 id="auT">${tab==='login'?'Bon retour parmi nous':'Crée ton compte VYBZ'}</h3>${why?`<p class="muted">${esc(why)}</p>`:''}
+      <h3 id="auT">${{login:'Bon retour parmi nous',signup:'Crée ton compte VYBZ',forgot:'Mot de passe oublié',newpw:'Choisis un nouveau mot de passe'}[tab]}</h3>${why&&tab!=='forgot'&&tab!=='newpw'?`<p class="muted">${esc(why)}</p>`:''}
+      ${tab==='forgot'?`<p class="muted">Indique l'adresse e-mail de ton compte : tu vas recevoir un lien pour choisir un nouveau mot de passe.</p><form id="auF" novalidate>
+        <div class="field"><label for="auEm">E-mail</label><input id="auEm" type="email" autocomplete="email" required></div>
+        <button class="btn fill" type="submit" id="auGo">Recevoir le lien</button>
+        <p class="auerr" id="auErr" role="alert"></p><p class="auok" id="auOk" role="status"></p>
+        <p class="ausw"><button type="button" data-at="login">Retour à la connexion</button></p></form>`
+      :tab==='newpw'?`<form id="auF" novalidate>
+        ${pwField('auPw','Nouveau mot de passe (8 caractères minimum)','new-password')}
+        ${pwField('auPw2','Confirme le mot de passe','new-password')}
+        <button class="btn fill" type="submit" id="auGo">Enregistrer</button>
+        <p class="auerr" id="auErr" role="alert"></p></form>`:`
       <div class="autabs" role="tablist"><button type="button" role="tab" data-at="login" aria-selected="${tab==='login'}">Se connecter</button><button type="button" role="tab" data-at="signup" aria-selected="${tab==='signup'}">Créer un compte</button></div>
       ${tab==='login'?`<form id="auF" novalidate>
         <div class="field"><label for="auEm">E-mail</label><input id="auEm" type="email" autocomplete="email" required></div>
         ${pwField('auPw','Mot de passe','current-password')}
-        <a class="aufg" href="contact.html#mdp" data-aux>Mot de passe oublié ?</a>
+        <button type="button" class="aufg" data-at="forgot">Mot de passe oublié ?</button>
         <button class="btn fill" type="submit" id="auGo">Se connecter</button>
         <p class="auerr" id="auErr" role="alert"></p>
         <p class="ausw">Pas encore de compte ? <button type="button" data-at="signup">Inscris-toi</button></p></form>`
@@ -184,12 +208,14 @@ const VYBZ = (() => {
         <button class="btn fill" type="submit" id="auGo">Créer mon compte</button>
         <p class="auerr" id="auErr" role="alert"></p>
         <p class="ausw">Déjà un compte ? <button type="button" data-at="login">Connecte-toi</button></p></form>
-      <ul class="auben"><li>Tes mix achetés, retéléchargeables à vie</li><li>Ta liste de souhaits sur tous tes appareils</li><li>Tes commandes et tes Custom Mix suivis</li></ul>`}</div>`;
-      b.querySelectorAll('[data-at]').forEach(x=>x.onclick=()=>{ const em=b.querySelector('#auEm').value; tab=x.dataset.at; draw(); b.querySelector('#auEm').value=em; });
-      const em0=(auth&&auth.email)||(prof&&prof.email)||''; if(em0) b.querySelector('#auEm').value=em0;
+      <ul class="auben"><li>Tes mix achetés, retéléchargeables à vie</li><li>Ta liste de souhaits sur tous tes appareils</li><li>Tes commandes et tes Custom Mix suivis</li></ul>`}`}</div>`;
+      b.querySelectorAll('[data-at]').forEach(x=>x.onclick=()=>{ const e0=b.querySelector('#auEm'), em=e0?e0.value:''; tab=x.dataset.at; draw(); const e1=b.querySelector('#auEm'); if(e1&&em) e1.value=em; });
+      const em0=(auth&&auth.email)||(prof&&prof.email)||'', emI=b.querySelector('#auEm'); if(em0&&emI) emI.value=em0;
       if(tab==='signup'&&prof){ b.querySelector('#auFn').value=prof.firstName||''; b.querySelector('#auLn').value=prof.lastName||''; }
       fmtInputs(b,{'#auFn':fmtFirst,'#auLn':fmtLast,'#auEm':fmtMail});
-      b.querySelector('#auF').onsubmit=async e=>{ e.preventDefault(); const v=id=>b.querySelector(id).value.trim().slice(0,120), er=b.querySelector('#auErr'), go=b.querySelector('#auGo'), pw=b.querySelector('#auPw').value;
+      b.querySelector('#auF').onsubmit=async e=>{ e.preventDefault(); const er=b.querySelector('#auErr'), go=b.querySelector('#auGo');
+        if(tab==='forgot'||tab==='newpw') return recover(b,tab,er,go,close);
+        const v=id=>b.querySelector(id).value.trim().slice(0,120), pw=b.querySelector('#auPw').value;
         const em=v('#auEm').toLowerCase(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ er.textContent='Adresse e-mail invalide.'; return; }
         if(!acctRef&&!SB){ er.textContent="La connexion fonctionne sur la version en ligne du site."; return; }
         const lbl=go.textContent; go.disabled=true; er.textContent='';
@@ -238,6 +264,8 @@ const VYBZ = (() => {
     if(acct&&prof&&prof.lang&&prof.lang!==LANG&&!/admin\.html$/.test(location.pathname)) setLang(prof.lang,{save:false});
     acctDone(); notify(); badge(); }
   if (C) initAcct().catch(()=>acctDone());
+  acctP.then(()=>{ let r='',x=''; try{ r=sessionStorage.getItem('vybz-recov'); x=sessionStorage.getItem('vybz-recov-err'); sessionStorage.removeItem('vybz-recov-err'); }catch{}
+    if(x&&!r){ toast('Ce lien a expiré ou a déjà servi : refais une demande.'); authBox('',null,'forgot'); return; } if(!r) return; if(SB&&UID) authBox('',null,'newpw'); else try{ sessionStorage.removeItem('vybz-recov'); }catch{} });
   /* Espace ambassadeur : clé dérivée de l'identifiant et du mot de passe (PBKDF2) */
   const ambKey = async (login,pass) => { const e=new TextEncoder(); const k=await crypto.subtle.importKey('raw',e.encode(String(login).trim().toLowerCase()+'\n'+String(pass)),'PBKDF2',false,['deriveBits']);
     const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode('vybz-ambassadeur-v1'),iterations:200000,hash:'SHA-256'},k,256);

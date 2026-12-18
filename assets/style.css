@@ -348,7 +348,7 @@ main:focus{outline:none}
 #auth .pwf{position:relative}#auth .pwf input{padding-right:48px;width:100%}
 #auth .pwe{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center}
 #auth .pwe:hover,#auth .pwe.on{color:var(--lav)}
-#auth .aufg{justify-self:end;font:600 13px Montserrat;color:var(--lav);margin:-4px 0 14px}#auth .aufg:hover{text-decoration:underline}
+#auth .aufg{justify-self:end;border:0;background:none;padding:0;cursor:pointer;font:600 13px Montserrat;color:var(--lav);margin:-4px 0 14px}#auth .auok{margin:8px 0 0;padding:12px 14px;border-radius:14px;background:rgba(126,226,168,.1);border:1px solid rgba(126,226,168,.32);color:#bff5d6;font-size:14px;line-height:1.5}#auth .auok:empty{display:none}#auth .aufg:hover{text-decoration:underline}
 #auth .ausw{text-align:center;color:var(--mute);font-size:14px;margin:10px 0 0}
 #auth .ausw button,#auth .aulink{border:0;background:none;padding:0;color:var(--lav);font:700 14px Montserrat;cursor:pointer;text-decoration:underline}
 #auth .aunl{flex-wrap:wrap}
