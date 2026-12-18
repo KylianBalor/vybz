@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218h"></script>
+<script src="assets/lang.js?v=20261218i"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VYBZ Studio</title>
 <meta name="claude:search" content="Site de VYBZ, studio de mix musicaux pour le fitness et le freestyle : dernières sorties, mix personnalisés, newsletter. Look sombre et énergique, violet et lavande, typographie Poppins massive, égaliseur animé.">
-<link href="assets/fonts.css?v=20261218h" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link href="assets/fonts.css?v=20261218i" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261218i">
 <style data-pg>
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:clamp(30px,4vw,56px) 0 clamp(36px,4.5vw,60px)}
@@ -457,8 +457,8 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 </section>
 </main>
 
-<script src="assets/sb.js?v=20261218h"></script>
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/sb.js?v=20261218i"></script>
+<script src="assets/app.js?v=20261218i"></script>
 <script>
 {
 
@@ -513,8 +513,11 @@ function hero(){const L=VYBZ.list().filter(p=>p.status==='on'&&p.type!=='Final')
   const k=pick.map(p=>[p.slug,p.name,p.img,p.rib,p.ext&&p.ext.chunks&&p.ext.chunks[0],p.ext&&p.ext.peaks&&p.ext.peaks.length].join('|')).join('~');if(k===uiKey)return;uiKey=k;
   const was=L3[cur]&&L3[cur].slug;L3=pick;cur=Math.max(0,L3.findIndex(p=>p.slug===was));show()}
 let bui=[];
-function back(){const d=g('deck'),n=L3.length,o=[1,2].map(j=>n>j?L3[(cur+j)%n]:null);bui.forEach(u=>u.destroy());bui=[];
-  d.innerHTML=o.map((p,j)=>p?`<div class="dk" role="button" tabindex="0" data-k="${j+1}" aria-label="Passer à ${VYBZ.esc(p.name)}"><div class="frame" inert><div class="sart"><div class="scov">${VYBZ.cover(p,700)}</div><div class="sheen"></div>${p.rib?`<span class="sbadge">${VYBZ.esc(p.rib)}</span>`:''}</div><div class="now"></div></div></div>`:'<i aria-hidden="true"></i>').join('');
+/* images décodées avant d'être affichées (sinon la cover clignote quand on remplace les cartes) */
+const ready=(el,ms=500)=>Promise.race([Promise.all([...el.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,ms))]);
+async function back(){const d=g('deck'),n=L3.length,o=[1,2].map(j=>n>j?L3[(cur+j)%n]:null),tmp=document.createElement('div');
+  tmp.innerHTML=o.map((p,j)=>p?`<div class="dk" role="button" tabindex="0" data-k="${j+1}" aria-label="Passer à ${VYBZ.esc(p.name)}"><div class="frame" inert><div class="sart"><div class="scov">${VYBZ.cover(p,900)}</div><div class="sheen"></div>${p.rib?`<span class="sbadge">${VYBZ.esc(p.rib)}</span>`:''}</div><div class="now"></div></div></div>`:'<i aria-hidden="true"></i>').join('');
+  await ready(tmp);bui.forEach(u=>u.destroy());bui=[];d.replaceChildren(...tmp.childNodes);
   d.querySelectorAll('.dk').forEach(x=>{const p=L3[(cur+ +x.dataset.k)%n];bui.push(VYBZ.pui(x.querySelector('.now'),VYBZ.trackOf(p),{title:VYBZ.esc(p.name)}))})}
 function show(noBack){const p=L3[cur],t=VYBZ.trackOf(p);
   g('scov').innerHTML=`<a href="produit.html#${VYBZ.esc(p.slug)}" tabindex="-1" aria-hidden="true">${VYBZ.cover(p,900)}</a>`;
@@ -523,9 +526,10 @@ function show(noBack){const p=L3[cur],t=VYBZ.trackOf(p);
 /* Échange : la carte cliquée passe devant, l'ancienne repart derrière */
 g('deck').addEventListener('click',e=>{const b=e.target.closest('.dk');if(!b||busy)return;swap(b)});
 g('deck').addEventListener('keydown',e=>{const b=e.target.closest('.dk');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busy)swap(b)}});
-function swap(b){
+async function swap(b){busy=true;
+  {const im=b.querySelector('.scov img');if(im){const w=new Image();w.src=im.currentSrc||im.src;await Promise.race([w.decode().catch(()=>{}),new Promise(r=>setTimeout(r,400))])}}
   const j=+b.dataset.k,n=L3.length,fr=stage.querySelector(':scope>.frame:not(.ghost)'),s=VYBZ.player.state(),wasOn=s.playing&&s.track&&L3[cur].ext&&s.track.id===VYBZ.trackOf(L3[cur]).id;
-  if(RM){cur=(cur+j)%n;show();const nt=VYBZ.trackOf(L3[cur]);if(wasOn&&nt)VYBZ.player.play(nt);return}
+  if(RM){busy=false;cur=(cur+j)%n;show();const nt=VYBZ.trackOf(L3[cur]);if(wasOn&&nt)VYBZ.player.play(nt);return}
   const kids=[...g('deck').children],tFrom=getComputedStyle(b).transform,tr=kids.map(x=>getComputedStyle(x).transform);
   /* copie de la carte de devant (canvas recopiés pour garder la forme d'onde) */
   const ghost=fr.cloneNode(true);ghost.classList.add('ghost');ghost.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));ghost.setAttribute('aria-hidden','true');ghost.inert=true;
@@ -544,7 +548,7 @@ function swap(b){
   ghost.animate([{transform:'none',zIndex:3,filter:'brightness(1)'},{transform:mid(back2),zIndex:3,offset:.49},{transform:mid(back2),zIndex:0,offset:.5,filter:'brightness(.92)'},{transform:tTo,zIndex:0,filter:'brightness(.82)'}],{duration:D,easing:E,fill:'forwards'});
   fr.animate([{transform:tFrom,zIndex:0,filter:'brightness(.82)'},{transform:mid(dir),zIndex:0,offset:.49},{transform:mid(dir),zIndex:3,offset:.5,filter:'brightness(.95)'},{transform:'none',zIndex:3,filter:'brightness(1)'}],{duration:D,easing:E});
   halo.animate([{opacity:1},{opacity:.5,offset:.5},{opacity:1}],{duration:D,easing:'ease-in-out'});
-  setTimeout(()=>{back();ghost.remove();stage.classList.remove('swapping');busy=false},D+10)}
+  setTimeout(async()=>{await back();ghost.remove();stage.classList.remove('swapping');busy=false},D+10)}
 VYBZ.ready(hero);
 
 /* Effet de profondeur qui suit la souris (ordinateur seulement) : la cover, le reflet et les cartes du fond se décalent légèrement */
