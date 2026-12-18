@@ -75,7 +75,7 @@ const VYBZ = (() => {
   /* un nouveau jour : les mix dont c'est la date de sortie passent en vente */
   setInterval(()=>{ if(RAWP&&dayP&&(today()!==dayP||P.some(p=>p.info.upcoming&&(p.info.release.length>10?p.info.release:p.info.release+'T00:00')<=nowS()))){ dayP=today(); P=RAWP.map(([i,d])=>normalize(i,d)).sort((a,b)=>a.i-b.i||a.name.localeCompare(b.name,'fr')); notify(); } },30000);
   setInterval(()=>{ const sg=PROMOS.filter(x=>live0(x)).map(x=>x.id).join(','); if(sg!==liveSig){ const first=!liveSig&&!sg; liveSig=sg; if(!first) notify(); } },20000);
-  const notify = () => { try{ applySales(); }catch(e){ console.error(e); } subs.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); try{ badge(); }catch{} };
+  const notify = () => { try{ preShop(); }catch{} try{ applySales(); }catch(e){ console.error(e); } subs.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); try{ badge(); }catch{} };
   /* Promotions : packs, promos automatiques et codes (gérés dans l'espace admin) */
   const PACKS_SEED = [
     {id:'pack-3',name:'Small pack',kind:'auto',type:'pack',packQty:3,packPrice:47.9,scope:'price',scopeValue:'17.9',active:true},
@@ -285,6 +285,13 @@ const VYBZ = (() => {
      Une photo déjà vue dans la session s'affiche directement, sans fondu. */
   const IMGS = new Set(); try{ JSON.parse(sessionStorage.getItem('vybz-img')||'[]').forEach(x=>IMGS.add(x)); }catch{}
   const imgOk = im => { im.classList.add('ld'); const u=im.getAttribute('src'); if(u&&!IMGS.has(u)){ IMGS.add(u); try{ sessionStorage.setItem('vybz-img',JSON.stringify([...IMGS].slice(-300))); }catch{} } };
+  /* Préchargement : les pochettes de la boutique sont chargées en arrière-plan, 4 à la fois, dès que la page est calme (accueil compris).
+     Au survol d'un mix, sa grande pochette (fiche article) est chargée d'avance. Rien si l'économie de données est activée. */
+  const PRE = new Set(); let preQ=[], preN=0, preT=0;
+  const preRun = () => { while(preN<4&&preQ.length){ const u=preQ.shift(), im=new Image(); preN++; im.decoding='async'; im.onload=()=>{ IMGS.add(u); try{ sessionStorage.setItem('vybz-img',JSON.stringify([...IMGS].slice(-300))); }catch{} preN--; preRun(); }; im.onerror=()=>{ preN--; preRun(); }; im.src=u; } };
+  const preload = (u,first) => { if(!u||PRE.has(u)||IMGS.has(u)) return; const c=navigator.connection; if(c&&(c.saveData||/2g/.test(c.effectiveType||''))) return; PRE.add(u); first?preQ.unshift(u):preQ.push(u); preRun(); };
+  const preShop = () => { clearTimeout(preT); preT=setTimeout(()=>{ const go=()=>{ try{ list().filter(p=>p.status==='on').slice(0,24).forEach(p=>preload(imgUrl(p,500))); }catch{} }; window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):go(); },1200); };
+  document.addEventListener('pointerover',e=>{ const a=e.target.closest&&e.target.closest('a[href^="produit.html#"]'); if(!a||a._pre) return; a._pre=1; const p=bySlug(decodeURIComponent(a.getAttribute('href').split('#')[1]||'')); if(p) preload(imgUrl(p,900),true); },{passive:true});
   const cover = (p,w) => { const [k1,k2,k3,v]=ccol(p), u=imgUrl(p,w), seen=u&&IMGS.has(u); return `<div class="cover cv${v}${p.type==='Final'?' isfin':''}${u?' wi':''}" style="--c1:${esc(k1)};--c2:${esc(k2)};--c3:${esc(k3)};--ct:${lum(k1)>.45?'#17213C':'#fff'};--ln:${lum(k1)>.45?'rgba(23,33,60,.13)':'rgba(255,255,255,.07)'};--n:${Math.max(4,...short(p).split(/\s+/).map(x=>x.length))}">
     <div class="art"><em>VYBZ${p.type==='Final'?(p.info&&p.info.bpm?' · '+esc(p.info.bpm)+' BPM':''):p.col?' · '+esc(p.col):''}</em><b>${p.type==='Final'?'<small class="fl">FINAL</small>':''}${esc(short(p))}</b></div>
     ${u?`<img src="${esc(u)}" alt="Pochette ${esc(p.name)}"${seen?' class="ld nf"':' loading="lazy"'} decoding="async" onload="VYBZ.imgOk(this)" onerror="this.parentNode.classList.remove('wi');this.remove()">`:''}
