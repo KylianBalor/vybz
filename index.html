@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218e"></script>
+<script src="assets/lang.js?v=20261218f"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VYBZ Studio</title>
 <meta name="claude:search" content="Site de VYBZ, studio de mix musicaux pour le fitness et le freestyle : dernières sorties, mix personnalisés, newsletter. Look sombre et énergique, violet et lavande, typographie Poppins massive, égaliseur animé.">
-<link href="assets/fonts.css?v=20261218e" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218e">
+<link href="assets/fonts.css?v=20261218f" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261218f">
 <style data-pg>
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:clamp(30px,4vw,56px) 0 clamp(36px,4.5vw,60px)}
@@ -453,8 +453,8 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 </section>
 </main>
 
-<script src="assets/sb.js?v=20261218e"></script>
-<script src="assets/app.js?v=20261218e"></script>
+<script src="assets/sb.js?v=20261218f"></script>
+<script src="assets/app.js?v=20261218f"></script>
 <script>
 {
 
@@ -485,9 +485,18 @@ const end=()=>{if(sx===null)return;sx=null;if(!drag)return;const c=rail.children
 car.addEventListener('pointerup',end);car.addEventListener('pointercancel',end);
 car.addEventListener('click',e=>{if(Math.abs(dx)>8){e.preventDefault();e.stopPropagation();dx=0}},true);
 
-/* Bandeau défilant : deux groupes identiques, on décale d'un groupe exactement (-50 %) pour une boucle sans saut */
-const words=['MUSIQUE','FITNESS','FREESTYLE','MIX','ÉNERGIE','RYTHME'],grp=`<div class="mqg">${[...words,...words].map(w=>`<span>${w}</span>`).join('')}</div>`;
-document.getElementById('marq').innerHTML=grp+grp;
+/* Bandeau défilant : chaque mot avance seul et repasse à droite une fois sorti à gauche (pas de grand calque, fiable sur Safari) */
+(()=>{const mq=document.getElementById('marq'),band=mq.parentNode,words=['MUSIQUE','FITNESS','FREESTYLE','MIX','ÉNERGIE','RYTHME'],
+  sp=matchMedia('(prefers-reduced-motion:reduce)').matches?14:72;let it=[],tail=0,run=false,vis=true,last=0,raf=0;
+const lay=()=>{const W=band.offsetWidth;let x=it.length?Math.min(...it.map(o=>o.x)):0;
+  if(!it.length||it.reduce((a,o)=>a+o.w,0)<W+400){mq.innerHTML='';it=[];let tot=0,i=0;while(tot<W*1.5+800||i%words.length){const e=document.createElement('span');e.textContent=words[i%words.length];mq.appendChild(e);it.push({e,x:0,w:0});tot+=e.offsetWidth||300;i++}}
+  it.forEach(o=>{o.w=o.e.offsetWidth});tail=x;it.forEach(o=>{o.x=tail;tail+=o.w;o.e.style.transform=`translate3d(${o.x}px,0,0)`})};
+const step=t=>{const dt=last?Math.min(.1,(t-last)/1000):0;last=t;const d=sp*dt;tail-=d;
+  for(const o of it){o.x-=d;if(o.x+o.w<0){o.x=tail;tail+=o.w}o.e.style.transform=`translate3d(${o.x}px,0,0)`}raf=requestAnimationFrame(step)};
+const go=()=>{const on=vis&&!document.hidden;if(on&&!run){run=true;last=0;raf=requestAnimationFrame(step)}else if(!on&&run){run=false;cancelAnimationFrame(raf)}};
+lay();new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(band);document.addEventListener('visibilitychange',go);
+let rt;const re=()=>{clearTimeout(rt);rt=setTimeout(lay,120)};addEventListener('resize',re);document.fonts&&document.fonts.ready.then(lay);
+new MutationObserver(re).observe(mq,{characterData:true,subtree:true,childList:false});go()})();
 
 /* Lecteur de l'accueil : automatiquement le dernier mix dont l'extrait a été envoyé. Le son passe par le lecteur du site : il continue sur les autres pages. */
 const g=id=>document.getElementById(id),stage=g('stage'),halo=stage.querySelector('.halo');
