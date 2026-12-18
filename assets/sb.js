@@ -11,12 +11,16 @@
   const here = (document.currentScript && document.currentScript.src) || location.href;
   /* Lien reçu par e-mail (mot de passe oublié) : jetons dans l'adresse. On les garde puis on les retire de l'adresse tout de suite. */
   const H0 = /access_token=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+  /* Lien de l'e-mail au format token_hash (?token_hash=…&type=recovery) : vérifié ici, pas par un simple clic, pour résister aux antivirus et au suivi des liens */
+  const Q0 = new URLSearchParams(location.search), TH = Q0.get('token_hash') ? { token_hash: Q0.get('token_hash'), type: Q0.get('type') || 'recovery' } : null;
+  if (TH) { try { if (TH.type === 'recovery') sessionStorage.setItem('vybz-recov', '1'); Q0.delete('token_hash'); Q0.delete('type'); const q = Q0.toString(); history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {} }
   if (!H0 && /error_code=/.test(location.hash)) { try { sessionStorage.setItem('vybz-recov-err', '1'); history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (H0) { try { if (H0.get('type') === 'recovery') sessionStorage.setItem('vybz-recov', '1'); } catch (e) {} try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   let clientP = null;
   const client = () => clientP || (clientP = new Promise((ok, ko) => {
     const done = async () => { try { const c = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'vybz-sb', detectSessionInUrl: false } });
       if (H0 && H0.get('access_token') && H0.get('refresh_token')) { try { await c.auth.setSession({ access_token: H0.get('access_token'), refresh_token: H0.get('refresh_token') }); } catch (e) {} }
+      if (TH) { try { const { error } = await c.auth.verifyOtp(TH); if (error) throw error; } catch (e) { try { sessionStorage.removeItem('vybz-recov'); sessionStorage.setItem('vybz-recov-err', '1'); } catch (x) {} } }
       ok(c); } catch (e) { ko(e); } };
     if (window.supabase && window.supabase.createClient) return done();
     const s = document.createElement('script'); s.src = new URL('supabase.js', here).href; s.onload = done; s.onerror = () => { clientP = null; ko(new Error('supabase')); };
