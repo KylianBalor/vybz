@@ -94,7 +94,7 @@
     signIn: async (email, password) => { const sb = await client(); const { data, error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; adminP = null; kickAll(); return data.user; },
     signUp: async (email, password, meta) => { const sb = await client(); const { data, error } = await sb.auth.signUp({ email, password, options: { data: meta || {} } }); if (error) throw error;
       if (!data.session) throw Object.assign(new Error('confirm'), { code: 'confirm' }); adminP = null; kickAll(); return data.user; },
-    signOut: async () => { const sb = await client(); await sb.auth.signOut(); adminP = null; kickAll(); },
+    signOut: async () => { const sb = await client(); try { await sb.auth.signOut(); } catch (e) {} try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} adminP = null; kickAll(); },
     reset: async email => { const sb = await client(); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/compte.html#mdp' }); if (error) throw error; },
     newPassword: async password => { const sb = await client(); const { error } = await sb.auth.updateUser({ password }); if (error) throw error; },
     onRecovery: async fn => { const sb = await client(); sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn(); }); },
