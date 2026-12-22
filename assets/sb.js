@@ -107,6 +107,8 @@
     signOut: async () => { const sb = await client(); try { await sb.auth.signOut(); } catch (e) {} try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} adminP = null; kickAll(); },
     reset: async email => { const sb = await client(); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/compte.html' }); if (error) throw error; },
     newPassword: async password => { const sb = await client(); const { error } = await sb.auth.updateUser({ password }); if (error) throw error; },
+    /* Dépôt sans compte (contact, newsletter) : ajout simple, le visiteur ne peut pas relire */
+    post: async (coll, data) => { const sb = await client(); const id = rid(); const { error } = await sb.from('docs').insert({ path: coll + '/' + id, parent: coll, id, data }); if (error) throw error; return id; },
     onRecovery: async fn => { const sb = await client(); sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn(); }); },
     /* Version des règles de la base (supabase/schema.sql). 0 = base plus ancienne que cette fonction ; null = inconnu (réseau). */
     schema: async () => { try { const sb = await client(); const { data, error } = await sb.rpc('schema_version'); if (error) return (error.code === 'PGRST202' || /schema_version|not find|404/i.test(String(error.message || '') + String(error.status || ''))) ? 0 : null; return +data || 0; } catch { return null; } },

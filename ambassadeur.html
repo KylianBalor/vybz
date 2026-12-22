@@ -3,13 +3,14 @@
 <head>
 <link rel="preconnect" href="https://static.wixstatic.com">
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218n"></script>
+<script src="assets/lang.js?v=20261222a"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Espace ambassadeur | VYBZ</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0f1d">
 <meta name="claude:search" content="Espace ambassadeur VYBZ : connexion par identifiant et mot de passe, codes promo personnels et communauté, codes nouvelles sorties, statistiques de ventes, avantages et rôle de l'ambassadeur. Fond sombre, accents violets.">
-<link href="assets/fonts.css?v=20261218n" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218n">
+<link href="assets/fonts.css?v=20261222a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261222a">
 <style data-pg>
 
 .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -77,9 +78,9 @@ h2.sec{font-size:26px;margin:6px 0 16px}
 </div></section>
 <section class="band" style="padding-top:40px"><div class="wrap" id="root"><p class="muted">Chargement...</p></div></section>
 </main>
-<script src="assets/sb.js?v=20261218n"></script>
-<script src="assets/app.js?v=20261218n"></script>
-<script src="assets/dash.js?v=20261218n"></script>
+<script src="assets/sb.js?v=20261222a"></script>
+<script src="assets/app.js?v=20261222a"></script>
+<script src="assets/dash.js?v=20261222a"></script>
 <script>
 {
 
@@ -101,7 +102,7 @@ function gate(msg){$('hi').innerHTML='Team <em>VYBZ</em>';$('who').innerHTML='';
   <div class="field"><label for="pw">Mot de passe</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye">Afficher</button></div></div>
   <p class="err" id="lerr" role="alert">${esc(msg||'')}</p>
   <button class="btn fill" id="lb" style="width:100%">Se connecter</button>
-  <p class="muted" style="margin-top:14px">Tu es ambassadeur ? Connecte-toi simplement avec ton compte VYBZ : ton espace s'ouvre tout seul. Sinon, <a href="contact.html" style="color:var(--lav)">contacte VYBZ</a>.</p>${VYBZ.acct?'':'<button type="button" class="btn ghost" id="lacc" style="width:100%;margin-top:10px">Me connecter avec mon compte VYBZ</button>'}</form></div>`;
+  <p class="muted" style="margin-top:14px">Tu es ambassadeur ? Connecte-toi simplement avec ton compte VYBZ : ton espace s'ouvre tout seul. Sinon, <a href="contact.html" style="color:var(--lav)">contacte VYBZ</a>.</p>${VYBZ.acct?'':'<button type="button" class="btn ghost" id="lacc" style="width:100%;margin-top:10px;padding:10px 16px;white-space:normal;line-height:1.3">Me connecter avec mon compte VYBZ</button>'}</form></div>`;
   const la=$('lacc');if(la)la.onclick=()=>VYBZ.needAcct('Connecte-toi avec le compte auquel VYBZ a donné le rôle d\'ambassadeur.',()=>{});
   $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?'Afficher':'Masquer'};
   $('lf').onsubmit=async e=>{e.preventDefault();const l=$('lg').value.trim(),p=$('pw').value;if(!l||!p)return $('lerr').textContent='Entre ton identifiant et ton mot de passe.';

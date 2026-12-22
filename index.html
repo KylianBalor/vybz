@@ -3,13 +3,16 @@
 <head>
 <link rel="preconnect" href="https://static.wixstatic.com">
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218n"></script>
+<script src="assets/lang.js?v=20261222a"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VYBZ Studio</title>
+<title>VYBZ | Mix fitness et freestyle pour coachs</title>
+<meta name="description" content="Mix fitness, freestyle et finaux pensés par et pour les coachs : sans coupure, prêts à lancer. Boutique, mix sur mesure, événements step et aéro.">
+<link rel="canonical" href="https://www.vybz-studio.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VYBZ"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="VYBZ | Mix fitness et freestyle pour coachs"><meta property="og:description" content="Mix fitness, freestyle et finaux pensés par et pour les coachs : sans coupure, prêts à lancer. Boutique, mix sur mesure, événements step et aéro."><meta property="og:url" content="https://www.vybz-studio.com/"><meta property="og:image" content="https://www.vybz-studio.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0f1d">
 <meta name="claude:search" content="Site de VYBZ, studio de mix musicaux pour le fitness et le freestyle : dernières sorties, mix personnalisés, newsletter. Look sombre et énergique, violet et lavande, typographie Poppins massive, égaliseur animé.">
-<link href="assets/fonts.css?v=20261218n" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218n">
+<link href="assets/fonts.css?v=20261222a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261222a">
 <style data-pg>
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:clamp(30px,4vw,56px) 0 clamp(36px,4.5vw,60px)}
@@ -460,8 +463,8 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 </section>
 </main>
 
-<script src="assets/sb.js?v=20261218n"></script>
-<script src="assets/app.js?v=20261218n"></script>
+<script src="assets/sb.js?v=20261222a"></script>
+<script src="assets/app.js?v=20261222a"></script>
 <script>
 {
 
@@ -501,7 +504,7 @@ const lay=()=>{const W=band.offsetWidth;if(!W)return;let sp=[...mq.children],ws=
     sp=[...mq.children];ws=sp.map(e=>e.offsetWidth);L=ws.reduce((a,b)=>a+b,0);mx=Math.max(...ws)}
   const k=W+'|'+ws.join(',');if(k===sig)return;sig=k;
   const run=an.length?an[0].currentTime||0:0,A=L-mx,T=L/v*1000;an.forEach(x=>x.cancel());let o=0;
-  an=sp.map((e,i)=>{const x=e.animate([{transform:`translate3d(${A}px,0,0)`},{transform:`translate3d(${A-L}px,0,0)`}],{duration:T,iterations:Infinity,easing:'linear',delay:-((A-o)/v*1000)});o+=ws[i];x.currentTime=(x.currentTime||0)+run;return x})};
+  an=sp.map((e,i)=>{const x=e.animate([{transform:`translate3d(${A}px,0,0)`},{transform:`translate3d(${A-L}px,0,0)`}],{duration:T,iterations:Infinity,easing:'linear',delay:-(((A-o)%L+L)%L/v*1000)});o+=ws[i];x.currentTime=(x.currentTime||0)+run;return x})};
 lay();new IntersectionObserver(e=>{an.forEach(x=>e[0].isIntersecting?x.play():x.pause())}).observe(band);
 let rt;const re=()=>{clearTimeout(rt);rt=setTimeout(lay,150)};addEventListener('resize',re);document.fonts&&document.fonts.ready.then(lay);
 new MutationObserver(re).observe(mq,{characterData:true,subtree:true})})();
@@ -576,8 +579,12 @@ VYBZ.dbP.then(db=>{if(!db)return;
     hp.innerHTML=L.map(p=>`<a class="hp" href="ambassadeurs.html#partenaires">${blob(p.logo)?`<img src="${esc(p.logo)}" alt="" loading="lazy">`:`<b>${esc(String(p.name).slice(0,2).toUpperCase())}</b>`}<strong>${esc(p.name)}</strong></a>`).join('');vis()},()=>{})})}
 
 const nf=document.getElementById('nf'),ok=document.getElementById('ok');
-nf.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('mail').value.trim();
-  ok.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Merci ! Ton mix offert arrive dans ta boîte mail.':'Entre une adresse e-mail valide.';ok.classList.toggle('bad',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))});
+nf.addEventListener('submit',async e=>{e.preventDefault();const f=document.getElementById('mail'),v=f.value.trim(),bt=nf.querySelector('[type=submit]'),good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  ok.classList.toggle('bad',!good);if(!good){ok.textContent='Entre une adresse e-mail valide.';return}
+  bt.disabled=true;ok.textContent='Envoi…';
+  try{const S=window.claude&&window.claude.sb;if(!S||!S.post)throw 0;await S.post('newsletter',{email:v.toLowerCase().slice(0,160),at:new Date().toISOString(),lang:VYBZ.LANG||'fr'});f.value='';ok.textContent='Merci ! Ton inscription est enregistrée.'}
+  catch{ok.classList.add('bad');ok.textContent="L'inscription n'a pas pu être enregistrée. Réessaie un peu plus tard."}
+  bt.disabled=false});
 /* Marque : halo qui suit le pointeur sur les tuiles */
 {const bg=document.getElementById('bgrid');if(bg)bg.addEventListener('pointermove',e=>{const t=e.target.closest('.bp');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')})}
 

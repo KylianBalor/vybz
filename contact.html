@@ -3,13 +3,16 @@
 <head>
 <link rel="preconnect" href="https://static.wixstatic.com">
 <meta charset="utf-8">
-<script src="assets/lang.js?v=20261218n"></script>
+<script src="assets/lang.js?v=20261222a"></script>
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact | VYBZ</title>
+<meta name="description" content="Une question sur une commande, un mix, un événement ou un partenariat ? Écris à l'équipe VYBZ.">
+<link rel="canonical" href="https://www.vybz-studio.com/contact.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VYBZ"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Contact | VYBZ"><meta property="og:description" content="Une question sur une commande, un mix, un événement ou un partenariat ? Écris à l'équipe VYBZ."><meta property="og:url" content="https://www.vybz-studio.com/contact.html"><meta property="og:image" content="https://www.vybz-studio.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0f1d">
 <meta name="claude:search" content="Page contact de VYBZ : lien vers la FAQ et formulaire nom, e-mail, sujet, message. Fond sombre, carte lavande.">
-<link href="assets/fonts.css?v=20261218n" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261218n">
+<link href="assets/fonts.css?v=20261222a" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261222a">
 <style data-pg>
 .chero{position:relative;overflow:hidden;text-align:center;padding:clamp(50px,7vw,96px) 0 clamp(30px,4vw,48px)}
 .chero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 0%,rgba(146,114,232,.38),transparent 65%);pointer-events:none}
@@ -33,7 +36,7 @@
 .cform{position:relative;overflow:hidden;border-radius:30px;padding:clamp(24px,3.4vw,38px);background:linear-gradient(180deg,#171f42,#10162f) padding-box,linear-gradient(160deg,rgba(146,114,232,.8),rgba(146,114,232,.12) 40%,rgba(223,211,251,.3)) border-box;border:1.5px solid transparent;box-shadow:0 50px 100px -50px rgba(146,114,232,.6)}
 .cform h2{font-size:clamp(24px,2.6vw,30px);margin:0}
 .cform .sub{color:var(--mute);margin:6px 0 22px}
-.cform .btn[type=submit]{width:100%;min-height:58px}.cform .ok:empty{display:none}
+.cform .btn[type=submit]{width:100%;min-height:58px}.cform .ok:empty{display:none}.cform .ok.bad{color:#ffb4c0}
 .topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 18px}
 .topics label{position:relative;cursor:pointer}
 .topics input{position:absolute;opacity:0;pointer-events:none}
@@ -72,14 +75,15 @@
     <select id="s" required aria-hidden="true" tabindex="-1"><option value="">Choisis un sujet</option><option>Commande</option><option>Mix personnalisé</option><option>Événement</option><option>Partenariat</option><option>Autre</option></select>
     <div class="row2"><div class="field"><label for="n">Nom *</label><input id="n" autocomplete="name" required></div>
     <div class="field"><label for="e">E-mail *</label><input id="e" type="email" autocomplete="email" required></div></div>
-    <div class="field"><label for="m">Message</label><textarea id="m" rows="5" placeholder="Rédige ton message"></textarea></div>
+    <div class="field"><label for="m">Message *</label><textarea id="m" rows="5" maxlength="4000" required placeholder="Rédige ton message"></textarea></div>
+    <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button class="btn fill" type="submit">Envoyer</button>
     <div class="ok" id="ok" role="status"></div>
   </form>
 </div></div></section>
 </main>
-<script src="assets/sb.js?v=20261218n"></script>
-<script src="assets/app.js?v=20261218n"></script>
+<script src="assets/sb.js?v=20261222a"></script>
+<script src="assets/app.js?v=20261222a"></script>
 <script>
 {
 
@@ -90,10 +94,18 @@ if(location.hash==='#mdp'){document.getElementById('s').value='Commande';const m
 {const sel=document.getElementById('s'),R=[...document.querySelectorAll('input[name=tp]')];const sync=()=>R.forEach(r=>r.checked=r.value===sel.value);sync();setTimeout(sync,250);
   R.forEach(r=>r.addEventListener('change',()=>{sel.value=r.value}));
   const a=VYBZ.acct;if(a){const n=document.getElementById('n'),e=document.getElementById('e');if(!n.value)n.value=[a.firstName,a.lastName].filter(Boolean).join(' ');if(!e.value&&a.email)e.value=a.email}}
-document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');
-  const n=document.getElementById('n').value.trim(),m=document.getElementById('e').value.trim(),s=document.getElementById('s').value;
-  if(!n||!s||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ok.textContent='Renseigne ton nom, une adresse e-mail valide et un sujet.';return}
-  ok.textContent='Merci '+n+' ! Ton message est prêt, on te répond rapidement.'});
+document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),ok=g('ok'),bt=e.target.querySelector('[type=submit]');
+  const n=g('n').value.trim(),m=g('e').value.trim(),s=g('s').value,t=g('m').value.trim();ok.classList.remove('bad');
+  const no=x=>{ok.classList.add('bad');ok.textContent=x};
+  if(!s)return no('Choisis un sujet.');if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return no('Renseigne ton nom et une adresse e-mail valide.');if(!t)return no('Écris ton message.');
+  if(g('hp').value)return;
+  bt.disabled=true;ok.textContent='Envoi…';
+  try{const S=window.claude&&window.claude.sb;if(!S||!S.post)throw 0;
+    await S.post('messages',{name:n.slice(0,120),email:m.slice(0,160),subject:s,message:t.slice(0,4000),at:new Date().toISOString(),lang:VYBZ.LANG||'fr'});
+    e.target.reset();g('s').value='';ok.textContent='Merci ! Ton message est envoyé, on te répond par e-mail.'}
+  catch{no("Ton message n'a pas pu être envoyé.");const a=document.createElement('a');a.className='btn ghost';a.style.cssText='display:flex;margin-top:12px';a.textContent='Écrire par e-mail';
+    a.href='mailto:vybz.std@gmail.com?subject='+encodeURIComponent('['+s+'] '+n)+'&body='+encodeURIComponent(t);ok.append(a)}
+  bt.disabled=false});
 
 }
 </script>

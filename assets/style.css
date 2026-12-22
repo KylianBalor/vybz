@@ -581,4 +581,7 @@ html::-webkit-scrollbar-thumb{background:rgba(146,114,232,.6);border:3px solid #
 .lcv.k-formation{border-radius:6%/4.5%}.lcv.k-formation .lcvi{padding-left:9cqw}
 
 /* Titres avec un mot en dégradé (texte découpé dans le fond) : de la marge en bas et à droite pour que les jambages (p, q, g, y) et l'italique ne soient jamais coupés */
+/* pas de mot ou de « ? » seul sur la dernière ligne */
+p,li,h3,h4,summary,.lead{text-wrap:pretty}
+h1,h2{text-wrap:balance}
 :is(h1,h2,h3,h4) em{padding-bottom:.18em;padding-right:.1em;margin-right:-.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
